@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino dos Termos da Matéria Teórica - TOT · Grupo 3 (Axians)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* =========================================================
+   Tokens — tema claro (por omissão) e escuro
+   ========================================================= */
+:root {
+  --bg: #F3F4F6;
+  --surface: #FFFFFF;
+  --surface-2: #F7F8FA;
+  --line: #E3E6EB;
+  --line-hi: #CDD2DA;
+  --ink: #0C0E12;
+  --ink-2: #343841;
+  --mute: #6A707B;
+  --blue: #0F5BC4;
+  --blue-soft: #E9F0FB;
+  --mag: #A3006F;
+  --mag-soft: #F9E8F2;
+  --green: #0B7F57;
+  --green-soft: #E2F3EB;
+  --amber: #A86400;
+  --amber-soft: #FBF1DE;
+  --red: #C02A2A;
+  --red-soft: #FBE8E8;
+  --shadow: 0 1px 2px rgba(12, 14, 18, .04), 0 8px 24px rgba(12, 14, 18, .05);
+  --radius: 14px;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --disp: "Inter Tight", "Inter", -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0B0D12;
+  --surface: #131720;
+  --surface-2: #1A1F2B;
+  --line: #262E3D;
+  --line-hi: #38435A;
+  --ink: #F1F4F9;
+  --ink-2: #C3CAD7;
+  --mute: #8A95A8;
+  --blue: #5B9BFF;
+  --blue-soft: rgba(91, 155, 255, .14);
+  --mag: #F062AE;
+  --mag-soft: rgba(240, 98, 174, .14);
+  --green: #34D399;
+  --green-soft: rgba(52, 211, 153, .13);
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, .13);
+  --red: #F87171;
+  --red-soft: rgba(248, 113, 113, .13);
+  --shadow: none;
+  color-scheme: dark;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .2s ease, color .2s ease;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+.app { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+
+/* =========================================================
+   Cabeçalho + contagem decrescente
+   ========================================================= */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px 40px;
+  align-items: end;
+  padding-bottom: 28px;
+}
+.masthead h1 {
+  font: 600 34px/1.08 var(--disp);
+  letter-spacing: -.03em;
+}
+.masthead .sub { margin-top: 10px; color: var(--mute); font-size: 14px; max-width: 560px; }
+.masthead .sub b { color: var(--ink-2); font-weight: 600; }
+
+.countdown { text-align: right; }
+.countdown .label { font-size: 13px; color: var(--mute); font-weight: 500; }
+.countdown .digits {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin: 4px 0 2px;
+  font: 600 40px/1 var(--disp);
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.countdown .digits span small {
+  font: 500 14px/1 var(--sans);
+  letter-spacing: 0;
+  color: var(--mute);
+  margin-left: 3px;
+}
+.countdown .target { font-size: 14px; font-weight: 600; color: var(--mag); }
+.countdown.done .digits { font-size: 28px; }
+
+@media (max-width: 760px) {
+  .masthead { grid-template-columns: 1fr; }
+  .countdown { text-align: left; }
+  .countdown .digits { justify-content: flex-start; font-size: 32px; }
+}
+
+/* =========================================================
+   Progresso global
+   ========================================================= */
+.progress {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+.progress .score { font: 600 28px/1 var(--disp); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.progress .score small { display: block; margin-top: 6px; font: 500 12.5px/1 var(--sans); color: var(--mute); letter-spacing: 0; }
+.bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.bar i { display: block; height: 100%; transition: width .4s ease; }
+.bar .g { background: var(--green); }
+.bar .a { background: var(--amber); }
+.bar .r { background: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12.5px; color: var(--mute); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend b { color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--line-hi); }
+.dot.g { background: var(--green); } .dot.a { background: var(--amber); } .dot.r { background: var(--red); }
+@media (max-width: 760px) { .progress { grid-template-columns: 1fr; gap: 14px; } }
+
+/* =========================================================
+   Separadores (fixos no topo ao fazer scroll)
+   ========================================================= */
+.tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  padding: 10px 0 14px;
+  margin-bottom: 8px;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.tab {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+.tab:hover { color: var(--ink); background: var(--surface-2); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.tab .count {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.tab[aria-selected="true"] .count { background: rgba(255,255,255,.16); color: inherit; }
+:root[data-theme="dark"] .tab[aria-selected="true"] .count { background: rgba(0,0,0,.12); }
+
+.panel[hidden] { display: none; }
+.panel { animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* =========================================================
+   Controlos, botões, etiquetas
+   ========================================================= */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.toolbar .spacer { flex: 1; }
+.toolbar .note { font-size: 13.5px; color: var(--mute); }
+.select, .search {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .15s ease;
+}
+.select:focus, .search:focus { border-color: var(--blue); }
+.search { flex: 1; min-width: 240px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line-hi);
+  border-radius: 10px;
+  padding: 9px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.quiet { background: transparent; border-color: transparent; color: var(--mute); }
+.btn.quiet:hover { color: var(--ink); background: var(--surface-2); }
+.btn.small { padding: 7px 11px; font-size: 13px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.tag.obr { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
+.tag.teo { background: var(--mag-soft); border-color: transparent; color: var(--mag); }
+.tag.s3 { background: var(--green-soft); border-color: transparent; color: var(--green); }
+.tag.s2 { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
+.tag.s1 { background: var(--red-soft); border-color: transparent; color: var(--red); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 30px 32px;
+}
+@media (max-width: 760px) { .card { padding: 22px 20px; } }
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.counter { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; font-weight: 500; }
+
+kbd {
+  font: 600 11px/1 var(--mono);
+  background: var(--surface);
+  border: 1px solid var(--line-hi);
+  border-bottom-width: 2px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: var(--ink-2);
+}
+.hint { margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--mute); }
+.hint kbd { margin: 0 2px; }
+
+/* =========================================================
+   1 · Flashcards
+   ========================================================= */
+.fc-title {
+  font: 600 30px/1.18 var(--disp);
+  letter-spacing: -.025em;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.fc-question { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 760px; }
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+  font-size: 13px;
+  color: var(--mute);
+}
+.steps li { counter-increment: s; display: inline-flex; align-items: center; gap: 8px; }
+.steps li::before {
+  content: counter(s);
+  display: inline-grid;
+  place-items: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--line-hi);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.answer { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); animation: fade .25s ease; }
+.ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 760px) { .ans-grid { grid-template-columns: 1fr; gap: 18px; } }
+.ans-grid h3 { font-size: 12.5px; font-weight: 600; color: var(--mute); margin-bottom: 8px; }
+.ans-grid .ax h3 { color: var(--blue); }
+.ans-grid p { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.source { margin-top: 20px; font-size: 13.5px; color: var(--mute); }
+.source b { color: var(--ink); font-weight: 600; }
+.tip {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.tip b { color: var(--amber); font-weight: 600; }
+
+.fc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.fc-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.rates { display: flex; gap: 8px; flex-wrap: wrap; }
+.rate {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter .15s ease;
+}
+.rate:hover { filter: brightness(.96); }
+.rate.r1 { background: var(--red-soft); color: var(--red); }
+.rate.r2 { background: var(--amber-soft); color: var(--amber); }
+.rate.r3 { background: var(--green-soft); color: var(--green); }
+.rate kbd { margin-right: 6px; }
+
+/* =========================================================
+   2 · Quiz  ·  3 · Armadilhas
+   ========================================================= */
+.q-text { font: 600 21px/1.42 var(--disp); letter-spacing: -.015em; margin-bottom: 22px; text-wrap: pretty; }
+.options { display: grid; gap: 10px; }
+.opt {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line-hi);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.opt .k {
+  display: inline-grid; place-items: center;
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font: 600 12px/1 var(--mono); color: var(--mute);
+}
+.opt:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+.opt:disabled { cursor: default; }
+.opt.correct { background: var(--green-soft); border-color: var(--green); }
+.opt.wrong { background: var(--red-soft); border-color: var(--red); }
+
+.tf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tf button {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line-hi);
+  background: var(--surface);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.tf button:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+.tf button:disabled { cursor: default; }
+.tf button.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.tf button.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+.feedback { margin-top: 18px; padding: 14px 16px; border-radius: 12px; font-size: 14.5px; line-height: 1.6; animation: fade .2s ease; }
+.feedback.ok { background: var(--green-soft); }
+.feedback.ko { background: var(--red-soft); }
+.feedback b { font-weight: 600; }
+.feedback.ok b { color: var(--green); }
+.feedback.ko b { color: var(--red); }
+.next-row { margin-top: 18px; display: flex; justify-content: flex-end; }
+
+.result { text-align: center; padding: 26px 0 8px; }
+.result .big { font: 600 56px/1 var(--disp); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.result p { margin-top: 12px; color: var(--ink-2); }
+.result .btn { margin-top: 20px; }
+
+/* =========================================================
+   4 · Glossário
+   ========================================================= */
+.section-title { font: 600 20px/1.2 var(--disp); letter-spacing: -.02em; margin: 0 0 14px; }
+.section-title small { font: 500 13px var(--sans); color: var(--mute); margin-left: 8px; letter-spacing: 0; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 40px; }
+.authors { width: 100%; border-collapse: collapse; font-size: 14px; }
+.authors th, .authors td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.authors th { font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--surface-2); }
+.authors tr:last-child td { border-bottom: 0; }
+.authors td:first-child { font-weight: 600; color: var(--blue); white-space: nowrap; }
+.authors td:last-child { color: var(--ink-2); }
+@media (max-width: 720px) { .authors td:first-child { white-space: normal; } }
+
+.gloss { display: grid; gap: 12px; }
+.g-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.g-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.g-title { font: 600 17.5px/1.3 var(--disp); letter-spacing: -.01em; }
+.g-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 14px; color: var(--ink-2); }
+.g-body h4 { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--mute); }
+.g-body .ax h4 { color: var(--blue); }
+@media (max-width: 760px) { .g-body { grid-template-columns: 1fr; gap: 14px; } }
+mark { background: var(--amber-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+.empty { text-align: center; padding: 48px 20px; color: var(--mute); }
+
+/* Rodapé */
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header class="masthead">
+    <div>
+      <h1>Treino dos Termos da Matéria Teórica</h1>
+      <p class="sub"><b>TOT · Grupo 3 (Axians)</b> · Discussão Final: Sexta-feira, 11 de dezembro de 2026 · 09h00 - 09h30 · Sala P2.03</p>
+    </div>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div class="label">Faltam</div>
+      <div class="digits" id="cdDigits">—</div>
+      <div class="target">para a Apresentação Final</div>
+    </div>
+  </header>
+
+  <!-- ================= PROGRESSO ================= -->
+  <section class="progress" aria-label="Progresso global">
+    <div class="score"><span id="pgScore">0 / 44</span><small>termos dominados</small></div>
+    <div>
+      <div class="bar" aria-hidden="true"><i class="g" id="barG"></i><i class="a" id="barA"></i><i class="r" id="barR"></i></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <button class="btn quiet small" id="resetBtn" title="Limpar todo o progresso guardado">Reiniciar progresso</button>
+  </section>
+
+  <!-- ================= SEPARADORES ================= -->
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="Modos de treino">
+      <button class="tab" role="tab" data-tab="flashcards" aria-selected="true">Flashcards <span class="count" id="fcCount">44</span></button>
+      <button class="tab" role="tab" data-tab="quiz" aria-selected="false">Quiz Rápido <span class="count">Autores &amp; Termos</span></button>
+      <button class="tab" role="tab" data-tab="traps" aria-selected="false">Armadilhas do Áudio/PDF <span class="count">14 V/F</span></button>
+      <button class="tab" role="tab" data-tab="glossary" aria-selected="false">Glossário <span class="count">44</span></button>
+    </nav>
+  </div>
+
+  <!-- ================= 1 · FLASHCARDS ================= -->
+  <section class="panel" id="panel-flashcards" role="tabpanel">
+    <div class="toolbar">
+      <select class="select" id="fcScope" aria-label="Âmbito">
+        <option value="all">Todos os 44 termos</option>
+        <option value="obrigatorio">Só Parte 1 - Obrigatórios (Relatório/Slides · 26)</option>
+        <option value="teorica">Só Parte 2 - Aulas Teóricas 1-10 (18)</option>
+        <option value="weak">Apenas o que ainda NÃO domino (Foco cirúrgico)</option>
+      </select>
+      <select class="select" id="fcBlock" aria-label="Bloco temático">
+        <option value="all">Todos os blocos temáticos</option>
+      </select>
+      <button class="btn" id="fcShuffle">Baralhar fila</button>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tags" id="fcTags"></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span id="fcStatus"></span>
+          <span class="counter" id="fcPos"></span>
+        </div>
+      </div>
+
+      <h2 class="fc-title" id="fcTitle"></h2>
+      <p class="fc-question" id="fcQuestion"></p>
+      <ol class="steps" id="fcSteps">
+        <li>Define o termo em voz alta</li>
+        <li>Liga a 1 facto concreto da Axians</li>
+        <li>Fecha com o autor/lei ou nuance</li>
+      </ol>
+
+      <div class="answer" id="fcAnswer" hidden>
+        <div class="ans-grid">
+          <div><h3>Definição rigorosa</h3><p id="fcDef"></p></div>
+          <div class="ax"><h3>Ligação à Axians Digital Solutions</h3><p id="fcAx"></p></div>
+        </div>
+        <p class="source">Referência / Origem: <b id="fcAuthor"></b></p>
+        <p class="tip"><b>Dica para a oral:</b> <span id="fcTip"></span></p>
+      </div>
+
+      <div class="fc-actions">
+        <div class="fc-nav">
+          <button class="btn quiet" id="fcPrev">&larr; Anterior</button>
+          <button class="btn primary" id="fcReveal">Mostrar resposta</button>
+          <button class="btn quiet" id="fcNext">Seguinte &rarr;</button>
+        </div>
+        <div class="rates" id="fcRates" hidden>
+          <button class="rate r1" data-rate="1"><kbd>1</kbd>Não sabia (volta já)</button>
+          <button class="rate r2" data-rate="2"><kbd>2</kbd>Hesitei</button>
+          <button class="rate r3" data-rate="3"><kbd>3</kbd>Domino</button>
+        </div>
+      </div>
+    </article>
+    <p class="hint">Atalhos: <kbd>Espaço</kbd> mostrar resposta · <kbd>1</kbd> Não sabia · <kbd>2</kbd> Hesitei · <kbd>3</kbd> Domino · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navegar</p>
+  </section>
+
+  <!-- ================= 2 · QUIZ ================= -->
+  <section class="panel" id="panel-quiz" role="tabpanel" hidden>
+    <div class="toolbar">
+      <select class="select" id="quizType" aria-label="Tipo de quiz">
+        <option value="mixed">Misto (Termos + 13 Autores/Leis + Casos Axians)</option>
+        <option value="authors">Só os 13 Autores &amp; Diplomas do Relatório</option>
+        <option value="terms">Só Definição / Caso Axians &rarr; Termo</option>
+      </select>
+      <button class="btn primary" id="quizRestart">Nova ronda de 12 perguntas</button>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tags" id="quizTag"></div>
+        <span class="counter"><span id="quizPos"></span> · <span id="quizStats"></span></span>
+      </div>
+      <div id="quizBody">
+        <h2 class="q-text" id="quizQ"></h2>
+        <div class="options" id="quizOpts"></div>
+        <div class="feedback" id="quizFb" hidden></div>
+        <div class="next-row"><button class="btn primary" id="quizNext" hidden>Seguinte &rarr;</button></div>
+      </div>
+      <div class="result" id="quizResult" hidden></div>
+    </article>
+    <p class="hint">Atalhos: <kbd>1</kbd>–<kbd>4</kbd> escolher opção · <kbd>Enter</kbd> seguinte</p>
+  </section>
+
+  <!-- ================= 3 · ARMADILHAS ================= -->
+  <section class="panel" id="panel-traps" role="tabpanel" hidden>
+    <div class="toolbar">
+      <span class="note">Testa os pontos cegos do PDF e as 5 nuances do áudio original para não escorregar frente ao docente nem à Axians.</span>
+      <span class="spacer"></span>
+      <button class="btn" id="trapReset">Reiniciar 14 questões</button>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <span class="tag">Verdadeiro ou falso?</span>
+        <span class="counter"><span id="trapPos"></span> · <span id="trapStats"></span></span>
+      </div>
+      <div id="trapBody">
+        <h2 class="q-text" id="trapQ"></h2>
+        <div class="tf">
+          <button id="trapTrue">Verdadeiro</button>
+          <button id="trapFalse">Falso (Armadilha)</button>
+        </div>
+        <div class="feedback" id="trapFb" hidden></div>
+        <div class="next-row"><button class="btn primary" id="trapNext" hidden>Próxima afirmação &rarr;</button></div>
+      </div>
+      <div class="result" id="trapResult" hidden></div>
+    </article>
+    <p class="hint">Atalhos: <kbd>V</kbd> Verdadeiro · <kbd>F</kbd> Falso · <kbd>Enter</kbd> seguinte</p>
+  </section>
+
+  <!-- ================= 4 · GLOSSÁRIO ================= -->
+  <section class="panel" id="panel-glossary" role="tabpanel" hidden>
+    <h2 class="section-title">Tabela Rápida: Os 13 Autores e Diplomas do Relatório</h2>
+    <div class="table-wrap">
+      <table class="authors">
+        <thead><tr><th>Autor / Diploma</th><th>Conceito-Chave</th><th>Onde entra na Axians</th></tr></thead>
+        <tbody id="authorsBody"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Glossário Completo Pesquisável (44 Termos)<small id="glossCount"></small></h2>
+    <div class="toolbar">
+      <input type="search" class="search" id="glossSearch" placeholder="Pesquisar termo, autor, lei ou exemplo (ex.: Collingridge, 83/2021, Amazon, DESI)...">
+      <select class="select" id="glossFilter" aria-label="Filtro">
+        <option value="all">Todos os 44</option>
+        <option value="obrigatorio">Parte 1 · Relatório/Slides (26)</option>
+        <option value="teorica">Parte 2 · Aulas 1-10 (18)</option>
+        <option value="weak">Só o que ainda não domino</option>
+      </select>
+    </div>
+    <div class="gloss" id="gloss"></div>
+  </section>
+
+  <footer class="foot">
+    <span>O progresso fica guardado neste navegador.</span>
+    <button class="btn quiet small" id="themeBtn">Tema escuro</button>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =========================================================
+     Dados (conteúdo inalterado)
+     ========================================================= */
+  const DATA = {
+ "terms": [
+  {
+   "id": "p1-01",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aula 4 / Relatório",
+   "term": "Determinismo tecnológico vs. Abordagens não deterministas (e Não neutralidade)",
+   "author": "Boreham et al. (2007/2008)",
+   "definition": "O determinismo tecnológico vê a tecnologia como uma força causal autónoma que dita resultados sociais inevitáveis. As abordagens não deterministas recusam essa visão e afirmam a não neutralidade tecnológica: os efeitos dependem de escolhas de gestão, relações de poder, interpretações dos atores e regulação estatal.",
+   "axians": "É a tese central do trabalho (\"A tecnologia não decide sozinha\"). As mesmas ferramentas produzem ganhos na consultoria qualificada e redução de efetivos em \"contact centers\", e o teletrabalho real é mais flexível do que o contrato por decisão das chefias.",
+   "oral_tip": "Se o docente perguntar porque somos não deterministas, dá logo dois contrastes concretos: teletrabalho (chefias) e consultoria vs. \"contact centers\" (funções).",
+   "question": "Porque é que a vossa análise da Axians recusa o determinismo tecnológico? O que significa \"não neutralidade tecnológica\"?"
+  },
+  {
+   "id": "p1-02",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aula 4 / Relatório",
+   "term": "Escolha Estratégica (\"Strategic Choice\" / MoT)",
+   "author": "Boreham et al. (2008)",
+   "definition": "Perspetiva que encara a tecnologia como um conjunto de possibilidades cujos efeitos resultam sobretudo das decisões e estratégias adotadas pelas chefias e organizações.",
+   "axians": "Visível na flexibilidade semanal do teletrabalho (apesar do contrato 3 + 2 dias), na iniciativa de Cláudia Pereira de criar uma reunião presencial mensal e na escolha de parceiros líderes na Gartner (Microsoft).",
+   "oral_tip": "Liga sempre \"Escolha Estratégica\" às decisões discricionárias das chefias (teletrabalho e parcerias).",
+   "question": "Dê um exemplo concreto de \"escolha estratégica\" observado na Axians Digital Solutions."
+  },
+  {
+   "id": "p1-03",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aula 4 / Relatório",
+   "term": "Teoria do Processo de Trabalho (\"Labour Process Theory\")",
+   "author": "Boreham et al. (2008); Braverman (1974)",
+   "definition": "Abordagem política e materialista que analisa a tecnologia como instrumento ou arena de poder e controlo, explicando os impactos pelas relações de poder e conflitos de interesse no capitalismo.",
+   "axians": "Enquadra a tensão entre autonomia formal e controlo preventivo de cibersegurança, a pressão comercial de clientes em \"Managed Services\" e a menor margem negocial de juniores e técnicos operacionais face à gestão intermédia.",
+   "oral_tip": "Palavra-chave obrigatória: relações de poder, controlo e conflito de interesses (não é só gestão neutra).",
+   "question": "Como é que a Teoria do Processo de Trabalho ajuda a interpretar o caso da Axians?"
+  },
+  {
+   "id": "p1-04",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aula 4 / Relatório",
+   "term": "Abordagens Construtivistas Sociais (\"Social Constructivist\")",
+   "author": "Boreham et al. (2008)",
+   "definition": "Perspetiva que vê a tecnologia como um produto sociotécnico cujo uso e significado são construídos pela interação de múltiplos atores sociais, valores e contextos.",
+   "axians": "Mostra interpretações diferentes da mesma IA: gestores intermédios veem complementaridade e valor acrescentado; clientes veem motivo para pedir preços mais baixos; trabalhadores sem chefia podem percecionar pressão e incerteza.",
+   "oral_tip": "Usa a ideia de que a mesma ferramenta ganha significados diferentes consoante quem fala e onde está na empresa.",
+   "question": "O que dizem as abordagens construtivistas sociais e onde vê diferentes interpretações da IA no vosso estudo?"
+  },
+  {
+   "id": "p1-05",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aula 4 / Relatório",
+   "term": "Efeitos intencionais vs. Efeitos não intencionais (e efeitos perversos)",
+   "author": "Aula 4 / Relatório",
+   "definition": "A adoção tecnológica gera impactos planeados (intencionais) e consequências imprevistas (não intencionais), que podem ser benefícios imprevistos ou efeitos perversos (novos problemas ou riscos agravados).",
+   "axians": "Efeito intencional: análise de cadernos de encargos passa de horas para cerca de 5 minutos. Efeitos não intencionais: pressão de preços de clientes em \"Managed Services\" (ignorando custos da IA) e redução de operadores de 1.ª linha em \"contact centers\".",
+   "oral_tip": "Podes acrescentar a distinção de Hans Jonas (1984): estes efeitos não intencionais decorrem da IA a funcionar bem (\"well-functioning\").",
+   "question": "Que efeitos intencionais e não intencionais identificaram na adoção de IA na Axians?"
+  },
+  {
+   "id": "p1-06",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aula 4 / Slides 4 e 9",
+   "term": "Dilema de Collingridge (1980)",
+   "author": "Collingridge (1980)",
+   "definition": "Dilema entre tempo, informação e controlo: na fase inicial é fácil direcionar a tecnologia, mas os efeitos são incertos (problema da informação); quando os efeitos se tornam visíveis, a tecnologia já está enraizada e é caro ou difícil alterá-la (problema do controlo).",
+   "axians": "Surge nos dois extremos: problema do controlo (Slide 4) na dependência operacional da Microsoft (mudar exige alto investimento, avaliação de risco e certificação); problema da informação (Slide 9) na reserva face a agentes autónomos que compram com cartão de crédito.",
+   "oral_tip": "Menciona sempre os dois lados do gráfico (esquerda = informação; direita = controlo) e liga ao Princípio da Precaução.",
+   "question": "Explique o Dilema de Collingridge e mostre como aparece em dois momentos diferentes do vosso estudo."
+  },
+  {
+   "id": "p1-07",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aula 4 / Slides 8 e 9",
+   "term": "Princípio da Precaução (abordagem fraca vs. forte)",
+   "author": "Aula 4 / Relatório",
+   "definition": "Adoção de limites e salvaguardas perante riscos graves ou incertos mesmo sem certeza científica absoluta. Abordagem fraca: gere o risco sem travar a inovação (típica do \"software\"); abordagem forte: exige prova prévia de segurança (típica da saúde).",
+   "axians": "Aplica-se numa lógica próxima da abordagem fraca/pragmática: validação humana obrigatória, \"guardrails\" rígidos para evitar que a IA invente e recusa prudencial em dar o cartão de crédito a agentes transacionais autónomos.",
+   "oral_tip": "Distingue logo abordagem fraca (software/Axians) de abordagem forte (saúde/fármacos).",
+   "question": "O que é o Princípio da Precaução, que abordagens existem e qual se aproxima mais da prática da Axians?"
+  },
+  {
+   "id": "p1-08",
+   "part": "obrigatorio",
+   "block": "Teorias da Tecnologia",
+   "aula": "Aulas 4 e 5 / Slide 4",
+   "term": "IA como Infraestrutura Sociotécnica e \"Grandes Casas da IA\"",
+   "author": "Crawford (2021)",
+   "definition": "Em \"Atlas of AI\", Kate Crawford mostra que a IA não é \"nem artificial nem inteligente\": é uma infraestrutura material e social que consome recursos finitos (energia, água, minerais), depende de trabalho humano precário (\"ghost work\") e concentra poder num pequeno número de gigantes tecnológicos (\"Great Houses of AI\").",
+   "axians": "Reflete-se na centralidade da Microsoft (que dá acesso a OpenAI e Anthropic), nos custos reais da IA que podem superar o custo de um trabalhador e na necessidade permanente de trabalho humano de supervisão.",
+   "oral_tip": "Não reduzas Crawford só à concentração nas plataformas: lembra-te também dos custos materiais e do trabalho humano.",
+   "question": "Porque é que Kate Crawford diz que a IA é uma \"infraestrutura sociotécnica\" e como isso aparece na Axians?"
+  },
+  {
+   "id": "p1-09",
+   "part": "obrigatorio",
+   "block": "Tarefas e Competências",
+   "aula": "Aula 4 / Slide 7",
+   "term": "\"Deskilling\" (Desqualificação e Perda de Autonomia)",
+   "author": "Braverman (1974)",
+   "definition": "Processo de estandardização, fragmentação do trabalho e perda de autonomia e saber-fazer quando a conceção das tarefas é separada da execução e incorporada em máquinas ou sistemas.",
+   "axians": "Aplicado no relatório em modo estritamente condicional (\"poderá implicar perda de autonomia\") para funções rotineiras automatizáveis, como atendimento inicial em \"contact centers\" e redação mecânica de atas.",
+   "oral_tip": "Mantém SEMPRE o modo condicional: \"poderá implicar perda de autonomia\" nas funções rotineiras.",
+   "question": "O que é o \"deskilling\" em Braverman (1974) e em que funções da Axians ou dos seus clientes esse risco surge?"
+  },
+  {
+   "id": "p1-10",
+   "part": "obrigatorio",
+   "block": "Tarefas e Competências",
+   "aula": "Aulas 4 e 6 / Slide 7",
+   "term": "\"Upskilling\" vs. \"Reskilling\"",
+   "author": "Aulas 4 e 6 / WEF (2025)",
+   "definition": "\"Upskilling\" é aprofundar e atualizar competências dentro da mesma função/área; \"reskilling\" é reconverter o trabalhador para desempenhar uma função diferente quando as suas tarefas anteriores são automatizadas.",
+   "axians": "Coexistem de forma desigual: \"upskilling\" contínuo na consultoria qualificada (\"webinars\" semanais de IA, \"soft skills\", \"prompting\") vs. \"reskilling\" defendido pelos entrevistados para operadores de \"contact centers\" e atendimento inicial.",
+   "oral_tip": "Diferença nítida numa frase: upskilling = evoluir na mesma função; reskilling = mudar de função.",
+   "question": "Qual a diferença entre \"upskilling\" e \"reskilling\" e como aparecem no caso da Axians?"
+  },
+  {
+   "id": "p1-11",
+   "part": "obrigatorio",
+   "block": "Tarefas e Competências",
+   "aula": "Aula 4 / Slides 3 e 7",
+   "term": "Alocação de tarefas: Deslocação, Produtividade, Reintegração e Composição",
+   "author": "Acemoglu & Restrepo (2019)",
+   "definition": "Quatro mecanismos simultâneos da automação no emprego: Deslocação (-) substitui humanos em tarefas; Produtividade (+) cria valor e procura noutras tarefas; Reintegração (+) cria tarefas novas onde humanos têm vantagem; Composição (+/-) muda o peso relativo dos setores.",
+   "axians": "Na Axians e clientes coexistem efeito de produtividade na consultoria, efeito de deslocação em \"contact centers\" (menos operadores de 1.ª linha) e possíveis indícios de reintegração na criação de agentes internos e validação humana.",
+   "oral_tip": "Fórmula útil: Impacto líquido = efeitos que aumentam procura (produtividade + reintegração) menos efeito de deslocação.",
+   "question": "Explique os quatro efeitos de Acemoglu e Restrepo (2019) e identifique os que observou na Axians."
+  },
+  {
+   "id": "p1-12",
+   "part": "obrigatorio",
+   "block": "Tarefas e Competências",
+   "aula": "Aulas 2 e 6 / Slide 7",
+   "term": "Evolução desigual da procura de competências (Future of Jobs)",
+   "author": "World Economic Forum (2025)",
+   "definition": "Relatório global que projeta 170 milhões de empregos criados vs. 92 milhões destruídos até 2030 (saldo positivo), mas com forte polarização: crescem perfis de IA, dados e cibersegurança (86% das empresas priorizam IA) e caem tarefas administrativas rotineiras.",
+   "axians": "Converge com o crescimento da Axians Digital Solutions (300-350 em 2017 para mais de 1 000 hoje em \"cloud\", cibersegurança e IA) em contraste com a redução de efetivos nos \"contact centers\" dos clientes.",
+   "oral_tip": "Guarda estes 3 números do WEF (2025): 170M criados, 92M destruídos, 86% das empresas priorizam IA.",
+   "question": "De que forma os resultados da Axians convergem com as tendências do World Economic Forum (2025)?"
+  },
+  {
+   "id": "p1-13",
+   "part": "obrigatorio",
+   "block": "Tarefas e Competências",
+   "aula": "Relatório / Slides 7 e 9",
+   "term": "Obsolescência acelerada, \"Soft skills\" e \"Prompting\"",
+   "author": "Entrevista (C. Pereira & N. Bonifácio)",
+   "definition": "Encurtamento radical da validade de certificações técnicas devido à evolução exponencial do \"software\" e da IA, valorizando competências relacionais/emocionais (adaptação, empatia, curiosidade, tolerância ao erro, gestão de stresse) e a capacidade de instruir agentes (\"prompting\").",
+   "axians": "Há 20 anos uma certificação durava ~5 anos; hoje numa demonstração uma funcionalidade muda entre a manhã e a tarde. Daí Nuno Bonifácio afirmar: \"Aqui não é quem seja mais inteligente, é quem se adapta melhor.\"",
+   "oral_tip": "Lembra também a diversidade académica da equipa de Cláudia Pereira (só no PDF): do 12.º ano a um doutorado em Biologia.",
+   "question": "Porque é que os gestores da Axians valorizam tanto as \"soft skills\" face às certificações técnicas?"
+  },
+  {
+   "id": "p1-14",
+   "part": "obrigatorio",
+   "block": "Teletrabalho e Controlo",
+   "aula": "Aulas 4 e 8 / Slide 5",
+   "term": "Distanciamento / Compressão Espaço-Tempo",
+   "author": "Giddens (1990)",
+   "definition": "Conceito de Anthony Giddens (\"The Consequences of Modernity\") que mostra como as tecnologias de comunicação desvinculam as relações sociais da copresença física, reduzindo o peso da distância e ligando locais distantes em tempo real.",
+   "axians": "Explica como a Axians gere equipas dispersas (com colegas em Almeirim e no Porto) em modelos híbridos ou \"full remote\", mas também como se esbatem fronteiras entre espaço/tempo profissional e pessoal.",
+   "oral_tip": "Liga Giddens ao teletrabalho disperso E ao esbatimento de fronteiras trabalho/vida pessoal.",
+   "question": "O que significa \"distanciamento espaço-tempo\" em Giddens (1990) e como se aplica à Axians?"
+  },
+  {
+   "id": "p1-15",
+   "part": "obrigatorio",
+   "block": "Teletrabalho e Controlo",
+   "aula": "Aulas 6 e 8 / Slides 5 e 6",
+   "term": "Teletrabalho, Isolamento e Intensificação Laboral",
+   "author": "Eurofound (2020); Felstead & Henseke (2017)",
+   "definition": "O trabalho remoto mediado por TIC traz flexibilidade espacial, mas comporta riscos documentados de isolamento social/profissional, alongamento de horários, hiperconectividade e maior esforço/intensificação do trabalho.",
+   "axians": "Isolamento reconhecido por Cláudia Pereira (\"Se ficamos sempre em remoto, perdem-se relações\"), combatido com reunião presencial mensal (Atlantis/Bobadela). Intensificação e limites de horário emergem como risco sem regras formais de desconexão.",
+   "oral_tip": "Refere o paradoxo do escritório: quando vão ao espaço aberto, o ruído das videochamadas obriga a usar \"phone booths\".",
+   "question": "Que tensões associadas ao teletrabalho (Eurofound, 2020; Felstead & Henseke, 2017) surgem no caso da Axians?"
+  },
+  {
+   "id": "p1-16",
+   "part": "obrigatorio",
+   "block": "Teletrabalho e Controlo",
+   "aula": "Aula 7 / Slide 6",
+   "term": "\"Bossware\" vs. Capitalismo de Vigilância",
+   "author": "Zuboff (2019)",
+   "definition": "\"Bossware\" é software de monitorização contínua da atividade no PC (teclas, rato, capturas, webcam) que confunde atividade com produtividade. Capitalismo de vigilância (Zuboff) é a extração comercial de dados comportamentais para prever e moldar condutas.",
+   "axians": "Os entrevistados afirmam não existir \"bossware\" na Axians. Distinguimos explicitamente o controlo preventivo de cibersegurança da extração comercial de Zuboff (2019) - não acusamos a empresa de vigilância comercial, mas mostramos que há controlo inscrito na técnica.",
+   "oral_tip": "Cuidado diplomático: deixar claro que NÃO dizemos que a Axians pratica capitalismo de vigilância nem usa bossware.",
+   "question": "Porque citaram Zuboff (2019) se os entrevistados afirmam que não existe \"bossware\" na Axians?"
+  },
+  {
+   "id": "p1-17",
+   "part": "obrigatorio",
+   "block": "Teletrabalho e Controlo",
+   "aula": "Relatório / Slide 6",
+   "term": "Controlo Preventivo / Auditoria Comportamental vs. Autonomia Formal",
+   "author": "Eurofound (2022)",
+   "definition": "Coexistência entre uma avaliação baseada em confiança, prazos e objetivos (autonomia formal) e dispositivos técnicos de cibersegurança inscritos na infraestrutura que restringem e auditam comportamentos.",
+   "axians": "Na Axians, a autonomia por objetivos convive com simulações quase mensais de \"phishing\" com \"cyber score\" (Cláudia referiu 8 em 8), bloqueio de websites, alertas em IAs externas e retirada de direitos de administrador (nem apagar ícones).",
+   "oral_tip": "Atenção ao áudio: sobre \"tickets\" e \"dashboards\", dizer que pertencem a \"Managed Services\" e que garantiram não monitorizar trabalhadores no PC.",
+   "question": "Como pode uma empresa ter autonomia formal por objetivos e, ao mesmo tempo, controlo técnico restritivo?"
+  },
+  {
+   "id": "p1-18",
+   "part": "obrigatorio",
+   "block": "Teletrabalho e Controlo",
+   "aula": "Aulas 3 e 4 / Slide 6",
+   "term": "Qualidade do Emprego (\"Job Quality\")",
+   "author": "Eurofound (2022); Aula 4",
+   "definition": "Conceito multidimensional que avalia o emprego além do salário ou do número de vagas: autonomia, intensidade laboral, saúde física e mental, desenvolvimento de competências, equilíbrio vida-trabalho e dignidade/privacidade.",
+   "axians": "A tensão entre autonomia formal e controlo técnico preventivo incide na qualidade do emprego (Eurofound, 2022). Estudos recentes da Aula 4 confirmam que a IA afeta mais a qualidade do emprego do que a quantidade total de vagas.",
+   "oral_tip": "Excelente ponte com a Aula 4: a IA transforma primeiro a qualidade do emprego (ritmo, controlo, autonomia) antes da quantidade.",
+   "question": "O que é a \"qualidade do emprego\" e que tensões detetaram nesta dimensão na Axians?"
+  },
+  {
+   "id": "p1-19",
+   "part": "obrigatorio",
+   "block": "Teletrabalho e Controlo",
+   "aula": "Aula 3 / Slide 6",
+   "term": "Direito à Desconexão / Dever de Abstenção de Contacto",
+   "author": "Lei n.º 83/2021",
+   "definition": "A Lei n.º 83/2021 alterou o Código do Trabalho português no regime de teletrabalho, consagrando o dever do empregador de se abster de contactar o trabalhador durante o período de descanso, salvo força maior.",
+   "axians": "Existem iniciativas voluntárias de bem-estar (\"webinars\" mensais, inquéritos de sobrecarga na área de C. Pereira e anuais na empresa), mas regras formais ou bloqueios técnicos de desconexão não foram apurados na entrevista - limite da recolha, não acusação legal.",
+   "oral_tip": "Frisa sempre que \"não apurados na entrevista\" é um limite da recolha, não uma acusação de violação da lei.",
+   "question": "O que estabelece a Lei n.º 83/2021 e porque destacaram que as ações voluntárias de bem-estar não bastam?"
+  },
+  {
+   "id": "p1-20",
+   "part": "obrigatorio",
+   "block": "Ética e Regulação IA",
+   "aula": "Relatório / Slide 8",
+   "term": "\"Guardrails\", Validação Humana e \"Alucinações\"",
+   "author": "Entrevista / Princípio da Precaução",
+   "definition": "\"Guardrails\" são regras e limites rígidos programados num agente de IA definindo o que pode e não pode fazer; validação humana é a revisão manual obrigatória para corrigir erros ou fabricações (\"alucinações\").",
+   "axians": "Os entrevistados recusam confiar a 100% em decisões de IA, impondo revisão manual e \"guardrails\" claros porque a ferramenta, nas palavras literais de Cláudia Pereira, \"às vezes gosta de inventar\".",
+   "oral_tip": "Pormenor do áudio: Cláudia disse \"inventar\", não \"alucinações\". Citar sempre essa nuance se surgir a questão.",
+   "question": "O que são \"guardrails\" e de que forma a validação humana na Axians se liga ao Princípio da Precaução?"
+  },
+  {
+   "id": "p1-21",
+   "part": "obrigatorio",
+   "block": "Ética e Regulação IA",
+   "aula": "Aula 7 / Slide 8",
+   "term": "Ética por Desenho, Ética no Uso e Ética Social",
+   "author": "Eurofound (2022)",
+   "definition": "Três categorias de análise da ética digital no trabalho: Ética por desenho (princípios incorporados na conceção da tecnologia), Ética no uso (como trabalhadores, empresas e clientes usam a ferramenta) e Ética social (impacto macro na sociedade).",
+   "axians": "Na Axians, restringir dados ao Copilot assegura ética no uso, mas evitar enviesamento em currículos exige ética por desenho (corrigir dados/modelos) e a deslocação em \"contact centers\" convoca a ética social.",
+   "oral_tip": "Decora um exemplo da Axians para cada um dos 3 níveis: Desenho (vieses/guardrails), Uso (só Copilot/revisão), Social (emprego/género).",
+   "question": "Distinga ética por desenho, ética no uso e ética social (Eurofound, 2022) dando um exemplo do vosso estudo para cada uma."
+  },
+  {
+   "id": "p1-22",
+   "part": "obrigatorio",
+   "block": "Ética e Regulação IA",
+   "aula": "Aula 7 / Slide 8",
+   "term": "Seis Preocupações Éticas dos Algoritmos",
+   "author": "Mittelstadt et al. (2016); Tsamados et al. (2020)",
+   "definition": "1) Evidência inconclusiva (probabilística, sem causalidade); 2) Evidência inescrutável (caixa negra/opacidade); 3) Evidência enviesada (dados/valores não neutros); 4) Resultados injustos (discriminação); 5) Efeitos transformativos (privacidade/autonomia); 6) Rastreabilidade (dificuldade em atribuir responsabilidade por danos).",
+   "axians": "O exemplo ilustrativo dos currículos (90% homens) concretiza \"evidência enviesada\" e \"resultados injustos\". A pista futura sobre \"imputação jurídica em falhas de IA\" liga-se diretamente à \"rastreabilidade\".",
+   "oral_tip": "Saber listar as 6 de memória dá enorme segurança. Memoriza: 3 de evidência (inconclusiva, inescrutável, enviesada) + resultados injustos + efeitos transformativos + rastreabilidade.",
+   "question": "Quais são as preocupações éticas dos algoritmos segundo Mittelstadt et al. (2016) e quais se aplicam ao vosso caso?"
+  },
+  {
+   "id": "p1-23",
+   "part": "obrigatorio",
+   "block": "Ética e Regulação IA",
+   "aula": "Aula 7 / Slide 8",
+   "term": "Regulamento (UE) 2024/1689 (\"EU AI Act\") e ISO/IEC 42001",
+   "author": "Regulamento (UE) 2024/1689",
+   "definition": "Primeiro quadro jurídico horizontal da UE sobre IA, baseado em 4 níveis de risco: Inaceitável (proibido, ex.: pontuação social, inferir emoções no trabalho), Alto (regulado com conformidade prévia, ex.: recrutamento), Limitado (transparência, ex.: \"chatbots\") e Mínimo (sem restrições). ISO/IEC 42001 é a norma internacional de sistemas de gestão de IA.",
+   "axians": "Cláudia Pereira referiu certificação ISO/IEC 42001 e conformidade com o AI Act (registados como relato oral sem auditoria). A triagem de currículos é Risco Alto e agentes em \"contact centers\" implicam transparência (Risco Limitado).",
+   "oral_tip": "Lembra os 4 níveis exatos do AI Act e que recrutamento/currículos é Risco Alto; inferência de emoções no trabalho é Risco Inaceitável.",
+   "question": "Como classifica o Regulamento (UE) 2024/1689 os sistemas de IA e onde se enquadram os exemplos da entrevista?"
+  },
+  {
+   "id": "p1-24",
+   "part": "obrigatorio",
+   "block": "Método e Caso Axians",
+   "aula": "Aula 2 / Relatório Secção 2",
+   "term": "Estudo de caso qualitativo intensivo vs. Quantitativo extensivo e Análise Temática",
+   "author": "Aula 2 / Metodologia",
+   "definition": "Métodos quantitativos medem variáveis em escala para conhecimento extensivo e generalizável (\"quantos?\"); métodos qualitativos aprofundam causas e significados para conhecimento intensivo (\"como?\", \"porquê?\"). A análise temática codifica relatos em eixos conceptuais.",
+   "axians": "Realizámos um estudo de caso qualitativo intensivo via entrevista semiestruturada presencial (19 nov. 2026), codificada em dois eixos (Organização do Trabalho; Competências, IA e Ética). Não permite generalização estatística.",
+   "oral_tip": "Saber também a divisão em 3 duplas (só no PDF): José/Lucas (moderação/tempo), Tomás/Lautaro (triagem/guião), Gabriel/Stefano (registo/áudio/redação).",
+   "question": "Porque escolheram um método qualitativo intensivo e quais as suas limitações face a métodos quantitativos?"
+  },
+  {
+   "id": "p1-25",
+   "part": "obrigatorio",
+   "block": "Método e Caso Axians",
+   "aula": "Guião UC / Slides 2 e 9",
+   "term": "Posição Hierárquica (Gestão Intermédia) e Rigor Metodológico (\"sem auditoria\")",
+   "author": "Guião de TOT / Relatório",
+   "definition": "Regra científica central da UC: contextualizar sempre os testemunhos pela posição do entrevistado na hierarquia organizacional e declarar explicitamente quando dados provêm apenas de relato oral sem consulta documental.",
+   "axians": "Ouvimos dois \"Line of Business Managers\" com ~21 e ~18 anos de estabilidade e foco no negócio (leitura tendencialmente otimista). Falta ouvir juniores, consultores alocados em clientes e técnicos de \"Managed Services\".",
+   "oral_tip": "Se o convidado da Axians perguntar pelo \"sem auditoria\", explica que é regra científica de transparência da UC, nunca desconfiança pessoal.",
+   "question": "De que modo a posição hierárquica dos entrevistados condiciona os resultados do vosso estudo?"
+  },
+  {
+   "id": "p1-26",
+   "part": "obrigatorio",
+   "block": "Método e Caso Axians",
+   "aula": "PDF Relatório / Entrevista",
+   "term": "Termos operacionais da Axians (VINCI, Novabase, BU, Managed Services, Cloud Soberana, Softphone)",
+   "author": "Entrevista (19 nov. 2026)",
+   "definition": "Axians é marca TIC da VINCI Energies (grupo francês VINCI; holding em Portugal com Omexom, Actemium e Sotécnica); nasceu de unidades da Novabase (2017) em duas entidades (~2 500 pessoas): Digital Solutions (>1 000) e Digital Consulting. BU = Business Unit (ex.: \"Intelligent Digital Workspaces\"); \"Managed Services\" = gestão contínua de sistemas de clientes; soberania de dados = servidores na UE (Irlanda/Alemanha); \"softphone\" substituiu telefones fixos (\"pisa-papéis\").",
+   "axians": "Conhecer estes detalhes (muitos deles \"só no PDF\") evita bloqueios se o professor ou o convidado perguntarem pela história da empresa ou pela evolução nos últimos 10-15 anos.",
+   "oral_tip": "Decora as 3 frentes de evolução (10-15 anos): 1) Data centers -> Cloud (UE); 2) COVID desktops -> portáteis/Teams/Zoom; 3) Telefones fixos (\"pisa-papéis\") -> telemóveis/Teams softphone.",
+   "question": "Qual é a origem histórica da Axians em Portugal e que três grandes mudanças tecnológicas ocorreram nos últimos 10 a 15 anos?"
+  },
+  {
+   "id": "p2-01",
+   "part": "teorica",
+   "block": "Aulas 1-3: Trabalho e Direitos",
+   "aula": "Aula 1",
+   "term": "Trabalho vs. Emprego",
+   "author": "Aula 1",
+   "definition": "Trabalho é qualquer esforço físico ou mental para produzir bens ou serviços, remunerado ou não (ex.: trabalho doméstico, voluntariado). Emprego é trabalho estritamente remunerado, que serve de base ao acesso a direitos sociais (pensões, subsídios).",
+   "axians": "A Axians opera no emprego qualificado formal, mas a IA altera o conteúdo do trabalho (tarefas) e pode criar tempo de trabalho invisível e não remunerado fora de horas se falhar o direito à desconexão.",
+   "oral_tip": "Diferença imediata: todo o emprego é trabalho, mas nem todo o trabalho é emprego (remunerado + direitos sociais).",
+   "question": "Qual é a diferença conceptual entre \"trabalho\" e \"emprego\" e como se relaciona com o vosso caso?"
+  },
+  {
+   "id": "p2-02",
+   "part": "teorica",
+   "block": "Aulas 1-3: Trabalho e Direitos",
+   "aula": "Aulas 1 e 8",
+   "term": "Taylorismo, Fordismo e Pós-Fordismo",
+   "author": "Aulas 1 e 8",
+   "definition": "Taylorismo: divisão extrema em tarefas pequenas e repetitivas (separação conceção/execução). Fordismo: produção em massa estandardizada e trabalho em série. Pós-Fordismo: transição para serviços, globalização, flexibilidade, mobilidade de capital e sindicatos mais fracos.",
+   "axians": "A consultoria na Axians é pós-fordista (flexível, orientada a serviços e objetivos), mas em \"contact centers\" automatizados pode reaparecer uma lógica neo-taylorista de estandardização e menor autonomia.",
+   "oral_tip": "Ponte forte: Pós-Fordismo na consultoria vs. risco de neo-taylorismo (\"granularisation\") nas rotinas.",
+   "question": "O modelo de trabalho observado na Axians aproxima-se do fordismo ou do pós-fordismo? Justifique."
+  },
+  {
+   "id": "p2-03",
+   "part": "teorica",
+   "block": "Aulas 1-3: Trabalho e Direitos",
+   "aula": "Aula 2",
+   "term": "Abordagem Científica vs. Senso Comum",
+   "author": "Aula 2",
+   "definition": "Conhecimento científico é fundamentado, sistemático, verificável e crítico (perguntas bem formuladas, método adequado, revisão de literatura e dados empíricos). Senso comum baseia-se em opiniões, experiências soltas ou mitos.",
+   "axians": "Explica porque não adotámos acriticamente o discurso otimista dos gestores, distinguindo observação pontual (escritório pouco ocupado) de prova, e relato oral de auditoria documental.",
+   "oral_tip": "Liga isto às recomendações do guião: nem \"embaixadores\" nem \"inimigos\" da empresa.",
+   "question": "Como garantiram uma abordagem científica em vez de senso comum ao estudar a Axians?"
+  },
+  {
+   "id": "p2-04",
+   "part": "teorica",
+   "block": "Aulas 1-3: Trabalho e Direitos",
+   "aula": "Aula 3",
+   "term": "Desutilidade do trabalho vs. Perspetiva Eudemónica (Aristóteles)",
+   "author": "Aula 3",
+   "definition": "A visão económica clássica vê o trabalho como \"desutilidade\" (sacrifício compensado só pelo salário). A visão sociológica e eudemónica (Aristóteles) mostra que o trabalho gera identidade, relações, autoestima e utilidade social ativa.",
+   "axians": "Explica a preocupação de Cláudia Pereira com a perda de relações em remoto total e a valorização, pelos entrevistados, de tarefas de \"maior valor acrescentado\" e de uma cultura que não penaliza o erro.",
+   "oral_tip": "Não confundas eudemónica (realização e utilidade social) com hedonismo (mero prazer imediato).",
+   "question": "Como é que a perspetiva eudemónica do trabalho ajuda a compreender os depoimentos da Axians sobre o teletrabalho?"
+  },
+  {
+   "id": "p2-05",
+   "part": "teorica",
+   "block": "Aulas 1-3: Trabalho e Direitos",
+   "aula": "Aula 3",
+   "term": "Contrato de Trabalho vs. Prestação de Serviços e \"Falso trabalho independente\"",
+   "author": "Aula 3",
+   "definition": "Contrato de Trabalho (Código do Trabalho): há subordinação jurídica (ordens, horários, local) e direitos laborais. Prestação de Serviços (Código Civil): partes iguais, foco no resultado, autonomia total. Falso trabalho independente: recibos verdes usados para ocultar subordinação real.",
+   "axians": "É uma limitação explícita do relatório: não apurámos a distribuição dos vínculos na Axians (sem termo, a termo ou prestadores/subcontratados em projetos), essencial para avaliar segurança de juniores.",
+   "oral_tip": "Palavra mágica do Contrato de Trabalho: \"subordinação jurídica\".",
+   "question": "O que distingue um contrato de trabalho de uma prestação de serviços e porque incluíram os vínculos nas limitações?"
+  },
+  {
+   "id": "p2-06",
+   "part": "teorica",
+   "block": "Aulas 4-6: Impacto, Poder e Futuro",
+   "aula": "Aula 4",
+   "term": "\"Malfunction of technology\" vs. \"Well-functioning technology\"",
+   "author": "Hans Jonas (1984)",
+   "definition": "Hans Jonas distingue efeitos não intencionais causados por avarias/falhas (\"malfunction\", ex.: Chernobyl) dos causados pelo funcionamento normal e bem-sucedido da tecnologia (\"well-functioning\", ex.: poluição automóvel), sendo estes últimos o maior desafio moderno.",
+   "axians": "Na Axians, as \"alucinações\" são \"malfunction\", mas a pressão de preços em \"Managed Services\", a caducidade das certificações e a deslocação em \"contact centers\" vêm da IA a funcionar bem (\"well-functioning technology\").",
+   "oral_tip": "Conceito de altíssimo impacto para impressionar o Prof. Manuel Abrantes se ele perguntar pelos efeitos não intencionais.",
+   "question": "Segundo Hans Jonas (1984), os efeitos não intencionais que encontraram na Axians são de \"malfunction\" ou de \"well-functioning technology\"?"
+  },
+  {
+   "id": "p2-07",
+   "part": "teorica",
+   "block": "Aulas 4-6: Impacto, Poder e Futuro",
+   "aula": "Aula 4",
+   "term": "Destruição Criativa",
+   "author": "Schumpeter (1942)",
+   "definition": "Processo de mutação industrial que revoluciona a estrutura económica por dentro, destruindo continuamente modelos e empregos antigos enquanto cria novos, gerando vencedores, vencidos e conflitos tecnológicos.",
+   "axians": "Visível na substituição de \"data centers\" físicos por \"cloud\", de telefones fixos (\"pisa-papéis\") por \"softphone\" e de operadores de 1.ª linha por agentes de IA.",
+   "oral_tip": "Liga sempre Schumpeter à distribuição assimétrica de ganhos e perdas.",
+   "question": "Como se manifesta a \"destruição criativa\" de Schumpeter na evolução tecnológica descrita pela Axians?"
+  },
+  {
+   "id": "p2-08",
+   "part": "teorica",
+   "block": "Aulas 4-6: Impacto, Poder e Futuro",
+   "aula": "Aula 4",
+   "term": "Avaliação de Impacto (Inputs/Outputs/Impacto) e Abordagem Contrafactual",
+   "author": "EVALSED (2013)",
+   "definition": "Distingue \"inputs\" (recursos), \"outputs\" (realizações) e \"impacto\" (contributo real da intervenção, isolando outros fatores). A abordagem contrafactual pergunta \"o que teria acontecido sem a tecnologia?\", comparando grupo de tratamento e de controlo (mas enfrenta dilemas éticos, contágio, baixa validade externa e não abre a \"black box\").",
+   "axians": "O nosso estudo não é contrafactual: não prova estatisticamente que a IA causou sozinha o crescimento da Axians, mas permite abrir a \"caixa negra\" dos mecanismos quotidianos através da entrevista.",
+   "oral_tip": "Lembra a limitação-chave do contrafactual: mede o efeito médio, mas não abre a \"black box\" dos porquês (o que o nosso método qualitativo faz).",
+   "question": "Conseguem provar com o vosso estudo qual foi o impacto causal exato da IA na Axians? Como funcionaria uma abordagem contrafactual?"
+  },
+  {
+   "id": "p2-09",
+   "part": "teorica",
+   "block": "Aulas 4-6: Impacto, Poder e Futuro",
+   "aula": "Aula 4",
+   "term": "\"Papagaios estocásticos\" (\"Stochastic parrots\") e \"Ghost work\"",
+   "author": "Bender et al. (2021); Crawford (2021)",
+   "definition": "Visão cética dos LLMs como sistemas estatísticos que recombinam linguagem sem compreensão real; \"ghost work\" designa o trabalho humano invisível e mal pago (etiquetagem, moderação) que sustenta a IA.",
+   "axians": "Ajuda a explicar porque a Axians não confia a 100% nas respostas da IA (\"às vezes gosta de inventar\") e exige validação humana e \"guardrails\" rígidos.",
+   "oral_tip": "Usa isto para situar o debate da IA entre utópicos, distópicos e céticos (Bender et al.).",
+   "question": "O que significa a crítica dos \"papagaios estocásticos\" e como dialoga com a prática de validação na Axians?"
+  },
+  {
+   "id": "p2-10",
+   "part": "teorica",
+   "block": "Aulas 4-6: Impacto, Poder e Futuro",
+   "aula": "Aula 4",
+   "term": "Evidência empírica recente sobre IA e jovens (EUA vs. Dinamarca)",
+   "author": "Brynjolfsson et al. (2025); Humlum & Vestergaard (2025)",
+   "definition": "Brynjolfsson et al. (2025) encontraram uma queda de 13% no emprego de jovens (22-25 anos) em áreas muito expostas à IA generativa nos EUA (suporte ao cliente e desenvolvimento de software). Humlum & Vestergaard (2025), na Dinamarca, observaram ganhos modestos (~3% de poupança de tempo) sem quedas agregadas.",
+   "axians": "Reforça a hipótese do Slide 9: embora os gestores seniores vejam apenas ganhos, trabalhadores juniores e de suporte técnico são os mais expostos segundo a investigação recente, e o contexto institucional faz diferença.",
+   "oral_tip": "Número forte para usar na oral: queda de 13% nos jovens de 22-25 anos em software/suporte nos EUA (Brynjolfsson et al., 2025).",
+   "question": "O que mostra a evidência empírica recente sobre a IA nos trabalhadores jovens e como reforça a vossa crítica no Slide 9?"
+  },
+  {
+   "id": "p2-11",
+   "part": "teorica",
+   "block": "Aulas 4-6: Impacto, Poder e Futuro",
+   "aula": "Aula 5",
+   "term": "Desenvolvimento como Liberdade, Cedric Price e os 5 A's do Fosso Digital",
+   "author": "Amartya Sen (1999); Roberts & Hernandez (2018)",
+   "definition": "Para Sen, desenvolvimento não é PIB nem mais tecnologia, mas expandir capacidades e liberdades reais. Cedric Price pergunta: \"A tecnologia é a resposta, mas qual era a pergunta?\". O fosso digital envolve 5 A's: Availability, Affordability, Awareness, Accessibility e Ability.",
+   "axians": "A dualidade de clientes descrita por Cláudia Pereira (alguns sem saber o que é IA vs. outros muito avançados) mostra que o acesso não chega: pesam \"Ability\" (competências) e \"Affordability\" (custos da IA).",
+   "oral_tip": "Decora os 5 A's em inglês ou português: Disponibilidade, Preço, Consciência/Utilidade, Acessibilidade, Competências.",
+   "question": "Porque é que o fosso digital não é apenas \"ter ou não ter tecnologia\"? Relacione os 5 A's com a realidade dos clientes da Axians."
+  },
+  {
+   "id": "p2-12",
+   "part": "teorica",
+   "block": "Aulas 4-6: Impacto, Poder e Futuro",
+   "aula": "Aula 5",
+   "term": "Cinco Camadas do Poder Tecnológico e Concentração Geográfica da IA",
+   "author": "Stanford AI Index (2025/2026)",
+   "definition": "O poder digital concentra-se em 5 camadas: Dados, Infraestruturas (\"cloud\"/chips), Algoritmos/Modelos, Plataformas e Capital/Conhecimento. Mais de 90% dos modelos notáveis vêm da indústria privada, polarizados nos EUA (59) e na China (35).",
+   "axians": "A Axians Digital Solutions (empresa europeia/portuguesa) ilustra esta dependência estrutural: \"cloud\" e IA centradas na Microsoft/OpenAI/Anthropic (EUA) e videoconferência com parceiros chineses.",
+   "oral_tip": "Dado forte: >90% dos modelos notáveis são da indústria privada, concentrados nos EUA e China.",
+   "question": "Como é que a dependência de parceiros da Axians ilustra a concentração geopolítica e corporativa da IA?"
+  },
+  {
+   "id": "p2-13",
+   "part": "teorica",
+   "block": "Aulas 7-10: Ética, Precariedade, Sindicatos e PT",
+   "aula": "Aula 7",
+   "term": "Moral vs. Ética, Ética Normativa (3 correntes) e Ética vs. Direito",
+   "author": "Aula 7",
+   "definition": "Moral: conjunto de normas e valores que guiam a ação. Ética: estudo filosófico dessas normas. Ética normativa: Deontológica (dever/regras, Kant), Consequencialista/Utilitarista (resultados/bem-estar) e das Virtudes (caráter). Nem tudo o que é ético é lei, e a tecnologia avança mais depressa do que o Direito.",
+   "axians": "A proibição de dados em IAs públicas e o AI Act combinam regras/deveres (deontologia/Direito) com prevenção de danos (consequencialismo). Na desconexão, a lei existe (Lei n.º 83/2021) mas a prática quotidiana ainda pode ficar desfasada.",
+   "oral_tip": "Sabe distinguir bem as 3 éticas normativas: Deontológica (dever), Consequencialista (resultados), Virtudes (caráter).",
+   "question": "Qual a diferença entre Ética e Direito, e como se vê esse desfasamento no vosso trabalho?"
+  },
+  {
+   "id": "p2-14",
+   "part": "teorica",
+   "block": "Aulas 7-10: Ética, Precariedade, Sindicatos e PT",
+   "aula": "Aula 7",
+   "term": "Gestão Algorítmica, Caso Amazon (2018) e 7 Princípios da IA de Confiança",
+   "author": "Comissão Europeia (2019); Aula 7",
+   "definition": "Gestão algorítmica: algoritmos distribuem tarefas, avaliam e disciplinam trabalhadores. Caso Amazon (2018): ferramenta de recrutamento discriminou mulheres por dados históricos masculinos. 7 princípios (CE, 2019): supervisão humana; robustez/segurança; privacidade/dados; transparência; diversidade/equidade; bem-estar social/ambiental; responsabilização (\"accountability\").",
+   "axians": "O cenário dos 90% de homens dado por Cláudia Pereira replica o caso da Amazon (2018). A prática da Axians cobre supervisão humana e proteção de dados, ficando em aberto a responsabilização jurídica (\"accountability\").",
+   "oral_tip": "Citar o caso Amazon (2018) ao falar do exemplo dos 90% de homens no Slide 8 mostra domínio total da Aula 7.",
+   "question": "Que paralelo existe entre o exemplo dos currículos dado na entrevista da Axians e os casos reais estudados na Aula 7?"
+  },
+  {
+   "id": "p2-15",
+   "part": "teorica",
+   "block": "Aulas 7-10: Ética, Precariedade, Sindicatos e PT",
+   "aula": "Aula 8",
+   "term": "Precariedade (\"3 I's\"), 5 Fragmentações e \"Spillover\"",
+   "author": "Kalleberg & Vallas (2019); Heiland (2020); Eurofound",
+   "definition": "Precariedade assenta nos 3 I's: Incerteza, Instabilidade e Insegurança (risco transferido para o trabalhador). Heiland (2020) lista 5 fragmentações nas plataformas: legal, tecnológica, espacial, social e organizacional (\"granularisation\"). \"Spillover\": contágio de práticas digitais (disponibilidade 24/7, vigilância) para o emprego tradicional.",
+   "axians": "A Axians não é uma plataforma de \"gig economy\", mas o trabalho remoto disperso cria traços de fragmentação espacial (combatidos pela reunião mensal) e risco de \"spillover\" de disponibilidade fora de horas sem regras de desconexão.",
+   "oral_tip": "Os 3 I's são fáceis de fixar: Incerteza, Instabilidade, Insegurança. E \"spillover\" = contágio para o emprego tradicional.",
+   "question": "Mesmo não sendo uma plataforma como a Uber ou a Glovo, que conceitos da Aula 8 (fragmentação ou \"spillover\") dialogam com a Axians?"
+  },
+  {
+   "id": "p2-16",
+   "part": "teorica",
+   "block": "Aulas 7-10: Ética, Precariedade, Sindicatos e PT",
+   "aula": "Aula 8",
+   "term": "Espaço dos Fluxos e Instituições Incrustadas (\"Shell Institutions\")",
+   "author": "Castells (1996); Giddens (1999)",
+   "definition": "Espaço dos fluxos (Castells): a sociedade em rede organiza-se por fluxos globais de informação, capital e comunicação em vez de proximidade física. Instituições incrustadas (Giddens): mantêm o nome e aparência exterior (ex.: \"escritório\"), mas mudaram completamente por dentro.",
+   "axians": "O escritório físico no Edifício Atlantis tornou-se uma instituição transformada por dentro: em vez de presença fixa diária, serve de ponto de encontro mensal e espaço com \"phone booths\" ligados a fluxos digitais.",
+   "oral_tip": "Ótima resposta se o docente perguntar pela vossa observação do escritório quase vazio no dia da visita.",
+   "question": "Como podem interpretar o escritório quase vazio da Axians usando Castells (1996) ou as \"instituições incrustadas\" de Giddens?"
+  },
+  {
+   "id": "p2-17",
+   "part": "teorica",
+   "block": "Aulas 7-10: Ética, Precariedade, Sindicatos e PT",
+   "aula": "Aula 9",
+   "term": "Diálogo Social, Concertação Social, Negociação Coletiva, Atomização e 4 Cenários Sindicais",
+   "author": "OIT; Freire (2002); Eurofound (2021)",
+   "definition": "Diálogo social: troca de informação, consulta e negociação. Concertação social: tripartida no CPCS (Governo + CGTP-IN/UGT + CAP/CCP/CIP/CTP). Negociação coletiva: bipartida (trabalhadores vs. empregadores) para corrigir assimetrias de poder, gerando CCT, ACT ou AE (alargáveis por portarias de extensão). Digitalização/remoto promove individualização e atomização. 4 cenários sindicais: Marginalização, Dualização, Substituição, Revitalização.",
+   "axians": "A relação com sindicatos ou comissões de trabalhadores é uma pista futura do Slide 10. O trabalho remoto flexível e a avaliação individualizada por objetivos ilustram o risco de atomização num setor TIC com baixa sindicalização jovem.",
+   "oral_tip": "Diferença obrigatória: Concertação = tripartida (com Governo); Negociação coletiva = bipartida (sem Governo).",
+   "question": "Qual é a diferença entre concertação social e negociação coletiva, e porque é relevante investigar a representação laboral na Axians?"
+  },
+  {
+   "id": "p2-18",
+   "part": "teorica",
+   "block": "Aulas 7-10: Ética, Precariedade, Sindicatos e PT",
+   "aula": "Aula 10",
+   "term": "Transformação Digital em Portugal, DESI 2026, Estratégia Digital Nacional e Cadeias de Valor",
+   "author": "Comissão Europeia (2025/2026); Portugal Digital",
+   "definition": "Metas 2030 de Portugal: competências digitais básicas (59% -> 80%), especialistas TIC (5,4% -> 7%), mulheres TIC (22% -> 30%), PME com intensidade básica (64% -> 90%), empresas a usar IA (12% -> 75%) e Plano Nacional de Nuvem Soberana. Portugal destaca-se em fibra/5G e serviços públicos, mas atrasa-se nas PME e adoção empresarial de IA.",
+   "axians": "Liga-se em 4 pontos: 1) Axians (VINCI) contribui para \"upgrade\" nas cadeias de valor globais; 2) dualidade de clientes espelha a baixa média de IA nas empresas em PT (12%); 3) exemplo dos 90% homens ecoa a meta de mulheres TIC (22% -> 30%); 4) soberania de dados na UE liga-se à Nuvem Soberana.",
+   "oral_tip": "Estes 4 pontos ligam o teu trabalho diretamente à última aula teórica (Aula 10) - muito provável de sair nas perguntas!",
+   "question": "Como enquadram o caso da Axians no panorama da transformação digital em Portugal e nos indicadores do DESI 2026?"
+  }
+ ],
+ "authors": [
+  {
+   "author": "Acemoglu & Restrepo (2019)",
+   "concept": "Deslocação, produtividade, reintegração e composição",
+   "case": "Redução em \"contact centers\" vs. produtividade na consultoria e possíveis novas tarefas (agentes/validação)."
+  },
+  {
+   "author": "Braverman (1974)",
+   "concept": "\"Deskilling\" (estandardização e perda de autonomia)",
+   "case": "Risco condicional em funções rotineiras automatizadas (\"contact centers\")."
+  },
+  {
+   "author": "Collingridge (1980)",
+   "concept": "Dilema informação vs. controlo",
+   "case": "Controlo difícil na dependência Microsoft (Slide 4); incerteza inicial em agentes autónomos (Slide 9)."
+  },
+  {
+   "author": "Crawford (2021)",
+   "concept": "IA como infraestrutura sociotécnica concentrada",
+   "case": "Centralidade da Microsoft (OpenAI/Anthropic), custos materiais/operacionais e trabalho humano."
+  },
+  {
+   "author": "Eurofound (2020)",
+   "concept": "Teletrabalho, isolamento e hiperconectividade",
+   "case": "Risco de isolamento (combate via reunião mensal) e limites de horário na desconexão."
+  },
+  {
+   "author": "Eurofound (2022)",
+   "concept": "Qualidade do emprego e ética (desenho, uso, social)",
+   "case": "Tensão autonomia formal vs. controlo preventivo; articulação ética nos sistemas de IA."
+  },
+  {
+   "author": "Felstead & Henseke (2017)",
+   "concept": "Trabalho remoto, esforço e equilíbrio vida-trabalho",
+   "case": "Risco de intensificação laboral e fronteiras difusas entre tempo profissional e pessoal."
+  },
+  {
+   "author": "Giddens (1990)",
+   "concept": "Distanciamento / compressão espaço-tempo",
+   "case": "Gestão de equipas dispersas (Almeirim/Porto) e flexibilização fora do escritório."
+  },
+  {
+   "author": "Lei n.º 83/2021",
+   "concept": "Regime de teletrabalho e dever de abstenção de contacto",
+   "case": "Enquadramento legal do direito à desconexão (regras formais não apuradas na entrevista)."
+  },
+  {
+   "author": "Mittelstadt et al. (2016)",
+   "concept": "6 preocupações éticas dos algoritmos",
+   "case": "Evidência enviesada e resultados injustos (currículos 90% homens); rastreabilidade (imputação jurídica)."
+  },
+  {
+   "author": "Regulamento (UE) 2024/1689",
+   "concept": "EU AI Act (4 níveis de risco)",
+   "case": "Recrutamento/currículos como risco alto; conformidade declarada oralmente sem auditoria."
+  },
+  {
+   "author": "World Economic Forum (2025)",
+   "concept": "Future of Jobs Report 2025 (procura desigual)",
+   "case": "Expansão em IA/cibersegurança vs. declínio de funções administrativas rotineiras."
+  },
+  {
+   "author": "Zuboff (2019)",
+   "concept": "Capitalismo de vigilância (extração comercial)",
+   "case": "Contraste analítico: controlo preventivo de cibersegurança na Axians é distinto da vigilância de Zuboff."
+  }
+ ],
+ "traps": [
+  {
+   "id": "tr-01",
+   "statement": "Na entrevista, Cláudia Pereira afirmou que a Axians Portugal tem atualmente 90% de colaboradores do sexo masculino.",
+   "is_true": false,
+   "explanation": "FALSO. Os \"90% de homens\" foram usados por Cláudia Pereira como um cenário hipotético ilustrativo de como dados históricos desequilibrados podem enviesar uma IA na triagem de currículos - NÃO é uma estatística oficial de RH da Axians."
+  },
+  {
+   "id": "tr-02",
+   "statement": "Cláudia Pereira usou literalmente o termo técnico \"alucinações\" para descrever os erros da IA.",
+   "is_true": false,
+   "explanation": "FALSO. No áudio original, ela disse literalmente que a IA \"às vezes gosta de inventar\". Na defesa oral devem dizer: \"aquilo que descreveram como a IA inventar, ou seja, alucinações\"."
+  },
+  {
+   "id": "tr-03",
+   "statement": "O contrato de trabalho na Axians prevê residência a menos de 2 horas do escritório e 3 dias remotos + 2 dias presenciais.",
+   "is_true": true,
+   "explanation": "VERDADEIRO. No contrato são 3 dias remotos + 2 presenciais (e residência a menos de 2 horas), mas na prática das equipas analisadas não existe obrigatoriedade semanal."
+  },
+  {
+   "id": "tr-04",
+   "statement": "A reunião presencial mensal, os inquéritos mensais de sobrecarga e os webinars semanais de IA aplicam-se comprovadamente a todas as 2 500 pessoas da Axians em Portugal.",
+   "is_true": false,
+   "explanation": "FALSO. Essas práticas foram descritas especificamente para a área/equipa de Cláudia Pereira (Serviços Microsoft). Na oral devem dizer sempre \"nas áreas/equipas analisadas\"."
+  },
+  {
+   "id": "tr-05",
+   "statement": "A Axians Digital Solutions resultou da venda de unidades da Novabase ao grupo francês VINCI a partir de 2017, crescendo de 300-350 para mais de 1 000 trabalhadores.",
+   "is_true": true,
+   "explanation": "VERDADEIRO (ponto importante que só está detalhado no PDF). Em Portugal existem duas entidades (Digital Solutions e Digital Consulting) com cerca de 2 500 pessoas no total, sob a holding VINCI Energies Portugal."
+  },
+  {
+   "id": "tr-06",
+   "statement": "Os computadores corporativos da Axians bloqueiam tecnicamente o acesso ao ChatGPT, Claude e Gemini, impedindo totalmente de abrir esses sites.",
+   "is_true": false,
+   "explanation": "FALSO. Cláudia Pereira esclareceu que abrir ChatGPT, Claude ou Gemini faz aparecer um alerta de segurança (\"vais sair do espaço seguro\"), sem proibir tecnicamente o acesso - o que é proibido é carregar lá dados internos ou de clientes."
+  },
+  {
+   "id": "tr-07",
+   "statement": "O relatório conclui que a Axians incumpre a Lei n.º 83/2021 porque não respeita o direito à desconexão.",
+   "is_true": false,
+   "explanation": "FALSO. Nunca acusamos a empresa de incumprimento legal. Assinalamos que regras formais ou bloqueios técnicos de desconexão não foram apurados na entrevista (limite da recolha), o que pode deixar o limite a cargo da autorregulação individual."
+  },
+  {
+   "id": "tr-08",
+   "statement": "Na entrevista, Cláudia Pereira referiu ter uma equipa com perfis desde o 12.º ano até um doutorado em Biologia a trabalhar em tecnologia.",
+   "is_true": true,
+   "explanation": "VERDADEIRO (detalhe só no PDF, fora do Slide 7). Apesar de preferirem licenciaturas/mestrados em tecnologia ou gestão, valorizam sobretudo iniciativa e vontade de aprender."
+  },
+  {
+   "id": "tr-09",
+   "statement": "A Google foi indicada pelos entrevistados como parceiro central da Axians em inteligência artificial, a par da Microsoft.",
+   "is_true": false,
+   "explanation": "FALSO. A parceria central é com a Microsoft (que dá acesso a OpenAI e Anthropic), e na videoconferência trabalham com parceiros chineses. A Google foi mencionada apenas como eventual contingência futura."
+  },
+  {
+   "id": "tr-10",
+   "statement": "No relatório, afirmamos que o controlo de cibersegurança da Axians (cyber score e sem direitos de administrador) é um exemplo de capitalismo de vigilância de Zuboff (2019).",
+   "is_true": false,
+   "explanation": "FALSO. Afirmamos exatamente o oposto: distinguimo-lo da extração comercial de Zuboff (2019) e do \"bossware\", enquadrando-o como tensão na qualidade do emprego (Eurofound, 2022) entre autonomia formal e controlo preventivo."
+  },
+  {
+   "id": "tr-11",
+   "statement": "Nos últimos 10 a 15 anos, os entrevistados destacaram três grandes mudanças: migração para a Cloud (soberania na UE), passagem de desktops para portáteis acelerada pela COVID-19, e substituição de telefones fixos (\"pisa-papéis\") por Teams/telemóveis.",
+   "is_true": true,
+   "explanation": "VERDADEIRO (ponto importante que só está no PDF). Na soberania de dados na UE mencionaram servidores na Irlanda e na Alemanha (e futuramente Portugal)."
+  },
+  {
+   "id": "tr-12",
+   "statement": "A reserva explícita face a colocar o cartão de crédito num agente autónomo foi expressa por Cláudia Pereira depois de Nuno Bonifácio dar o exemplo do \"Muse\" da Meta.",
+   "is_true": true,
+   "explanation": "VERDADEIRO. No áudio original, Nuno menciona o exemplo do Muse da Meta (com limite diário) e Cláudia afirma: \"Eu não ponho o meu cartão de crédito no agente neste momento\" - ilustrando o problema da informação de Collingridge (1980)."
+  },
+  {
+   "id": "tr-13",
+   "statement": "Na Aula 9, \"concertação social\" e \"negociação coletiva\" significam exatamente a mesma coisa.",
+   "is_true": false,
+   "explanation": "FALSO. Concertação social é tripartida (inclui o Governo no CPCS, com CGTP-IN, UGT e confederações patronais); negociação coletiva é bipartida (trabalhadores/sindicatos vs. empregadores, sem o Governo) e produz CCT, ACT ou AE."
+  },
+  {
+   "id": "tr-14",
+   "statement": "Segundo Hans Jonas (1984), a pressão de preços em \"Managed Services\" e a redução de operadores em \"contact centers\" são exemplos de \"well-functioning technology\" e não de \"malfunction\".",
+   "is_true": true,
+   "explanation": "VERDADEIRO. Surgem exatamente porque a IA funciona bem e aumenta a eficiência - o que Hans Jonas considera o maior desafio ético e social das sociedades modernas."
+  }
+ ]
+};
+
+  const TARGET = new Date("2026-12-11T09:00:00Z"); // Lisboa em dezembro = UTC
+  const STORE_KEY = "tot_axians_treino_v1";        // mesma chave: o progresso anterior mantém-se
+  const THEME_KEY = "tot_axians_treino_theme";
+
+  const STATUS = {
+    0: { label: "Por classificar", short: "Por ver", cls: "" },
+    1: { label: "Rever já", short: "Rever já", cls: "s1" },
+    2: { label: "Hesitei", short: "Hesitei", cls: "s2" },
+    3: { label: "Domino", short: "Domino", cls: "s3" }
+  };
+
+  /* =========================================================
+     Utilitários
+     ========================================================= */
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const shuffle = arr => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const partOf = t => t.part === "obrigatorio"
+    ? { label: "Parte 1 · Relatório/Slides", cls: "obr" }
+    : { label: "Parte 2 · Matéria Teórica", cls: "teo" };
+  const matchesFilter = (t, filter) =>
+    !(filter === "obrigatorio" && t.part !== "obrigatorio") &&
+    !(filter === "teorica" && t.part !== "teorica") &&
+    !(filter === "weak" && rating(t.id) === 3);
+  const tag = (text, cls = "") => `<span class="tag ${cls}">${esc(text)}</span>`;
+
+  /* =========================================================
+     Estado persistente
+     ========================================================= */
+  const state = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      return { ratings: saved.ratings || {} };
+    } catch (e) { return { ratings: {} }; }
+  })();
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} };
+  const rating = id => state.ratings[id] || 0;
+
+  /* =========================================================
+     Tema
+     ========================================================= */
+  const applyTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    $("themeBtn").textContent = theme === "dark" ? "Tema claro" : "Tema escuro";
+  };
+  applyTheme(localStorage.getItem(THEME_KEY) ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  $("themeBtn").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+
+  /* =========================================================
+     Contagem decrescente
+     ========================================================= */
+  function updateCountdown() {
+    const diff = TARGET - Date.now();
+    const box = $("countdown");
+    if (diff <= 0) {
+      box.classList.add("done");
+      box.querySelector(".label").textContent = "Chegou o dia";
+      $("cdDigits").textContent = "Boa sorte!";
+      return false;
+    }
+    const s = Math.floor(diff / 1000);
+    const parts = [[Math.floor(s / 86400), "d"], [Math.floor(s % 86400 / 3600), "h"], [Math.floor(s % 3600 / 60), "min"], [s % 60, "s"]];
+    $("cdDigits").innerHTML = parts
+      .map(([v, u], i) => `<span>${i ? String(v).padStart(2, "0") : v}<small>${u}</small></span>`).join("");
+    return true;
+  }
+  if (updateCountdown()) {
+    const timer = setInterval(() => { if (!updateCountdown()) clearInterval(timer); }, 1000);
+  }
+
+  /* =========================================================
+     Progresso global
+     ========================================================= */
+  function updateProgress() {
+    const total = DATA.terms.length;
+    const n = { 1: 0, 2: 0, 3: 0 };
+    DATA.terms.forEach(t => { const r = rating(t.id); if (r) n[r]++; });
+    const none = total - n[1] - n[2] - n[3];
+    const pct = v => (v / total * 100).toFixed(2) + "%";
+    $("pgScore").textContent = `${n[3]} / ${total}`;
+    $("barG").style.width = pct(n[3]);
+    $("barA").style.width = pct(n[2]);
+    $("barR").style.width = pct(n[1]);
+    $("legend").innerHTML =
+      `<span><i class="dot g"></i>Domino <b>${n[3]}</b></span>` +
+      `<span><i class="dot a"></i>Hesitei <b>${n[2]}</b></span>` +
+      `<span><i class="dot r"></i>Rever já <b>${n[1]}</b></span>` +
+      `<span><i class="dot"></i>Por ver <b>${none}</b></span>`;
+  }
+
+  $("resetBtn").addEventListener("click", () => {
+    if (!confirm("Reiniciar todas as classificações dos flashcards?")) return;
+    state.ratings = {};
+    save();
+    refreshRatingsViews();
+    Flash.rebuild(false);
+  });
+
+  function refreshRatingsViews() {
+    updateProgress();
+    Glossary.render();
+  }
+
+  /* =========================================================
+     Separadores (com memória no endereço: #quiz, #glossary…)
+     ========================================================= */
+  const tabs = [...document.querySelectorAll(".tab")];
+  let activeTab = "flashcards";
+  function showTab(id) {
+    if (!tabs.some(t => t.dataset.tab === id)) id = "flashcards";
+    activeTab = id;
+    tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === id)));
+    document.querySelectorAll(".panel").forEach(p => { p.hidden = p.id !== "panel-" + id; });
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+  }
+  tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+  /* =========================================================
+     1 · Flashcards (recordação ativa + fila espaçada)
+     ========================================================= */
+  const Flash = (() => {
+    let queue = [], idx = 0, revealed = false;
+
+    [...new Set(DATA.terms.map(t => t.block))].forEach(b => $("fcBlock").add(new Option(b, b)));
+
+    function rebuild(doShuffle) {
+      const scope = $("fcScope").value, block = $("fcBlock").value;
+      let list = DATA.terms.filter(t => matchesFilter(t, scope) && (block === "all" || t.block === block));
+      if (doShuffle) list = shuffle(list);
+      else if (scope === "weak") list.sort((a, b) => rating(a.id) - rating(b.id)); // primeiro o que falhou/não foi visto
+      queue = list;
+      idx = 0;
+      $("fcCount").textContent = list.length;
+      render();
+    }
+
+    function render() {
+      revealed = false;
+      $("fcAnswer").hidden = true;
+      $("fcRates").hidden = true;
+
+      if (!queue.length) {
+        $("fcPos").textContent = "0 / 0";
+        $("fcTags").innerHTML = "";
+        $("fcStatus").innerHTML = "";
+        $("fcTitle").textContent = "Tudo dominado neste filtro!";
+        $("fcQuestion").textContent = 'Muda o filtro acima para "Todos os 44 termos" ou passa ao Quiz Rápido.';
+        $("fcSteps").hidden = true;
+        $("fcReveal").hidden = true;
+        return;
+      }
+
+      const t = queue[idx], p = partOf(t), st = STATUS[rating(t.id)];
+      $("fcSteps").hidden = false;
+      $("fcReveal").hidden = false;
+      $("fcPos").textContent = `Cartão ${idx + 1} / ${queue.length}`;
+      $("fcTags").innerHTML = tag(p.label, p.cls) + tag(t.block) + tag(t.aula);
+      $("fcStatus").innerHTML = tag(st.label, st.cls);
+      $("fcTitle").textContent = t.term;
+      $("fcQuestion").textContent = t.question;
+      $("fcDef").textContent = t.definition;
+      $("fcAx").textContent = t.axians;
+      $("fcAuthor").textContent = t.author;
+      $("fcTip").textContent = t.oral_tip;
+    }
+
+    function reveal() {
+      if (!queue.length || revealed) return;
+      revealed = true;
+      $("fcAnswer").hidden = false;
+      $("fcRates").hidden = false;
+      $("fcReveal").hidden = true;
+    }
+
+    function rate(level) {
+      if (!queue.length || !revealed) return;
+      const t = queue[idx];
+      state.ratings[t.id] = level;
+      save();
+      refreshRatingsViews();
+      // "Não sabia": volta a aparecer 3 cartões à frente
+      if (level === 1 && queue.length > 2) queue.splice(Math.min(idx + 3, queue.length), 0, t);
+      idx = idx < queue.length - 1 ? idx + 1 : 0;
+      render();
+    }
+
+    function step(d) {
+      if (!queue.length) return;
+      idx = (idx + d + queue.length) % queue.length;
+      render();
+    }
+
+    $("fcScope").addEventListener("change", () => rebuild(false));
+    $("fcBlock").addEventListener("change", () => rebuild(false));
+    $("fcShuffle").addEventListener("click", () => rebuild(true));
+    $("fcReveal").addEventListener("click", reveal);
+    $("fcPrev").addEventListener("click", () => step(-1));
+    $("fcNext").addEventListener("click", () => step(1));
+    $("fcRates").addEventListener("click", e => {
+      const b = e.target.closest("[data-rate]");
+      if (b) rate(Number(b.dataset.rate));
+    });
+
+    return { rebuild, reveal, rate, step, isRevealed: () => revealed };
+  })();
+
+  /* =========================================================
+     2 · Quiz rápido
+     ========================================================= */
+  const Quiz = (() => {
+    let items = [], idx = 0, correct = 0, streak = 0, answered = false;
+
+    function buildPool(mode) {
+      const pool = [];
+      if (mode !== "terms") {
+        DATA.authors.forEach(au => {
+          const distractors = shuffle(DATA.authors.filter(x => x.author !== au.author)).slice(0, 3).map(x => x.author);
+          pool.push({
+            tag: "Autores & Diplomas",
+            q: `Que autor ou diploma se associa diretamente a: "${au.concept}" (${au.case})?`,
+            correct: au.author,
+            options: shuffle([au.author, ...distractors]),
+            explain: `${au.author} -> ${au.concept}. Na Axians: ${au.case}`
+          });
+        });
+      }
+      if (mode !== "authors") {
+        DATA.terms.forEach(t => {
+          const distractors = shuffle(DATA.terms.filter(x => x.id !== t.id)).slice(0, 3).map(x => x.term);
+          const useAxians = Math.random() > 0.45;
+          pool.push({
+            tag: t.part === "obrigatorio" ? "Relatório / Slides" : `Matéria Teórica (${t.aula})`,
+            q: useAxians
+              ? "Qual destes conceitos explica melhor esta situação do caso Axians: " + t.axians
+              : "A que termo corresponde esta definição: " + t.definition,
+            correct: t.term,
+            options: shuffle([t.term, ...distractors]),
+            explain: `${t.term} (${t.author}). ${t.oral_tip}`
+          });
+        });
+      }
+      return pool;
+    }
+
+    function restart() {
+      items = shuffle(buildPool($("quizType").value)).slice(0, 12);
+      idx = correct = streak = 0;
+      render();
+    }
+
+    function stats() {
+      $("quizStats").innerHTML = `Certas: <b>${correct}</b> · Sequência: <b>${streak}</b>`;
+    }
+
+    function render() {
+      answered = false;
+      stats();
+      const done = idx >= items.length;
+      $("quizBody").hidden = done;
+      $("quizResult").hidden = !done;
+
+      if (done) {
+        const pct = Math.round(correct / items.length * 100);
+        $("quizPos").textContent = "Ronda concluída!";
+        $("quizTag").innerHTML = "";
+        $("quizResult").innerHTML =
+          `<div class="big">${correct} / ${items.length}</div>` +
+          `<p>Resultado final: ${pct}%. ${pct >= 85 ? "Excelente nível para a defesa oral!" : "Repete uma ronda focando os termos onde hesitaste."}</p>` +
+          `<button class="btn primary" data-action="quiz-restart">Nova ronda de 12 perguntas</button>`;
+        return;
+      }
+
+      const it = items[idx];
+      $("quizPos").textContent = `Pergunta ${idx + 1} / ${items.length}`;
+      $("quizTag").innerHTML = tag(it.tag, "obr");
+      $("quizQ").textContent = it.q;
+      $("quizFb").hidden = true;
+      $("quizNext").hidden = true;
+      $("quizOpts").innerHTML = it.options
+        .map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join("");
+    }
+
+    function choose(i) {
+      if (answered || idx >= items.length) return;
+      const it = items[idx], opt = it.options[i];
+      if (opt === undefined) return;
+      answered = true;
+      const buttons = [...$("quizOpts").children];
+      buttons.forEach((b, j) => {
+        b.disabled = true;
+        if (it.options[j] === it.correct) b.classList.add("correct");
+      });
+      const fb = $("quizFb");
+      if (opt === it.correct) {
+        correct++; streak++;
+        fb.className = "feedback ok";
+        fb.innerHTML = `<b>Certo!</b> ${esc(it.explain)}`;
+      } else {
+        buttons[i].classList.add("wrong");
+        streak = 0;
+        fb.className = "feedback ko";
+        fb.innerHTML = `<b>Atenção:</b> a resposta correta é "${esc(it.correct)}". ${esc(it.explain)}`;
+      }
+      fb.hidden = false;
+      $("quizNext").hidden = false;
+      stats();
+    }
+
+    function next() { if (answered) { idx++; render(); } }
+
+    $("quizOpts").addEventListener("click", e => {
+      const b = e.target.closest(".opt");
+      if (b) choose(Number(b.dataset.i));
+    });
+    $("quizResult").addEventListener("click", e => { if (e.target.closest("[data-action]")) restart(); });
+    $("quizRestart").addEventListener("click", restart);
+    $("quizType").addEventListener("change", restart);
+    $("quizNext").addEventListener("click", next);
+
+    return { restart, choose, next };
+  })();
+
+  /* =========================================================
+     3 · Armadilhas (verdadeiro / falso)
+     ========================================================= */
+  const Traps = (() => {
+    let queue = [], idx = 0, score = 0, answered = false;
+
+    function reset() {
+      queue = shuffle(DATA.traps);
+      idx = score = 0;
+      render();
+    }
+
+    function render() {
+      answered = false;
+      $("trapStats").innerHTML = `Certas: <b>${score}</b>`;
+      const done = idx >= queue.length;
+      $("trapBody").hidden = done;
+      $("trapResult").hidden = !done;
+
+      if (done) {
+        $("trapPos").textContent = "Fact-check concluído!";
+        $("trapResult").innerHTML =
+          `<div class="big">${score} / ${queue.length}</div>` +
+          `<p>Acertaste ${score} de ${queue.length} armadilhas factuais. ${score >= 12 ? "Estás blindado contra escorregadelas na sala!" : "Volta a rever os pontos onde falhaste."}</p>` +
+          `<button class="btn primary" data-action="trap-reset">Reiniciar 14 questões</button>`;
+        return;
+      }
+
+      $("trapPos").textContent = `Afirmação ${idx + 1} / ${queue.length}`;
+      $("trapQ").textContent = `"${queue[idx].statement}"`;
+      ["trapTrue", "trapFalse"].forEach(id => { $(id).disabled = false; $(id).className = ""; });
+      $("trapFb").hidden = true;
+      $("trapNext").hidden = true;
+    }
+
+    function answer(choice) {
+      if (answered || idx >= queue.length) return;
+      answered = true;
+      const it = queue[idx], picked = choice ? $("trapTrue") : $("trapFalse"), right = it.is_true ? $("trapTrue") : $("trapFalse");
+      $("trapTrue").disabled = $("trapFalse").disabled = true;
+      const ok = choice === it.is_true;
+      if (ok) score++;
+      else picked.classList.add("wrong");
+      right.classList.add("correct");
+      const fb = $("trapFb");
+      fb.className = "feedback " + (ok ? "ok" : "ko");
+      fb.textContent = it.explanation;
+      fb.hidden = false;
+      $("trapNext").hidden = false;
+      $("trapStats").innerHTML = `Certas: <b>${score}</b>`;
+    }
+
+    function next() { if (answered) { idx++; render(); } }
+
+    $("trapTrue").addEventListener("click", () => answer(true));
+    $("trapFalse").addEventListener("click", () => answer(false));
+    $("trapNext").addEventListener("click", next);
+    $("trapReset").addEventListener("click", reset);
+    $("trapResult").addEventListener("click", e => { if (e.target.closest("[data-action]")) reset(); });
+
+    return { reset, answer, next };
+  })();
+
+  /* =========================================================
+     4 · Glossário + tabela de autores
+     ========================================================= */
+  const Glossary = (() => {
+    $("authorsBody").innerHTML = DATA.authors
+      .map(a => `<tr><td>${esc(a.author)}</td><td>${esc(a.concept)}</td><td>${esc(a.case)}</td></tr>`).join("");
+
+    const highlight = (text, q) => {
+      const safe = esc(text);
+      if (!q) return safe;
+      const re = new RegExp("(" + esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      return safe.replace(re, "<mark>$1</mark>");
+    };
+
+    function render() {
+      const q = $("glossSearch").value.trim();
+      const ql = q.toLowerCase();
+      const filter = $("glossFilter").value;
+      const list = DATA.terms.filter(t => matchesFilter(t, filter) &&
+        (!ql || [t.term, t.author, t.definition, t.axians, t.block, t.aula].join(" ").toLowerCase().includes(ql)));
+
+      $("glossCount").textContent = list.length === DATA.terms.length ? "" : `${list.length} resultado${list.length === 1 ? "" : "s"}`;
+      if (!list.length) {
+        $("gloss").innerHTML = '<div class="empty">Nenhum termo encontrado para essa pesquisa.</div>';
+        return;
+      }
+      $("gloss").innerHTML = list.map(t => {
+        const p = partOf(t), st = STATUS[rating(t.id)];
+        return `<article class="g-item">
+          <div class="g-top">
+            <h3 class="g-title">${highlight(t.term, q)}</h3>
+            <div class="tags">${tag(t.aula, p.cls)}${tag(t.author)}${tag(st.short, st.cls)}</div>
+          </div>
+          <div class="g-body">
+            <div><h4>Definição</h4>${highlight(t.definition, q)}</div>
+            <div class="ax"><h4>Na Axians</h4>${highlight(t.axians, q)}</div>
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    $("glossSearch").addEventListener("input", render);
+    $("glossFilter").addEventListener("change", render);
+    return { render };
+  })();
+
+  /* =========================================================
+     Atalhos de teclado (dependem do separador ativo)
+     ========================================================= */
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const k = e.key;
+
+    if (activeTab === "flashcards") {
+      if (e.code === "Space") { e.preventDefault(); Flash.reveal(); }
+      else if (/^[123]$/.test(k) && Flash.isRevealed()) Flash.rate(Number(k));
+      else if (k === "ArrowRight") Flash.step(1);
+      else if (k === "ArrowLeft") Flash.step(-1);
+    } else if (activeTab === "quiz") {
+      if (/^[1-4]$/.test(k)) Quiz.choose(Number(k) - 1);
+      else if (k === "Enter" && !$("quizNext").hidden) { e.preventDefault(); Quiz.next(); }
+    } else if (activeTab === "traps") {
+      if (k === "v" || k === "V") Traps.answer(true);
+      else if (k === "f" || k === "F") Traps.answer(false);
+      else if (k === "Enter" && !$("trapNext").hidden) { e.preventDefault(); Traps.next(); }
+    }
+  });
+
+  /* =========================================================
+     Arranque
+     ========================================================= */
+  updateProgress();
+  Flash.rebuild(false);
+  Quiz.restart();
+  Traps.reset();
+  Glossary.render();
+  showTab(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
