@@ -3,341 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Treino dos Termos da Matéria Teórica - TOT · Grupo 3 (Axians)</title>
+<title>TOT · Grupo 3 (Axians) - Estudo</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* =========================================================
-   Tokens — tema claro (por omissão) e escuro
+   Tokens - minimalismo editorial (claro e escuro)
    ========================================================= */
 :root {
-  --bg: #F3F4F6;
+  --bg: #F6F7F9;
   --surface: #FFFFFF;
-  --surface-2: #F7F8FA;
-  --line: #E3E6EB;
-  --line-hi: #CDD2DA;
-  --ink: #0C0E12;
-  --ink-2: #343841;
-  --mute: #6A707B;
+  --surface-2: #F0F2F5;
+  --line: #E5E7EB;
+  --line-hi: #D1D5DB;
+  --ink: #111318;
+  --ink-2: #3F4550;
+  --mute: #6E7582;
   --blue: #0F5BC4;
-  --blue-soft: #E9F0FB;
+  --blue-soft: rgba(15, 91, 196, .09);
   --mag: #A3006F;
-  --mag-soft: #F9E8F2;
+  --mag-soft: rgba(163, 0, 111, .09);
   --green: #0B7F57;
-  --green-soft: #E2F3EB;
+  --green-soft: rgba(11, 127, 87, .10);
   --amber: #A86400;
-  --amber-soft: #FBF1DE;
+  --amber-soft: rgba(168, 100, 0, .10);
   --red: #C02A2A;
-  --red-soft: #FBE8E8;
-  --shadow: 0 1px 2px rgba(12, 14, 18, .04), 0 8px 24px rgba(12, 14, 18, .05);
-  --radius: 14px;
+  --red-soft: rgba(192, 42, 42, .10);
+  --radius: 12px;
+  --sb-w: 224px;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --disp: "Inter Tight", "Inter", -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0B0D12;
-  --surface: #131720;
-  --surface-2: #1A1F2B;
-  --line: #262E3D;
-  --line-hi: #38435A;
-  --ink: #F1F4F9;
-  --ink-2: #C3CAD7;
-  --mute: #8A95A8;
-  --blue: #5B9BFF;
-  --blue-soft: rgba(91, 155, 255, .14);
-  --mag: #F062AE;
-  --mag-soft: rgba(240, 98, 174, .14);
+  --bg: #0D1016;
+  --surface: #141821;
+  --surface-2: #1B202C;
+  --line: #232A38;
+  --line-hi: #343E52;
+  --ink: #F2F4F8;
+  --ink-2: #BFC7D5;
+  --mute: #7E889B;
+  --blue: #60A5FA;
+  --blue-soft: rgba(96, 165, 250, .12);
+  --mag: #F472B6;
+  --mag-soft: rgba(244, 114, 182, .12);
   --green: #34D399;
-  --green-soft: rgba(52, 211, 153, .13);
+  --green-soft: rgba(52, 211, 153, .12);
   --amber: #FBBF24;
-  --amber-soft: rgba(251, 191, 36, .13);
+  --amber-soft: rgba(251, 191, 36, .11);
   --red: #F87171;
-  --red-soft: rgba(248, 113, 113, .13);
-  --shadow: none;
+  --red-soft: rgba(248, 113, 113, .12);
   color-scheme: dark;
 }
 
-/* =========================================================
-   Base
-   ========================================================= */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 15px/1.55 var(--sans);
+  font: 15px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
-  transition: background-color .2s ease, color .2s ease;
+  transition: background-color .18s ease, color .18s ease;
 }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-h1, h2, h3, p { margin: 0; }
+h1, h2, h3, h4, p { margin: 0; }
 [hidden] { display: none !important; }
 
-.app { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
-
 /* =========================================================
-   Cabeçalho + contagem decrescente
+   Layout: Barra lateral minimalista + Área de estudo limpa
    ========================================================= */
-.masthead {
+.shell {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px 40px;
-  align-items: end;
-  padding-bottom: 28px;
+  grid-template-columns: var(--sb-w) minmax(0, 1fr);
+  min-height: 100vh;
 }
-.masthead h1 {
-  font: 600 34px/1.08 var(--disp);
-  letter-spacing: -.03em;
-}
-.masthead .sub { margin-top: 10px; color: var(--mute); font-size: 14px; max-width: 560px; }
-.masthead .sub b { color: var(--ink-2); font-weight: 600; }
 
-.countdown { text-align: right; }
-.countdown .label { font-size: 13px; color: var(--mute); font-weight: 500; }
-.countdown .digits {
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 24px 14px 18px;
   display: flex;
-  justify-content: flex-end;
-  gap: 14px;
-  margin: 4px 0 2px;
-  font: 600 40px/1 var(--disp);
-  letter-spacing: -.03em;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sb-top {
+  padding: 0 8px;
+}
+.sb-brand {
+  font: 600 17px/1.2 var(--disp);
+  letter-spacing: -.02em;
+}
+.sb-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.sb-cd {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--mute);
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--surface-2);
   font-variant-numeric: tabular-nums;
 }
-.countdown .digits span small {
-  font: 500 14px/1 var(--sans);
-  letter-spacing: 0;
-  color: var(--mute);
-  margin-left: 3px;
+.sb-cd strong {
+  color: var(--ink);
+  font-weight: 600;
 }
-.countdown .target { font-size: 14px; font-weight: 600; color: var(--mag); }
-.countdown.done .digits { font-size: 28px; }
 
-@media (max-width: 760px) {
-  .masthead { grid-template-columns: 1fr; }
-  .countdown { text-align: left; }
-  .countdown .digits { justify-content: flex-start; font-size: 32px; }
+.sb-nav {
+  display: grid;
+  gap: 4px;
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: background-color .15s ease, color .15s ease;
+}
+.sb-item:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.sb-item .sb-c {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.sb-item.pres[aria-current="page"] {
+  background: var(--mag-soft);
+  color: var(--mag);
+}
+.sb-item.pres[aria-current="page"] .sb-c { color: var(--mag); }
+.sb-item.teo[aria-current="page"] {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.sb-item.teo[aria-current="page"] .sb-c { color: var(--blue); }
+
+.sb-foot {
+  margin-top: auto;
+  padding: 12px 4px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.sb-link {
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--mute);
+}
+.sb-link:hover { background: var(--surface-2); color: var(--ink); }
+
+/* Mobile header (<= 820px) */
+.mob-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  gap: 8px;
+  align-items: center;
+}
+.mob-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  flex: 1;
+}
+.mob-switch button {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.mob-switch button.active-pres { background: var(--mag-soft); border-color: var(--mag); color: var(--mag); }
+.mob-switch button.active-teo { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+
+@media (max-width: 820px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .mob-bar { display: flex; }
 }
 
 /* =========================================================
-   Progresso global
+   Área Principal (centrada, calma, sem excesso de caixas)
    ========================================================= */
-.progress {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 18px 22px;
-  margin-bottom: 18px;
+.main {
+  min-width: 0;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 28px 88px;
 }
-.progress .score { font: 600 28px/1 var(--disp); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.progress .score small { display: block; margin-top: 6px; font: 500 12.5px/1 var(--sans); color: var(--mute); letter-spacing: 0; }
-.bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); }
-.bar i { display: block; height: 100%; transition: width .4s ease; }
+@media (max-width: 820px) {
+  .main { padding: 18px 16px 72px; }
+}
+
+/* Cabeçalho compacto numa linha (Título + Progresso discreto) */
+.ws-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 24px;
+  margin-bottom: 20px;
+}
+.ws-head h1 {
+  font: 600 28px/1.15 var(--disp);
+  letter-spacing: -.025em;
+}
+.prog-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 190px;
+}
+.prog-inline .prog-txt {
+  font-size: 12.5px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.prog-inline .prog-txt b { color: var(--ink); font-weight: 600; }
+.bar {
+  width: 190px;
+  height: 5px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--line);
+  display: flex;
+}
+.bar i { display: block; height: 100%; transition: width .35s ease; }
 .bar .g { background: var(--green); }
 .bar .a { background: var(--amber); }
 .bar .r { background: var(--red); }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12.5px; color: var(--mute); }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.legend b { color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
-.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--line-hi); }
-.dot.g { background: var(--green); } .dot.a { background: var(--amber); } .dot.r { background: var(--red); }
-@media (max-width: 760px) { .progress { grid-template-columns: 1fr; gap: 14px; } }
 
-/* =========================================================
-   Separadores (fixos no topo ao fazer scroll)
-   ========================================================= */
-.tabs-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg);
-  padding: 10px 0 14px;
-  margin-bottom: 8px;
+@media (max-width: 640px) {
+  .prog-inline { align-items: flex-start; width: 100%; }
+  .bar { width: 100%; }
 }
+
+/* Separadores minimalistas (linha inferior limpa) */
 .tabs {
   display: flex;
   gap: 4px;
-  padding: 4px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
   overflow-x: auto;
 }
 .tab {
-  flex: 1 0 auto;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  gap: 7px;
   background: transparent;
   border: 0;
-  border-radius: 9px;
-  padding: 10px 14px;
+  padding: 10px 14px 12px;
   font-size: 14px;
   font-weight: 600;
   color: var(--mute);
   white-space: nowrap;
-  transition: background-color .15s ease, color .15s ease;
+  transition: color .15s ease;
 }
-.tab:hover { color: var(--ink); background: var(--surface-2); }
-.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
-.tab .count {
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+#ws-apresentacao .tab[aria-selected="true"]::after { background: var(--mag); }
+#ws-teorica .tab[aria-selected="true"]::after { background: var(--blue); }
+.tab .c {
   font-size: 11.5px;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 99px;
-  background: var(--surface-2);
+  font-weight: 500;
   color: var(--mute);
   font-variant-numeric: tabular-nums;
 }
-.tab[aria-selected="true"] .count { background: rgba(255,255,255,.16); color: inherit; }
-:root[data-theme="dark"] .tab[aria-selected="true"] .count { background: rgba(0,0,0,.12); }
 
-.panel[hidden] { display: none; }
-.panel { animation: fade .25s ease; }
-@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.panel { animation: fade .18s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* =========================================================
-   Controlos, botões, etiquetas
-   ========================================================= */
-.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+/* Controlos leves */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
 .toolbar .spacer { flex: 1; }
-.toolbar .note { font-size: 13.5px; color: var(--mute); }
+.toolbar .note { font-size: 13px; color: var(--mute); }
+
 .select, .search {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 9px 12px;
-  font-size: 14px;
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13.8px;
   outline: none;
   transition: border-color .15s ease;
 }
 .select:focus, .search:focus { border-color: var(--blue); }
-.search { flex: 1; min-width: 240px; }
+.search { flex: 1; min-width: 210px; }
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   background: var(--surface);
   border: 1px solid var(--line-hi);
-  border-radius: 10px;
-  padding: 9px 15px;
-  font-size: 14px;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 13.8px;
   font-weight: 600;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  transition: background-color .15s ease, border-color .15s ease, filter .15s ease;
 }
 .btn:hover { background: var(--surface-2); }
 .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-.btn.primary:hover { filter: brightness(1.08); }
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.mag { background: var(--mag); border-color: var(--mag); color: #fff; }
+.btn.mag:hover { filter: brightness(1.07); }
 .btn.quiet { background: transparent; border-color: transparent; color: var(--mute); }
 .btn.quiet:hover { color: var(--ink); background: var(--surface-2); }
-.btn.small { padding: 7px 11px; font-size: 13px; }
 
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Tags discretas */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .tag {
   font-size: 12px;
   font-weight: 600;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 99px;
   background: var(--surface-2);
-  border: 1px solid var(--line);
   color: var(--ink-2);
 }
-.tag.obr { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
-.tag.teo { background: var(--mag-soft); border-color: transparent; color: var(--mag); }
-.tag.s3 { background: var(--green-soft); border-color: transparent; color: var(--green); }
-.tag.s2 { background: var(--amber-soft); border-color: transparent; color: var(--amber); }
-.tag.s1 { background: var(--red-soft); border-color: transparent; color: var(--red); }
+.tag.obr { background: var(--blue-soft); color: var(--blue); }
+.tag.teo { background: var(--mag-soft); color: var(--mag); }
+.tag.s3 { background: var(--green-soft); color: var(--green); }
+.tag.s2 { background: var(--amber-soft); color: var(--amber); }
+.tag.s1 { background: var(--red-soft); color: var(--red); }
 
+/* Cartão principal de foco */
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  padding: 30px 32px;
+  border-radius: 16px;
+  padding: 28px 30px;
 }
-@media (max-width: 760px) { .card { padding: 22px 20px; } }
-
+@media (max-width: 640px) { .card { padding: 20px 18px; } }
 .card-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 22px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
-.counter { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; font-weight: 500; }
+.counter { font-size: 12.5px; color: var(--mute); font-variant-numeric: tabular-nums; font-weight: 500; }
 
 kbd {
   font: 600 11px/1 var(--mono);
   background: var(--surface);
   border: 1px solid var(--line-hi);
-  border-bottom-width: 2px;
-  padding: 3px 6px;
-  border-radius: 5px;
+  padding: 2px 5px;
+  border-radius: 4px;
   color: var(--ink-2);
 }
-.hint { margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--mute); }
-.hint kbd { margin: 0 2px; }
+.hint { margin-top: 12px; text-align: center; font-size: 12px; color: var(--mute); }
 
 /* =========================================================
-   1 · Flashcards
+   Flashcards
    ========================================================= */
 .fc-title {
-  font: 600 30px/1.18 var(--disp);
-  letter-spacing: -.025em;
-  margin-bottom: 14px;
+  font: 600 26px/1.22 var(--disp);
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
   text-wrap: balance;
 }
-.fc-question { font-size: 17px; line-height: 1.55; color: var(--ink-2); max-width: 760px; }
-.steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: s;
-  font-size: 13px;
-  color: var(--mute);
-}
-.steps li { counter-increment: s; display: inline-flex; align-items: center; gap: 8px; }
-.steps li::before {
-  content: counter(s);
-  display: inline-grid;
-  place-items: center;
-  width: 20px; height: 20px;
-  border-radius: 50%;
-  border: 1px solid var(--line-hi);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
+.fc-question { font-size: 16.5px; line-height: 1.58; color: var(--ink-2); }
 
-.answer { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); animation: fade .25s ease; }
-.ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-@media (max-width: 760px) { .ans-grid { grid-template-columns: 1fr; gap: 18px; } }
-.ans-grid h3 { font-size: 12.5px; font-weight: 600; color: var(--mute); margin-bottom: 8px; }
+.answer {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  animation: fade .18s ease;
+}
+.ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.ans-grid.one { grid-template-columns: 1fr; }
+@media (max-width: 700px) { .ans-grid { grid-template-columns: 1fr; gap: 16px; } }
+.ans-grid h3 { font-size: 12px; font-weight: 600; color: var(--mute); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
 .ans-grid .ax h3 { color: var(--blue); }
-.ans-grid p { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
-.source { margin-top: 20px; font-size: 13.5px; color: var(--mute); }
+.ans-grid .ax-m h3 { color: var(--mag); }
+.ans-grid p { font-size: 15px; line-height: 1.62; color: var(--ink); }
+.source { margin-top: 16px; font-size: 13px; color: var(--mute); }
 .source b { color: var(--ink); font-weight: 600; }
 .tip {
   margin-top: 14px;
-  padding: 13px 16px;
-  border-radius: 10px;
+  padding: 11px 14px;
+  border-radius: 9px;
   background: var(--amber-soft);
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: 13.8px;
 }
 .tip b { color: var(--amber); font-weight: 600; }
 
@@ -346,302 +453,570 @@ kbd {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 10px;
+  margin-top: 24px;
 }
-.fc-nav { display: flex; gap: 8px; flex-wrap: wrap; }
-.rates { display: flex; gap: 8px; flex-wrap: wrap; }
+.fc-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.rates { display: flex; gap: 6px; flex-wrap: wrap; }
 .rate {
-  border: 1px solid transparent;
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-size: 14px;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 13.5px;
   font-weight: 600;
-  transition: filter .15s ease;
 }
-.rate:hover { filter: brightness(.96); }
+.rate:hover { filter: brightness(.95); }
 .rate.r1 { background: var(--red-soft); color: var(--red); }
 .rate.r2 { background: var(--amber-soft); color: var(--amber); }
 .rate.r3 { background: var(--green-soft); color: var(--green); }
-.rate kbd { margin-right: 6px; }
+.rate kbd { margin-right: 5px; background: transparent; border-color: currentColor; opacity: .75; }
 
 /* =========================================================
-   2 · Quiz  ·  3 · Armadilhas
+   Quiz e Armadilhas
    ========================================================= */
-.q-text { font: 600 21px/1.42 var(--disp); letter-spacing: -.015em; margin-bottom: 22px; text-wrap: pretty; }
-.options { display: grid; gap: 10px; }
+.q-text { font: 600 19.5px/1.44 var(--disp); letter-spacing: -.015em; margin-bottom: 18px; }
+.options { display: grid; gap: 9px; }
 .opt {
   display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 12px;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
   align-items: start;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line-hi);
-  border-radius: 12px;
-  padding: 14px 16px;
-  font-size: 15px;
-  transition: background-color .15s ease, border-color .15s ease;
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 14.5px;
+  transition: border-color .14s ease, background-color .14s ease;
 }
 .opt .k {
   display: inline-grid; place-items: center;
-  width: 24px; height: 24px; border-radius: 6px;
-  background: var(--surface-2); border: 1px solid var(--line);
-  font: 600 12px/1 var(--mono); color: var(--mute);
+  width: 22px; height: 22px; border-radius: 5px;
+  background: var(--surface-2);
+  font: 600 11.5px/1 var(--mono); color: var(--mute);
 }
 .opt:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
 .opt:disabled { cursor: default; }
 .opt.correct { background: var(--green-soft); border-color: var(--green); }
 .opt.wrong { background: var(--red-soft); border-color: var(--red); }
 
-.tf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .tf button {
-  padding: 18px;
-  border-radius: 12px;
+  padding: 15px;
+  border-radius: 10px;
   border: 1px solid var(--line-hi);
   background: var(--surface);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  transition: background-color .15s ease, border-color .15s ease;
 }
 .tf button:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
 .tf button:disabled { cursor: default; }
 .tf button.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 .tf button.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
 
-.feedback { margin-top: 18px; padding: 14px 16px; border-radius: 12px; font-size: 14.5px; line-height: 1.6; animation: fade .2s ease; }
+.feedback { margin-top: 16px; padding: 13px 15px; border-radius: 10px; font-size: 14px; line-height: 1.58; }
 .feedback.ok { background: var(--green-soft); }
 .feedback.ko { background: var(--red-soft); }
 .feedback b { font-weight: 600; }
 .feedback.ok b { color: var(--green); }
 .feedback.ko b { color: var(--red); }
-.next-row { margin-top: 18px; display: flex; justify-content: flex-end; }
-
-.result { text-align: center; padding: 26px 0 8px; }
-.result .big { font: 600 56px/1 var(--disp); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.result p { margin-top: 12px; color: var(--ink-2); }
-.result .btn { margin-top: 20px; }
+.next-row { margin-top: 16px; display: flex; justify-content: flex-end; }
+.result { text-align: center; padding: 24px 0 8px; }
+.result .big { font: 600 48px/1 var(--disp); font-variant-numeric: tabular-nums; }
+.result p { margin-top: 10px; color: var(--ink-2); }
+.result .btn { margin-top: 18px; }
 
 /* =========================================================
-   4 · Glossário
+   Sub-filtros em pill (para não despejar tudo de uma vez)
    ========================================================= */
-.section-title { font: 600 20px/1.2 var(--disp); letter-spacing: -.02em; margin: 0 0 14px; }
-.section-title small { font: 500 13px var(--sans); color: var(--mute); margin-left: 8px; letter-spacing: 0; }
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.seg button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+  transition: background-color .14s ease, color .14s ease, border-color .14s ease;
+}
+.seg button:hover { color: var(--ink); border-color: var(--line-hi); }
+.seg button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 40px; }
-.authors { width: 100%; border-collapse: collapse; font-size: 14px; }
-.authors th, .authors td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.authors th { font-size: 12.5px; font-weight: 600; color: var(--mute); background: var(--surface-2); }
+/* =========================================================
+   Guião & Slides (limpo e focado num colega de cada vez)
+   ========================================================= */
+.people-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.p-chip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+.p-chip:hover { border-color: var(--line-hi); color: var(--ink); }
+.p-chip.active { background: var(--mag-soft); border-color: var(--mag); color: var(--mag); }
+
+.slide-list { display: grid; gap: 14px; }
+.s-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+.s-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.s-title { font: 600 18px/1.25 var(--disp); letter-spacing: -.015em; }
+.s-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 700px) { .s-cols { grid-template-columns: 1fr; gap: 14px; } }
+.s-col h4 { margin: 0 0 7px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--mute); }
+.s-col.ax h4 { color: var(--mag); }
+.s-col ul { margin: 0; padding-left: 17px; font-size: 13.8px; color: var(--ink-2); }
+.s-col li { margin-bottom: 5px; }
+.s-rigor {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--amber-soft);
+  font-size: 13.2px;
+  color: var(--ink);
+}
+.s-rigor b { color: var(--amber); }
+.s-details { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.s-details summary { font-size: 13.5px; font-weight: 600; color: var(--blue); cursor: pointer; user-select: none; }
+.s-speech {
+  margin-top: 10px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.s-bridge { margin-top: 9px; font-size: 13.2px; color: var(--mag); font-weight: 600; }
+
+/* =========================================================
+   Resumos PDF (leitura limpa, sem grelha caótica)
+   ========================================================= */
+.stack { display: grid; gap: 12px; }
+.item-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px 20px;
+}
+.item-box h3 { font: 600 16.5px/1.3 var(--disp); margin: 6px 0 8px; }
+.item-box p { font-size: 14px; color: var(--ink-2); line-height: 1.58; }
+.item-box ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+.item-box li { margin-bottom: 6px; }
+
+.facts-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.fact-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 14px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.fact-row:last-child { border-bottom: 0; }
+.fact-row .fk { font-weight: 600; color: var(--ink); }
+.fact-row .fv { color: var(--ink-2); }
+@media (max-width: 640px) { .fact-row { grid-template-columns: 1fr; gap: 3px; } }
+
+.quotes-stack { display: grid; gap: 10px; margin-bottom: 20px; }
+.q-line {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 11px 11px 0;
+  padding: 14px 18px;
+}
+.q-line blockquote { margin: 4px 0 6px; font: 500 15.5px/1.45 var(--disp); color: var(--ink); }
+.q-line .q-who { font-size: 12.5px; color: var(--mute); }
+
+.nuance-box {
+  background: var(--amber-soft);
+  border-radius: 13px;
+  padding: 16px 20px;
+}
+.nuance-box h3 { font: 600 15px/1.3 var(--disp); color: var(--amber); margin-bottom: 8px; }
+.nuance-box ul { margin: 0; padding-left: 18px; font-size: 13.8px; color: var(--ink); }
+.nuance-box li { margin-bottom: 5px; }
+
+/* Glossário & Tabela de Autores */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+.authors { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+.authors th, .authors td { text-align: left; padding: 11px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.authors th { font-size: 12px; font-weight: 600; color: var(--mute); background: var(--surface-2); }
 .authors tr:last-child td { border-bottom: 0; }
 .authors td:first-child { font-weight: 600; color: var(--blue); white-space: nowrap; }
 .authors td:last-child { color: var(--ink-2); }
-@media (max-width: 720px) { .authors td:first-child { white-space: normal; } }
+@media (max-width: 640px) { .authors td:first-child { white-space: normal; } }
 
-.gloss { display: grid; gap: 12px; }
-.g-item {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-}
-.g-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-.g-title { font: 600 17.5px/1.3 var(--disp); letter-spacing: -.01em; }
-.g-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 14px; color: var(--ink-2); }
-.g-body h4 { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--mute); }
+.gloss { display: grid; gap: 10px; }
+.g-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.g-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.g-title { font: 600 16.5px/1.3 var(--disp); }
+.g-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 13.8px; color: var(--ink-2); }
+.g-body h4 { margin: 0 0 4px; font-size: 11.5px; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing: .04em; }
 .g-body .ax h4 { color: var(--blue); }
-@media (max-width: 760px) { .g-body { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 700px) { .g-body { grid-template-columns: 1fr; gap: 12px; } }
 mark { background: var(--amber-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
-.empty { text-align: center; padding: 48px 20px; color: var(--mute); }
-
-/* Rodapé */
-.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--mute); }
+.empty { text-align: center; padding: 40px 20px; color: var(--mute); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <!-- ================= CABEÇALHO ================= -->
-  <header class="masthead">
-    <div>
-      <h1>Treino dos Termos da Matéria Teórica</h1>
-      <p class="sub"><b>TOT · Grupo 3 (Axians)</b> · Discussão Final: Sexta-feira, 11 de dezembro de 2026 · 09h00 - 09h30 · Sala P2.03</p>
-    </div>
-    <div class="countdown" id="countdown" aria-live="polite">
-      <div class="label">Faltam</div>
-      <div class="digits" id="cdDigits">—</div>
-      <div class="target">para a Apresentação Final</div>
-    </div>
-  </header>
-
-  <!-- ================= PROGRESSO ================= -->
-  <section class="progress" aria-label="Progresso global">
-    <div class="score"><span id="pgScore">0 / 44</span><small>termos dominados</small></div>
-    <div>
-      <div class="bar" aria-hidden="true"><i class="g" id="barG"></i><i class="a" id="barA"></i><i class="r" id="barR"></i></div>
-      <div class="legend" id="legend"></div>
-    </div>
-    <button class="btn quiet small" id="resetBtn" title="Limpar todo o progresso guardado">Reiniciar progresso</button>
-  </section>
-
-  <!-- ================= SEPARADORES ================= -->
-  <div class="tabs-wrap">
-    <nav class="tabs" role="tablist" aria-label="Modos de treino">
-      <button class="tab" role="tab" data-tab="flashcards" aria-selected="true">Flashcards <span class="count" id="fcCount">44</span></button>
-      <button class="tab" role="tab" data-tab="quiz" aria-selected="false">Quiz Rápido <span class="count">Autores &amp; Termos</span></button>
-      <button class="tab" role="tab" data-tab="traps" aria-selected="false">Armadilhas do Áudio/PDF <span class="count">14 V/F</span></button>
-      <button class="tab" role="tab" data-tab="glossary" aria-selected="false">Glossário <span class="count">44</span></button>
-    </nav>
+<!-- Mobile switcher -->
+<div class="mob-bar">
+  <div class="mob-switch">
+    <button id="mobBtnPres" data-area="apresentacao">Apresentação</button>
+    <button id="mobBtnTeo" data-area="teorica">Matéria Teórica</button>
   </div>
+  <button class="sb-link" id="mobThemeBtn">Tema</button>
+</div>
 
-  <!-- ================= 1 · FLASHCARDS ================= -->
-  <section class="panel" id="panel-flashcards" role="tabpanel">
-    <div class="toolbar">
-      <select class="select" id="fcScope" aria-label="Âmbito">
-        <option value="all">Todos os 44 termos</option>
-        <option value="obrigatorio">Só Parte 1 - Obrigatórios (Relatório/Slides · 26)</option>
-        <option value="teorica">Só Parte 2 - Aulas Teóricas 1-10 (18)</option>
-        <option value="weak">Apenas o que ainda NÃO domino (Foco cirúrgico)</option>
-      </select>
-      <select class="select" id="fcBlock" aria-label="Bloco temático">
-        <option value="all">Todos os blocos temáticos</option>
-      </select>
-      <button class="btn" id="fcShuffle">Baralhar fila</button>
+<div class="shell">
+  <!-- ================= BARRA LATERAL MINIMALISTA ================= -->
+  <aside class="sidebar" aria-label="Categorias de estudo">
+    <div class="sb-top">
+      <div class="sb-brand">TOT · Grupo 3</div>
+      <div class="sb-meta">Axians · Sexta 09h00 · P2.03</div>
+      <div class="sb-cd" id="countdown" aria-live="polite">
+        <span>Faltam</span> <strong id="cdDigits">-</strong>
+      </div>
     </div>
 
-    <article class="card">
-      <div class="card-head">
-        <div class="tags" id="fcTags"></div>
-        <div style="display:flex;align-items:center;gap:12px">
-          <span id="fcStatus"></span>
-          <span class="counter" id="fcPos"></span>
-        </div>
-      </div>
+    <nav class="sb-nav">
+      <button class="sb-item pres" id="navAreaPres" data-area="apresentacao" aria-current="page">
+        <span>Apresentação</span>
+        <span class="sb-c" id="sbPresScore">0/22</span>
+      </button>
+      <button class="sb-item teo" id="navAreaTeo" data-area="teorica">
+        <span>Matéria Teórica</span>
+        <span class="sb-c" id="sbTeoScore">0/44</span>
+      </button>
+    </nav>
 
-      <h2 class="fc-title" id="fcTitle"></h2>
-      <p class="fc-question" id="fcQuestion"></p>
-      <ol class="steps" id="fcSteps">
-        <li>Define o termo em voz alta</li>
-        <li>Liga a 1 facto concreto da Axians</li>
-        <li>Fecha com o autor/lei ou nuance</li>
-      </ol>
+    <div class="sb-foot">
+      <button class="sb-link" id="themeBtn">Tema escuro</button>
+      <button class="sb-link" id="resetBtn" title="Limpar todo o progresso guardado">Reiniciar</button>
+    </div>
+  </aside>
 
-      <div class="answer" id="fcAnswer" hidden>
-        <div class="ans-grid">
-          <div><h3>Definição rigorosa</h3><p id="fcDef"></p></div>
-          <div class="ax"><h3>Ligação à Axians Digital Solutions</h3><p id="fcAx"></p></div>
-        </div>
-        <p class="source">Referência / Origem: <b id="fcAuthor"></b></p>
-        <p class="tip"><b>Dica para a oral:</b> <span id="fcTip"></span></p>
-      </div>
+  <!-- ================= ÁREA PRINCIPAL ================= -->
+  <main class="main">
 
-      <div class="fc-actions">
-        <div class="fc-nav">
-          <button class="btn quiet" id="fcPrev">&larr; Anterior</button>
-          <button class="btn primary" id="fcReveal">Mostrar resposta</button>
-          <button class="btn quiet" id="fcNext">Seguinte &rarr;</button>
+    <!-- ==========================================================
+         ÁREA 1 · APRESENTAÇÃO (PDF, SLIDES E FALAS)
+         ========================================================== -->
+    <div id="ws-apresentacao">
+      <header class="ws-head">
+        <h1>Apresentação &amp; PDF</h1>
+        <div class="prog-inline">
+          <div class="prog-txt"><b id="presScore">0 / 22</b> cartões dominados</div>
+          <div class="bar" aria-hidden="true"><i class="g" id="presBarG"></i><i class="a" id="presBarA"></i><i class="r" id="presBarR"></i></div>
         </div>
-        <div class="rates" id="fcRates" hidden>
-          <button class="rate r1" data-rate="1"><kbd>1</kbd>Não sabia (volta já)</button>
-          <button class="rate r2" data-rate="2"><kbd>2</kbd>Hesitei</button>
-          <button class="rate r3" data-rate="3"><kbd>3</kbd>Domino</button>
-        </div>
-      </div>
-    </article>
-    <p class="hint">Atalhos: <kbd>Espaço</kbd> mostrar resposta · <kbd>1</kbd> Não sabia · <kbd>2</kbd> Hesitei · <kbd>3</kbd> Domino · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navegar</p>
-  </section>
+      </header>
 
-  <!-- ================= 2 · QUIZ ================= -->
-  <section class="panel" id="panel-quiz" role="tabpanel" hidden>
-    <div class="toolbar">
-      <select class="select" id="quizType" aria-label="Tipo de quiz">
-        <option value="mixed">Misto (Termos + 13 Autores/Leis + Casos Axians)</option>
-        <option value="authors">Só os 13 Autores &amp; Diplomas do Relatório</option>
-        <option value="terms">Só Definição / Caso Axians &rarr; Termo</option>
-      </select>
-      <button class="btn primary" id="quizRestart">Nova ronda de 12 perguntas</button>
+      <nav class="tabs" role="tablist" aria-label="Modos da Apresentação">
+        <button class="tab" role="tab" data-ptab="p-flashcards" aria-selected="true">Flashcards <span class="c" id="pfcCount">22</span></button>
+        <button class="tab" role="tab" data-ptab="p-slides" aria-selected="false">Guião &amp; Slides <span class="c">6</span></button>
+        <button class="tab" role="tab" data-ptab="p-pdf" aria-selected="false">Resumos PDF</button>
+        <button class="tab" role="tab" data-ptab="p-quiz" aria-selected="false">Quiz <span class="c">12</span></button>
+      </nav>
+
+      <!-- P1 · FLASHCARDS APRESENTAÇÃO -->
+      <section class="panel" id="panel-p-flashcards" role="tabpanel">
+        <div class="toolbar">
+          <select class="select" id="pfcScope" aria-label="Filtro de cartões">
+            <option value="all">Todos os 22 cartões</option>
+            <option value="colegas">Partes dos colegas (Slides 1-11)</option>
+            <option value="pdf">Só no PDF (Pontos cegos)</option>
+            <option value="axians">Perguntas do Convidado da Axians</option>
+            <option value="weak">Só o que ainda não domino</option>
+          </select>
+          <button class="btn" id="pfcShuffle">Baralhar</button>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="tags" id="pfcTags"></div>
+            <span class="counter" id="pfcPos"></span>
+          </div>
+
+          <h2 class="fc-title" id="pfcTitle"></h2>
+          <p class="fc-question" id="pfcQuestion"></p>
+
+          <div class="answer" id="pfcAnswer" hidden>
+            <div class="ans-grid one">
+              <div class="ax-m"><h3>Resposta</h3><p id="pfcAnsText"></p></div>
+            </div>
+            <p class="tip"><b>Dica Q&amp;A:</b> <span id="pfcTip"></span></p>
+          </div>
+
+          <div class="fc-actions">
+            <div class="fc-nav">
+              <button class="btn quiet" id="pfcPrev">&larr; Anterior</button>
+              <button class="btn mag" id="pfcReveal">Mostrar resposta</button>
+              <button class="btn quiet" id="pfcNext">Seguinte &rarr;</button>
+            </div>
+            <div class="rates" id="pfcRates" hidden>
+              <button class="rate r1" data-prate="1"><kbd>1</kbd>Rever</button>
+              <button class="rate r2" data-prate="2"><kbd>2</kbd>Hesitei</button>
+              <button class="rate r3" data-prate="3"><kbd>3</kbd>Domino</button>
+            </div>
+          </div>
+        </article>
+        <p class="hint"><kbd>Espaço</kbd> resposta · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> classificar · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navegar</p>
+      </section>
+
+      <!-- P2 · GUIÃO & SLIDES -->
+      <section class="panel" id="panel-p-slides" role="tabpanel" hidden>
+        <div class="people-bar" id="workPeopleBar"></div>
+        <div class="toolbar">
+          <button class="btn" id="workToggleSpeeches">Expandir todas as falas</button>
+          <span class="spacer"></span>
+          <span class="note">Alvo: 8m35s · 5 cliques · Slide 11 no Q&amp;A</span>
+        </div>
+        <div class="slide-list" id="workSlideList"></div>
+      </section>
+
+      <!-- P3 · RESUMOS PDF (em 3 vistas limpas para não sobrecarregar) -->
+      <section class="panel" id="panel-p-pdf" role="tabpanel" hidden>
+        <div class="seg" role="tablist" aria-label="Vista do PDF">
+          <button data-pdfview="blindspots" aria-selected="true">O que SÓ está no PDF (5)</button>
+          <button data-pdfview="sections" aria-selected="false">Resumo por Secção (1-4)</button>
+          <button data-pdfview="facts" aria-selected="false">Dados, Citações &amp; Áudio</button>
+        </div>
+
+        <div id="pdf-blindspots" class="stack"></div>
+        <div id="pdf-sections" class="stack" hidden></div>
+        <div id="pdf-facts" hidden>
+          <div class="facts-list" id="workFactsList"></div>
+          <div class="quotes-stack" id="workQuotesList"></div>
+          <div class="nuance-box">
+            <h3>5 cuidados de rigor face ao áudio original</h3>
+            <ul id="workNuancesList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- P4 · QUIZ DA APRESENTAÇÃO -->
+      <section class="panel" id="panel-p-quiz" role="tabpanel" hidden>
+        <div class="toolbar">
+          <span class="note">12 perguntas sobre o PDF, os 11 slides e as partes dos colegas.</span>
+          <span class="spacer"></span>
+          <button class="btn mag" id="pQuizRestart">Reiniciar</button>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="tags" id="pQuizTag"></div>
+            <span class="counter"><span id="pQuizPos"></span> · <span id="pQuizStats"></span></span>
+          </div>
+          <div id="pQuizBody">
+            <h2 class="q-text" id="pQuizQ"></h2>
+            <div class="options" id="pQuizOpts"></div>
+            <div class="feedback" id="pQuizFb" hidden></div>
+            <div class="next-row"><button class="btn mag" id="pQuizNext" hidden>Seguinte &rarr;</button></div>
+          </div>
+          <div class="result" id="pQuizResult" hidden></div>
+        </article>
+        <p class="hint"><kbd>1</kbd>-<kbd>4</kbd> escolher · <kbd>Enter</kbd> seguinte</p>
+      </section>
     </div>
 
-    <article class="card">
-      <div class="card-head">
-        <div class="tags" id="quizTag"></div>
-        <span class="counter"><span id="quizPos"></span> · <span id="quizStats"></span></span>
-      </div>
-      <div id="quizBody">
-        <h2 class="q-text" id="quizQ"></h2>
-        <div class="options" id="quizOpts"></div>
-        <div class="feedback" id="quizFb" hidden></div>
-        <div class="next-row"><button class="btn primary" id="quizNext" hidden>Seguinte &rarr;</button></div>
-      </div>
-      <div class="result" id="quizResult" hidden></div>
-    </article>
-    <p class="hint">Atalhos: <kbd>1</kbd>–<kbd>4</kbd> escolher opção · <kbd>Enter</kbd> seguinte</p>
-  </section>
-
-  <!-- ================= 3 · ARMADILHAS ================= -->
-  <section class="panel" id="panel-traps" role="tabpanel" hidden>
-    <div class="toolbar">
-      <span class="note">Testa os pontos cegos do PDF e as 5 nuances do áudio original para não escorregar frente ao docente nem à Axians.</span>
-      <span class="spacer"></span>
-      <button class="btn" id="trapReset">Reiniciar 14 questões</button>
-    </div>
-
-    <article class="card">
-      <div class="card-head">
-        <span class="tag">Verdadeiro ou falso?</span>
-        <span class="counter"><span id="trapPos"></span> · <span id="trapStats"></span></span>
-      </div>
-      <div id="trapBody">
-        <h2 class="q-text" id="trapQ"></h2>
-        <div class="tf">
-          <button id="trapTrue">Verdadeiro</button>
-          <button id="trapFalse">Falso (Armadilha)</button>
+    <!-- ==========================================================
+         ÁREA 2 · MATÉRIA TEÓRICA (100% DA V1)
+         ========================================================== -->
+    <div id="ws-teorica" hidden>
+      <header class="ws-head">
+        <h1>Matéria Teórica</h1>
+        <div class="prog-inline">
+          <div class="prog-txt"><b id="pgScore">0 / 44</b> termos dominados</div>
+          <div class="bar" aria-hidden="true"><i class="g" id="barG"></i><i class="a" id="barA"></i><i class="r" id="barR"></i></div>
         </div>
-        <div class="feedback" id="trapFb" hidden></div>
-        <div class="next-row"><button class="btn primary" id="trapNext" hidden>Próxima afirmação &rarr;</button></div>
-      </div>
-      <div class="result" id="trapResult" hidden></div>
-    </article>
-    <p class="hint">Atalhos: <kbd>V</kbd> Verdadeiro · <kbd>F</kbd> Falso · <kbd>Enter</kbd> seguinte</p>
-  </section>
+      </header>
 
-  <!-- ================= 4 · GLOSSÁRIO ================= -->
-  <section class="panel" id="panel-glossary" role="tabpanel" hidden>
-    <h2 class="section-title">Tabela Rápida: Os 13 Autores e Diplomas do Relatório</h2>
-    <div class="table-wrap">
-      <table class="authors">
-        <thead><tr><th>Autor / Diploma</th><th>Conceito-Chave</th><th>Onde entra na Axians</th></tr></thead>
-        <tbody id="authorsBody"></tbody>
-      </table>
+      <nav class="tabs" role="tablist" aria-label="Modos da Matéria Teórica">
+        <button class="tab" role="tab" data-ttab="t-flashcards" aria-selected="true">Flashcards <span class="c" id="fcCount">44</span></button>
+        <button class="tab" role="tab" data-ttab="t-quiz" aria-selected="false">Quiz Rápido <span class="c">12</span></button>
+        <button class="tab" role="tab" data-ttab="t-traps" aria-selected="false">Armadilhas V/F <span class="c">14</span></button>
+        <button class="tab" role="tab" data-ttab="t-glossary" aria-selected="false">Glossário &amp; Autores</button>
+      </nav>
+
+      <!-- T1 · FLASHCARDS TEÓRICA -->
+      <section class="panel" id="panel-t-flashcards" role="tabpanel">
+        <div class="toolbar">
+          <select class="select" id="fcScope" aria-label="Âmbito">
+            <option value="all">Todos os 44 termos</option>
+            <option value="obrigatorio">Parte 1 - Relatório/Slides (26)</option>
+            <option value="teorica">Parte 2 - Aulas Teóricas 1-10 (18)</option>
+            <option value="weak">Só o que ainda não domino</option>
+          </select>
+          <select class="select" id="fcBlock" aria-label="Bloco temático">
+            <option value="all">Todos os blocos</option>
+          </select>
+          <button class="btn" id="fcShuffle">Baralhar</button>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="tags" id="fcTags"></div>
+            <span class="counter" id="fcPos"></span>
+          </div>
+
+          <h2 class="fc-title" id="fcTitle"></h2>
+          <p class="fc-question" id="fcQuestion"></p>
+
+          <div class="answer" id="fcAnswer" hidden>
+            <div class="ans-grid">
+              <div><h3>Definição</h3><p id="fcDef"></p></div>
+              <div class="ax"><h3>Na Axians</h3><p id="fcAx"></p></div>
+            </div>
+            <p class="source">Referência: <b id="fcAuthor"></b></p>
+            <p class="tip"><b>Dica oral:</b> <span id="fcTip"></span></p>
+          </div>
+
+          <div class="fc-actions">
+            <div class="fc-nav">
+              <button class="btn quiet" id="fcPrev">&larr; Anterior</button>
+              <button class="btn primary" id="fcReveal">Mostrar resposta</button>
+              <button class="btn quiet" id="fcNext">Seguinte &rarr;</button>
+            </div>
+            <div class="rates" id="fcRates" hidden>
+              <button class="rate r1" data-rate="1"><kbd>1</kbd>Rever</button>
+              <button class="rate r2" data-rate="2"><kbd>2</kbd>Hesitei</button>
+              <button class="rate r3" data-rate="3"><kbd>3</kbd>Domino</button>
+            </div>
+          </div>
+        </article>
+        <p class="hint"><kbd>Espaço</kbd> resposta · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> classificar · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navegar</p>
+      </section>
+
+      <!-- T2 · QUIZ TEÓRICA -->
+      <section class="panel" id="panel-t-quiz" role="tabpanel" hidden>
+        <div class="toolbar">
+          <select class="select" id="quizType" aria-label="Tipo de quiz">
+            <option value="mixed">Misto (Termos + 13 Autores/Leis)</option>
+            <option value="authors">Só os 13 Autores &amp; Diplomas</option>
+            <option value="terms">Só Definição / Caso &rarr; Termo</option>
+          </select>
+          <button class="btn primary" id="quizRestart">Nova ronda</button>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div class="tags" id="quizTag"></div>
+            <span class="counter"><span id="quizPos"></span> · <span id="quizStats"></span></span>
+          </div>
+          <div id="quizBody">
+            <h2 class="q-text" id="quizQ"></h2>
+            <div class="options" id="quizOpts"></div>
+            <div class="feedback" id="quizFb" hidden></div>
+            <div class="next-row"><button class="btn primary" id="quizNext" hidden>Seguinte &rarr;</button></div>
+          </div>
+          <div class="result" id="quizResult" hidden></div>
+        </article>
+        <p class="hint"><kbd>1</kbd>-<kbd>4</kbd> escolher · <kbd>Enter</kbd> seguinte</p>
+      </section>
+
+      <!-- T3 · ARMADILHAS V/F -->
+      <section class="panel" id="panel-t-traps" role="tabpanel" hidden>
+        <div class="toolbar">
+          <span class="note">14 afirmações de Verdadeiro ou Falso sobre nuances do áudio, PDF e matéria.</span>
+          <span class="spacer"></span>
+          <button class="btn" id="trapReset">Reiniciar</button>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="tag">Verdadeiro ou falso?</span>
+            <span class="counter"><span id="trapPos"></span> · <span id="trapStats"></span></span>
+          </div>
+          <div id="trapBody">
+            <h2 class="q-text" id="trapQ"></h2>
+            <div class="tf">
+              <button id="trapTrue">Verdadeiro</button>
+              <button id="trapFalse">Falso (Armadilha)</button>
+            </div>
+            <div class="feedback" id="trapFb" hidden></div>
+            <div class="next-row"><button class="btn primary" id="trapNext" hidden>Seguinte &rarr;</button></div>
+          </div>
+          <div class="result" id="trapResult" hidden></div>
+        </article>
+        <p class="hint"><kbd>V</kbd> Verdadeiro · <kbd>F</kbd> Falso · <kbd>Enter</kbd> seguinte</p>
+      </section>
+
+      <!-- T4 · GLOSSÁRIO & AUTORES (em 2 vistas limpas) -->
+      <section class="panel" id="panel-t-glossary" role="tabpanel" hidden>
+        <div class="seg" role="tablist" aria-label="Vista do Glossário">
+          <button data-gview="terms" aria-selected="true">Glossário (44 termos)</button>
+          <button data-gview="authors" aria-selected="false">13 Autores &amp; Diplomas</button>
+        </div>
+
+        <div id="g-terms">
+          <div class="toolbar">
+            <input type="search" class="search" id="glossSearch" placeholder="Pesquisar termo, autor, lei ou exemplo...">
+            <select class="select" id="glossFilter" aria-label="Filtro">
+              <option value="all">Todos (44)</option>
+              <option value="obrigatorio">Relatório/Slides (26)</option>
+              <option value="teorica">Aulas 1-10 (18)</option>
+              <option value="weak">Ainda não domino</option>
+            </select>
+          </div>
+          <div class="gloss" id="gloss"></div>
+        </div>
+
+        <div id="g-authors" hidden>
+          <div class="table-wrap">
+            <table class="authors">
+              <thead><tr><th>Autor / Diploma</th><th>Conceito-Chave</th><th>Na Axians</th></tr></thead>
+              <tbody id="authorsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <h2 class="section-title">Glossário Completo Pesquisável (44 Termos)<small id="glossCount"></small></h2>
-    <div class="toolbar">
-      <input type="search" class="search" id="glossSearch" placeholder="Pesquisar termo, autor, lei ou exemplo (ex.: Collingridge, 83/2021, Amazon, DESI)...">
-      <select class="select" id="glossFilter" aria-label="Filtro">
-        <option value="all">Todos os 44</option>
-        <option value="obrigatorio">Parte 1 · Relatório/Slides (26)</option>
-        <option value="teorica">Parte 2 · Aulas 1-10 (18)</option>
-        <option value="weak">Só o que ainda não domino</option>
-      </select>
-    </div>
-    <div class="gloss" id="gloss"></div>
-  </section>
-
-  <footer class="foot">
-    <span>O progresso fica guardado neste navegador.</span>
-    <button class="btn quiet small" id="themeBtn">Tema escuro</button>
-  </footer>
+  </main>
 </div>
 
 <script>
 (() => {
   "use strict";
 
-  /* =========================================================
-     Dados (conteúdo inalterado)
-     ========================================================= */
   const DATA = {
  "terms": [
   {
@@ -1325,23 +1700,771 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
    "is_true": true,
    "explanation": "VERDADEIRO. Surgem exatamente porque a IA funciona bem e aumenta a eficiência - o que Hans Jonas considera o maior desafio ético e social das sociedades modernas."
   }
+ ],
+ "slides": [
+  {
+   "num": 1,
+   "person_id": "jose",
+   "person": "José Franco",
+   "part_label": "Pessoa 1",
+   "window": "0:00 - 0:20",
+   "duration": "~20s",
+   "clicks": 0,
+   "title": "Capa - A tecnologia não decide sozinha",
+   "on_screen": [
+    "Título: \"A tecnologia não decide sozinha\"",
+    "Subtítulo: \"Trabalho, inteligência artificial e controlo digital na Axians Digital Solutions\"",
+    "Nomes e números dos 6 alunos do Grupo 3 + Prof. Manuel Abrantes + LTDIA, 1.º ano, Iscte-Sintra (Dezembro de 2026)",
+    "Foto de grupo na sede com Cláudia Pereira e Nuno Bonifácio (Edifício Atlantis, Lisboa, 19 de novembro de 2026)"
+   ],
+   "anchors": [
+    "Saudação breve ao Prof. Manuel Abrantes e ao convidado da Axians.",
+    "Apresentar o Grupo 3 e o caso numa frase: Axians Digital Solutions, entrevista a dois \"Line of Business Managers\".",
+    "Tese central: a tecnologia não decide sozinha; os efeitos dependem de escolhas de gestão, relações de poder, regulação e posições.",
+    "Mapa rápido da exposição: tarefas e parcerias -> espaço e controlo -> competências e ética -> cenários futuros e limites."
+   ],
+   "rigor_note": "Lembrar que docente e convidado já leram o relatório: não resumir o trabalho todo, focar logo nas conclusões e tensões analíticas.",
+   "speech": "Bom dia, Professor Manuel Abrantes e convidado da Axians. Somos o Grupo 3 e o nosso estudo de caso analisa o trabalho digital e a IA na Axians Digital Solutions. Como já leram o relatório, vamos focar estes minutos nas principais conclusões e tensões analíticas. A nossa ideia central é simples: a tecnologia não decide sozinha. Os seus efeitos dependem de escolhas de gestão, relações de poder, regulação e da posição de quem trabalha. Vamos percorrer primeiro as tarefas e parcerias, depois o teletrabalho e o controlo, a seguir competências e ética, e fechamos com os cenários futuros e os limites do nosso estudo.",
+   "bridge": ""
+  },
+  {
+   "num": 2,
+   "person_id": "jose",
+   "person": "José Franco",
+   "part_label": "Pessoa 1",
+   "window": "0:20 - 1:25",
+   "duration": "~1m05s",
+   "clicks": 0,
+   "title": "Tese não determinista, caso e método",
+   "on_screen": [
+    "Título: \"Recusamos o determinismo tecnológico.\"",
+    "Subtítulo: \"Escolhas, poder e regulação (Lei n.º 83/2021; Regulamento (UE) 2024/1689).\"",
+    "Dois eixos: \"Organização do trabalho\" (tarefas, teletrabalho e controlo) e \"Competências, IA e ética\" (qualificações, IA e salvaguardas).",
+    "Dupla condição: \"Usa e desenha soluções digitais\" + barras 2017 (300-350) -> Hoje (mais de 1 000) - Axians Digital Solutions (relato oral).",
+    "Método: \"2 gestores intermédios (~21 e ~18 anos) · dados orais sem auditoria\" - Serviços Microsoft e Colaboração/Vídeo (C. Pereira & N. Bonifácio, comunicação pessoal, 19 de novembro de 2026).",
+    "Foto da zona de espera (Piso 5, Edifício Atlantis)."
+   ],
+   "anchors": [
+    "Explicar a recusa do determinismo: ferramentas digitais são mediadas por decisões de gestão, poder e regulação (Lei n.º 83/2021 e Regulamento (UE) 2024/1689).",
+    "Enunciar os 2 eixos de análise do estudo.",
+    "Dupla condição da Axians Digital Solutions: usa internamente modelos digitais/híbridos e constrói essas ferramentas para clientes externos.",
+    "Crescimento declarado: de 300-350 (2017) para mais de 1 000 na Digital Solutions (~2 500 nas duas Axians em Portugal).",
+    "Contextualizar a recolha: entrevista presencial a 2 gestores intermédios (~21 e ~18 anos de casa), assumindo dados orais sem auditoria documental."
+   ],
+   "rigor_note": "Cuidado de precisão: dizer \"visita e entrevista presencial\" (15h00-16h45 foi a duração total da sessão) e deixar claro que \"sem auditoria\" é regra científica da UC, nunca desconfiança.",
+   "speech": "Partimos de uma perspetiva não determinista: as ferramentas digitais não geram resultados automáticos, porque são mediadas por decisões de gestão, relações de poder e enquadramentos legais como a Lei n.º 83/2021 e o Regulamento (UE) 2024/1689. Estruturámos a análise em dois eixos: organização do trabalho e competências, IA e ética. A Axians Digital Solutions é um caso particularmente rico pela sua dupla condição: opera internamente em modelos digitais e híbridos ao mesmo tempo que constrói essas soluções para clientes externos, tendo crescido, segundo os entrevistados, de 300 a 350 trabalhadores em 2017 para mais de mil hoje. A nossa recolha baseou-se numa entrevista presencial a dois gestores intermédios com cerca de duas décadas na organização - a Dr.ª Cláudia Pereira e o Dr. Nuno Bonifácio - assumindo desde início que os dados quantitativos e de conformidade assentam no relato oral, sem auditoria documental.",
+   "bridge": "Agora o Gabriel começa pelo que mudou nas tarefas e nas parcerias tecnológicas."
+  },
+  {
+   "num": 3,
+   "person_id": "gabriel",
+   "person": "Gabriel Azevedo",
+   "part_label": "Pessoa 2",
+   "window": "1:25 - 2:20",
+   "duration": "~55s",
+   "clicks": 1,
+   "title": "IA nas tarefas e dois efeitos não intencionais",
+   "on_screen": [
+    "Título: \"Horas de análise documental passam a cinco minutos\"",
+    "Comparação visual: Análise de um caderno de encargos - Antes (horas) vs. Com agente interno (≈ 5 minutos; criado por C. Pereira: resumos e riscos).",
+    "Citação direta: \"Não nos tira trabalho. Vem orientar o nosso trabalho para tarefas que exijam mais acompanhamento ou de maior valor acrescentado.\" (Nuno Bonifácio, comunicação pessoal, 19 de novembro de 2026).",
+    "[CLIQUE 1] \"Mas a eficiência traz dois efeitos não intencionais\": (1) Pressão de preços em Managed Services (clientes pedem preços menores; licenças e operação podem superar o custo de um trabalhador - C. Pereira); (2) Deslocação em contact centers (menos operadores de 1.ª linha a par dos ganhos na consultoria - Acemoglu & Restrepo, 2019)."
+   ],
+   "anchors": [
+    "Explicar o que é um caderno de encargos (documento com regras/requisitos de um cliente): passou de horas para ~5 minutos com agente interno criado por C. Pereira (resumos e riscos).",
+    "Referir outros usos diários: atas no Teams, sínteses no SharePoint, traduções, tom de e-mails e rascunhos.",
+    "Visão dos entrevistados: complementaridade, não substituição nas suas funções (N. Bonifácio).",
+    "[CLIQUE] Dois efeitos não intencionais: pressão de preços em \"Managed Services\" (custos da IA podem superar um trabalhador) e redução de operadores de 1.ª linha em \"contact centers\" (efeito de deslocação - Acemoglu & Restrepo, 2019)."
+   ],
+   "rigor_note": "Nuance do áudio: Cláudia falou de forma genérica nos \"custos da IA\" poderem superar o custo de uma pessoa (sem detalhar faturas de licenças). Em discurso indireto, sintetizar a citação sem parecer que se leu mal o slide.",
+   "speech": "No dia a dia, onde é que a IA está a ter mais impacto? Sobretudo na análise de documentos. Quando um cliente envia um caderno de encargos - aquele documento enorme com as regras e requisitos de um projeto -, a equipa demorava horas a lê-lo. Hoje, com um agente interno, obtém em cerca de cinco minutos um resumo e os principais riscos, além de usar IA para atas, traduções e e-mails. Para os entrevistados, isto não substitui as suas funções: como resumiu Nuno Bonifácio, não lhes tira trabalho, orienta-o para tarefas de maior valor acrescentado. [CLIQUE] Mas, como não somos deterministas, esta eficiência traz dois efeitos não intencionais: Primeiro, em Managed Services, há clientes a pedir preços mais baixos assumindo menos mão de obra, esquecendo que os custos da própria IA podem ultrapassar o custo de um trabalhador. Segundo, nos contact centers dos clientes, agentes de IA já fazem o primeiro atendimento e reduzem os operadores humanos necessários. Ou seja, enquanto na consultoria aumenta a produtividade, nas tarefas repetitivas já substitui pessoas - o efeito de deslocação descrito por Acemoglu e Restrepo.",
+   "bridge": ""
+  },
+  {
+   "num": 4,
+   "person_id": "gabriel",
+   "person": "Gabriel Azevedo",
+   "part_label": "Pessoa 2",
+   "window": "2:20 - 2:55",
+   "duration": "~35s",
+   "clicks": 0,
+   "title": "Parcerias tecnológicas e Dilema de Collingridge",
+   "on_screen": [
+    "Título: \"Mudar de parceiro tecnológico tem um custo elevado\"",
+    "Esquema de rede: Axians -> Microsoft (ligação central · OpenAI e Anthropic) e Parceiros chineses (videoconferência).",
+    "Nota: \"Critério Gartner · mudar exige alto investimento, avaliação de risco e certificação.\"",
+    "Gráfico de Collingridge (marcador à direita): \"Axians hoje - enraizamento operacional\" (capacidade de controlo baixa, conhecimento dos efeitos alto).",
+    "Síntese: \"Concentração em poucas plataformas (Crawford, 2021) e problema do controlo (Collingridge, 1980).\""
+   ],
+   "anchors": [
+    "Seleção tecnológica segue líderes da Gartner: Microsoft no centro (dando acesso seguro, dentro da sua plataforma, a modelos da OpenAI e da Anthropic) + parceiros chineses em videoconferência.",
+    "Mudar de parceiro exige investimento muito elevado, avaliação de risco e recertificação das equipas (Google fica apenas como eventual contingência futura - não trabalham com Google).",
+    "Kate Crawford (2021): a IA não é imaterial nem autónoma, mas uma infraestrutura concentrada em poucas grandes plataformas.",
+    "Dilema de Collingridge (1980): no gráfico, marcador à direita (problema do controlo) - o enraizamento operacional reduz a margem de substituição."
+   ],
+   "rigor_note": "Se alguém perguntar pela aparente contradição sobre a Anthropic/Claude: proibido é usar o site público do Claude/ChatGPT com dados da empresa; dentro da solução segura da Microsoft têm acesso a modelos OpenAI e Anthropic (dito literalmente por N. Bonifácio).",
+   "speech": "E em que empresas assenta esta tecnologia? A Axians escolhe líderes dos rankings da Gartner: a Microsoft está no centro - dando acesso seguro, dentro da sua plataforma, a modelos da OpenAI e da Anthropic -, a par de parceiros chineses na videoconferência. O problema é que mudar de parceiro exige um investimento muito elevado, avaliação de risco e certificar todas as equipas de novo. Isto liga-se a duas ideias das aulas: a crítica de Kate Crawford de que a IA não é imaterial, estando concentrada em poucas grandes plataformas; e o dilema de Collingridge, aqui no gráfico - com a tecnologia já enraizada na empresa, a margem para a substituir fica muito reduzida.",
+   "bridge": "E onde e como se organiza o trabalho no espaço? Passo a palavra ao Lautaro."
+  },
+  {
+   "num": 5,
+   "person_id": "lautaro",
+   "person": "Lautaro Sebastian",
+   "part_label": "Pessoa 3",
+   "window": "2:55 - 4:15",
+   "duration": "~1m20s",
+   "clicks": 1,
+   "title": "Teletrabalho (contrato vs. prática) e resposta ao isolamento",
+   "on_screen": [
+    "Título: \"O contrato prevê um modelo. A prática tem vários.\"",
+    "Esquema semanal: Contrato (< 2 h do escritório; 3 + 2 dias: 3 remotos + 2 presenciais) vs. Prática (sem obrigatoriedade semanal: 100% no cliente, híbrido variável ou full remote).",
+    "Síntese esquerda: \"Escolha estratégica das chefias e distanciamento espaço-tempo (Giddens, 1990).\"",
+    "Foto da Sala Agustina Bessa-Luís (onde decorreu a entrevista).",
+    "[CLIQUE 2] Painel escuro: \"Se ficamos sempre em remoto, perdem-se relações.\" (Cláudia Pereira, comunicação pessoal, 19 de novembro de 2026) + Reunião presencial mensal (Atlantis/Bobadela, com Almeirim e Porto), team building e kickoff + Ruído em open space leva a phone booths · risco de isolamento (Eurofound, 2020)."
+   ],
+   "anchors": [
+    "Desfasamento contrato vs. prática: contrato prevê residência a < 2 horas do escritório e 3 dias remotos + 2 presenciais; na prática das equipas analisadas não há obrigatoriedade semanal (coexistem 100% presencial no cliente, híbrido e \"full remote\").",
+    "Teoria: escolha estratégica das chefias num contexto de distanciamento espaço-tempo (Giddens, 1990).",
+    "Referir o escritório pouco ocupado no dia da visita apenas como observação pontual, nunca como prova estatística.",
+    "[CLIQUE] Risco de isolamento (Eurofound, 2020) e citação de C. Pereira (\"perdem-se relações\").",
+    "Resposta da equipa de C. Pereira: reunião presencial mensal (Atlantis ou Parque Oriente, Bobadela) juntando colegas de Almeirim e do Porto para trabalhar e almoçar, mais \"team building\", Natal e \"kickoff\".",
+    "Paradoxo do espaço: o ruído das videochamadas em \"open space\" obriga a usar \"phone booths\" e salas fechadas."
+   ],
+   "rigor_note": "Especificar sempre \"nas equipas analisadas\" / \"na equipa de Cláudia Pereira\" (não generalizar para os ~2 500 trabalhadores da Axians Portugal).",
+   "speech": "Olhando para a organização espacial, encontrámos um desfasamento claro entre a norma formal e a prática diária. Contratualmente, prevê-se residência a menos de duas horas do escritório e um modelo de três dias remotos e dois presenciais. Na prática, porém, não existe obrigatoriedade semanal nas equipas estudadas, coexistindo regimes totalmente presenciais no cliente, híbridos e full remote. Isto mostra o peso da escolha estratégica das chefias num contexto de distanciamento espaço-tempo, tal como analisado por Giddens - e ajuda a enquadrar a reduzida ocupação que observámos no escritório no dia da entrevista. [CLIQUE] Ainda assim, a flexibilidade traz o risco de isolamento apontado pela Eurofound. Como resumiu Cláudia Pereira, se ficamos sempre em remoto, perdem-se relações. Para o contrariar, instituiu uma reunião presencial mensal no Atlantis ou na Bobadela, juntando colegas de Almeirim e do Porto para trabalharem e almoçarem juntos, a par de momentos de team building, Natal e kickoff anual. Curiosamente, quando estão no escritório, o ruído das videochamadas em espaço aberto empurra de novo para salas fechadas e phone booths.",
+   "bridge": "Há flexibilidade no espaço, mas como funciona o controlo e a desconexão? Continua o Stefano."
+  },
+  {
+   "num": 6,
+   "person_id": "stefano",
+   "person": "Stefano Riccobelli",
+   "part_label": "Pessoa 4",
+   "window": "4:15 - 5:40",
+   "duration": "~1m25s",
+   "clicks": 1,
+   "title": "Autonomia, controlo preventivo e direito à desconexão",
+   "on_screen": [
+    "Título: \"Sem bossware. Com controlo inscrito na infraestrutura.\"",
+    "Autonomia formal (Avaliação por objetivos): Sem software de vigilância (bossware); Tickets monitorizam sistemas de clientes; Avaliação por prazos e objetivos.",
+    "Controlo preventivo (Cibersegurança): Phishing mensal com cyber score; Bloqueio de sites e alertas em IAs externas; Sem direitos de administrador.",
+    "Linha central: \"Diferente da vigilância comercial de Zuboff (2019) · tensão na qualidade do emprego (Eurofound, 2022).\"",
+    "[CLIQUE 3] \"Bem-estar e direito à desconexão\": barra fora do horário / horário / fora do horário + \"Lei n.º 83/2021 · regras/bloqueios não apurados na entrevista\" + \"Ações voluntárias: webinars, inquéritos de carga e clima.\" + \"Limites de horário podem recair no trabalhador (Eurofound, 2020; Felstead & Henseke, 2017).\""
+   ],
+   "anchors": [
+    "Autonomia formal: sem \"bossware\" para vigiar atividade no computador; \"tickets\" e \"dashboards\" pertencem a \"Managed Services\"; avaliação por confiança, prazos e objetivos anuais.",
+    "Controlo preventivo de cibersegurança: simulações quase mensais de \"phishing\" com \"cyber score\" (Cláudia referiu 8/8), bloqueio de websites e alertas ao abrir IAs externas (ChatGPT/Claude/Gemini avisam sem bloquear o acesso), e ausência de direitos de administrador (nem apagar ícones).",
+    "Distinguir claramente da extração comercial de Zuboff (2019): não é acusação de vigilância, mas tensão analítica na qualidade do emprego (Eurofound, 2022).",
+    "[CLIQUE] Bem-estar voluntário: duas áreas promovem \"webinars\" mensais (ginástica laboral, \"mindfulness\", finanças, sono, stresse), inquérito mensal de carga na área de C. Pereira e inquéritos anuais na empresa.",
+    "Lei n.º 83/2021 (dever de abstenção de contacto): regras formais ou bloqueios técnicos não foram apurados na entrevista (limite da recolha, não acusação legal) -> risco de gestão dos limites recair no trabalhador (Eurofound, 2020; Felstead & Henseke, 2017)."
+   ],
+   "rigor_note": "Bloco mais sensível perante o convidado da Axians! (1) Dizer \"bloqueio de sites e alertas em IAs externas\" (NÃO dizer que bloqueiam IAs externas - avisam!). (2) Nunca acusar incumprimento da Lei n.º 83/2021. (3) No áudio, \"inquérito anual\" foi interrompido ao ver as horas antes de dizer \"clima organizacional\".",
+   "speech": "Na supervisão encontrámos uma convivência interessante entre dois polos. Por um lado, há autonomia formal: segundo os entrevistados, não existe software de vigilância de atividade - os tickets e dashboards pertencem à área de Managed Services, não monitorizam pessoas no PC - e a avaliação baseia-se em confiança, prazos e objetivos anuais. Por outro lado, existe um controlo preventivo estrito justificado pela cibersegurança: simulações regulares de phishing com nota individual de cyber score, bloqueio de certos websites, alertas ao abrir IAs externas e portáteis sem permissões de administrador. Embora distinto da extração comercial estudada por Zuboff, este dispositivo ilustra uma tensão identificada pela Eurofound na qualidade do emprego: a autonomia por objetivos convive com controlo inscrito na infraestrutura técnica. [CLIQUE] No bem-estar ocupacional, existem iniciativas voluntárias regulares, como webinars mensais e inquéritos de sobrecarga e de bem-estar. Contudo, face ao dever de abstenção de contacto consagrado na Lei n.º 83/2021, não foram apuradas na entrevista regras formais ou bloqueios técnicos de desconexão - o que, como alertam a Eurofound e Felstead e Henseke, pode transferir a gestão da hiperconectividade para a autorregulação individual.",
+   "bridge": "Passando ao segundo eixo, o Tomás analisa as competências e a ética na IA."
+  },
+  {
+   "num": 7,
+   "person_id": "tomas",
+   "person": "Tomás Graça",
+   "part_label": "Pessoa 5",
+   "window": "5:40 - 6:25",
+   "duration": "~45s",
+   "clicks": 1,
+   "title": "Qualificações, obsolescência e competências",
+   "on_screen": [
+    "Título: \"A validade das competências técnicas encolheu\"",
+    "Comparação: Certificação, há 20 anos (cerca de 5 anos) vs. Hoje, numa demonstração (uma funcionalidade pode mudar entre a manhã e a tarde).",
+    "[CLIQUE 4] Citação direta: \"Aqui não é quem seja mais inteligente, é quem se adapta melhor.\" (Nuno Bonifácio, comunicação pessoal, 19 de novembro de 2026).",
+    "3 blocos inferiores: Upskilling (webinars semanais de IA · progressão por soft skills e gestão de stresse); Reskilling (defendido para funções rotineiras - contact centers e atendimento); Procura desigual (Perda de autonomia - Braverman, 1974 - vs. reintegração - Acemoglu & Restrepo, 2019 · World Economic Forum, 2025)."
+   ],
+   "anchors": [
+    "Diversidade académica na equipa de Cláudia Pereira (só está no PDF, não no slide!): do 12.º ano a licenciados, mestres e um doutorado em Biologia; valorizam iniciativa e vontade de aprender.",
+    "Obsolescência acelerada: certificação durava ~5 anos há 20 anos; hoje uma funcionalidade pode mudar entre a manhã e a tarde numa demonstração a clientes.",
+    "[CLIQUE] Peso das \"soft skills\" (adaptação, empatia, curiosidade, tolerância ao erro, gestão de stresse) e citação de N. Bonifácio.",
+    "\"Upskilling\" (webinars semanais na consultoria) vs. \"reskilling\" (defendido para funções rotineiras como \"contact centers\").",
+    "Evolução desigual da procura (World Economic Forum, 2025) cruzando Braverman (1974) e Acemoglu & Restrepo (2019)."
+   ],
+   "rigor_note": "OBRIGATÓRIO manter o modo condicional do relatório: a automatização \"poderá implicar perda de autonomia\" nas funções rotineiras (Braverman) e a criação de agentes e validação humana \"poderão indiciar reintegração de tarefas\" (Acemoglu & Restrepo).",
+   "speech": "Nas qualificações destaca-se a diversidade de percursos - na equipa de Cláudia Pereira coexistem pessoas com o 12.º ano e um doutorado em Biologia -, valorizando-se sobretudo a iniciativa. Esta abertura liga-se à obsolescência acelerada do saber técnico: enquanto há vinte anos uma certificação durava cerca de cinco anos, hoje uma funcionalidade pode alterar-se entre a manhã e a tarde numa demonstração a clientes. [CLIQUE] Por isso, como resumiu Nuno Bonifácio, não progride quem é mais inteligente, mas quem se adapta melhor. A resposta combina webinars semanais de IA e forte peso das soft skills na consultoria, em contraste com funções rotineiras como contact centers, onde defendem reskilling - uma evolução desigual da procura convergente com o World Economic Forum, onde a automatização poderá implicar perda de autonomia segundo Braverman, enquanto a criação de agentes e a validação humana poderão indiciar reintegração de tarefas segundo Acemoglu e Restrepo.",
+   "bridge": ""
+  },
+  {
+   "num": 8,
+   "person_id": "tomas",
+   "person": "Tomás Graça",
+   "part_label": "Pessoa 5",
+   "window": "6:25 - 7:10",
+   "duration": "~45s",
+   "clicks": 0,
+   "title": "Governação e ética da IA",
+   "on_screen": [
+    "Título: \"Governação e ética da IA\"",
+    "4 linhas estruturadas: (1) Validação humana: revisão manual e guardrails rígidos perante \"alucinações\" -> Princípio da precaução; (2) Proteção de dados: dados internos e de clientes só no Microsoft Copilot (proibido em IAs públicas) -> Perímetro corporativo seguro; (3) Conformidade: ISO/IEC 42001 e Regulamento (UE) 2024/1689 -> Referido na entrevista (sem auditoria); (4) Enviesamento: triagem de currículos (risco alto no Regulamento): treino com 90% de homens pode favorecer candidatos masculinos (bloco visual 9/10) -> Mittelstadt et al. (2016).",
+    "Fecho: \"Articular ética por desenho, no uso e social (Eurofound, 2022).\""
+   ],
+   "anchors": [
+    "Validação humana e \"guardrails\" rígidos (regras claras do que o agente pode e não pode fazer) perante erros/invenções -> princípio da precaução.",
+    "Proteção de dados: perímetro corporativo seguro (só Microsoft Copilot); proibido colocar dados internos ou de clientes em ChatGPT ou Claude públicos.",
+    "Conformidade declarada: certificação ISO/IEC 42001 e Regulamento (UE) 2024/1689 (relato oral sem auditoria documental).",
+    "Enviesamento algorítmico: recrutamento/currículos é risco alto no Regulamento; exemplo ilustrativo de 90% de homens nos dados -> evidência enviesada e resultados injustos (Mittelstadt et al., 2016).",
+    "Articular ética por desenho, no uso e social (Eurofound, 2022)."
+   ],
+   "rigor_note": "Duas armadilhas clássicas neste slide: (1) \"90% de homens\" foi um cenário ilustrativo de C. Pereira, NUNCA dizer que \"a Axians tem 90% de homens\"; (2) no áudio ela disse literalmente que a IA \"às vezes gosta de inventar\" (não disse \"alucinações\").",
+   "speech": "No plano ético e operacional da IA emergem quatro pilares. Primeiro, validação humana e guardrails rígidos perante aquilo que descreveram como a IA inventar, ou seja, alucinações, aplicando o princípio da precaução. Segundo, proteção de dados num perímetro corporativo seguro, restringindo o uso profissional ao Microsoft Copilot e proibindo carregar dados da empresa ou de clientes em IAs públicas. Terceiro, os entrevistados referem a certificação ISO/IEC 42001 e a conformidade com o Regulamento (UE) 2024/1689 - registado como dado oral sem auditoria documental. Quarto, o enviesamento algorítmico: na triagem de currículos, classificada como risco alto no Regulamento, um exemplo ilustrativo de um modelo treinado com 90% de homens pode favorecer candidatos masculinos se os dados não forem corrigidos, remetendo para Mittelstadt e colegas e exigindo articular ética por desenho, no uso e social segundo a Eurofound.",
+   "bridge": "Para fechar, o Lucas olha para os cenários futuros, o enquadramento de quem ouvimos e as conclusões."
+  },
+  {
+   "num": 9,
+   "person_id": "lucas",
+   "person": "Lucas Delloye",
+   "part_label": "Pessoa 6",
+   "window": "7:10 - 8:00",
+   "duration": "~50s",
+   "clicks": 1,
+   "title": "Horizonte 5-10 anos e posição hierárquica",
+   "on_screen": [
+    "Título: \"A 5-10 anos: cenários, não destino\"",
+    "Lista esquerda: Consolidação (empresas maiores, em menor número); \"Colegas artificiais\" (agentes e \"super agentes\" com supervisão humana); Mais ritmo (sobrecarga, prompting e gestão de stresse); Reserva: agentes transacionais autónomos (cartão de crédito).",
+    "Gráfico de Collingridge à direita (marcador à esquerda): \"Agentes autónomos - efeitos ainda incertos\" -> \"Problema da informação (Collingridge, 1980) -> precaução.\"",
+    "[CLIQUE 5] \"Quem fala e de onde fala\": Perspetiva recolhida (Gestão intermédia ~20 anos · leitura otimista: autonomia e valor) vs. Perspetivas a explorar no futuro (Juniores, alocados em clientes e Managed Services · podem sentir maior pressão e incerteza)."
+   ],
+   "anchors": [
+    "Projeções a 5-10 anos: consolidação (menos empresas, maiores), \"colegas artificiais\" e \"super agentes\" sob supervisão humana, e maior ritmo (sobrecarga informacional, \"prompting\" e gestão de stresse).",
+    "Reserva expressa por Cláudia Pereira face a dar o cartão de crédito a agentes transacionais autónomos (após Nuno citar o exemplo do \"Muse\" da Meta).",
+    "Collingridge no polo oposto ao Slide 4 (marcador à esquerda): problema da informação -> precaução. São cenários, não destino inevitável.",
+    "[CLIQUE] Contextualização hierárquica: entrevistámos dois gestores intermédios com ~20 anos de estabilidade e orientação para o negócio (leitura otimista).",
+    "Hipótese futura (não conclusão): ouvir juniores, consultores alocados em clientes e técnicos de \"Managed Services\", que podem ter menor margem negocial e sentir maior pressão e incerteza."
+   ],
+   "rigor_note": "Deixar claro que o contraste com juniores/alocados/Managed Services é uma hipótese analítica para trabalho futuro (não uma queixa recolhida na Axians) e manter postura equilibrada.",
+   "speech": "Num horizonte de cinco a dez anos, os entrevistados projetam maior consolidação empresarial, colegas artificiais coordenados por super agentes sob supervisão humana e prazos mais curtos, reforçando o prompting e a gestão de stresse. Levantam, porém, reservas face a agentes que façam compras autónomas com cartão de crédito - aqui o dilema de Collingridge surge no polo oposto, à esquerda, onde a incerteza inicial justifica o princípio da precaução. [CLIQUE] Importa, por fim, situar quem fala: entrevistámos dois gestores intermédios com cerca de duas décadas de estabilidade e forte orientação para o negócio, posição que favorece uma leitura otimista da IA. Como hipótese para trabalho futuro, importa ouvir juniores, consultores alocados em clientes e técnicos de Managed Services, que podem experienciar com maior intensidade a pressão de prazos, o controlo técnico e a incerteza.",
+   "bridge": ""
+  },
+  {
+   "num": 10,
+   "person_id": "lucas",
+   "person": "Lucas Delloye",
+   "part_label": "Pessoa 6",
+   "window": "8:00 - 8:35",
+   "duration": "~35s",
+   "clicks": 0,
+   "title": "Conclusão, pistas futuras e passagem às Referências (Slide 11)",
+   "on_screen": [
+    "Slide escuro - Título (tese demonstrada): \"A digitalização e a IA não produzem efeitos uniformes nem automáticos sobre o trabalho.\"",
+    "3 colunas: O que muda (síntese documental acelerada, soft skills, prompting e teletrabalho flexível); O que tensiona (pressão comercial, obsolescência rápida, deslocação em rotinas e controlo técnico); O que falta saber (trabalhadores sem chefia, vínculos, sindicatos, desconexão efetiva e imputação jurídica).",
+    "Fecho: \"Obrigado.\" -> Avançar para o Slide 11 (13 Referências Bibliográficas APA 7, que fica projetado durante os 20 minutos de Q&A)."
+   ],
+   "anchors": [
+    "Regressar à tese central: a digitalização e a IA não produzem efeitos uniformes nem automáticos sobre o trabalho.",
+    "Uma frase curta por coluna (não ler listas): o que muda, o que tensiona e o que falta saber.",
+    "Completar oralmente as pistas futuras: ouvir trabalhadores sem chefia e aprofundar vínculos, representação dos trabalhadores (sindicatos ou comissões), desconexão efetiva, imputação jurídica em falhas de IA e responsabilidade social.",
+    "Agradecer à Dr.ª Cláudia Pereira, ao Dr. Nuno Bonifácio, ao convidado da Axians e ao Prof. Manuel Abrantes.",
+    "Avançar para o Diapositivo 11 (Referências) e deixá-lo no ecrã durante as perguntas."
+   ],
+   "rigor_note": "Atenção oral obrigatória: o slide resume por espaço como \"sindicatos\" e omite \"responsabilidade social\"; na fala convém dizer por extenso \"representação dos trabalhadores (sindicatos ou comissões)\" e mencionar \"responsabilidade social\".",
+   "speech": "Em síntese, o caso da Axians Digital Solutions confirma a nossa tese inicial: a digitalização e a IA não produzem efeitos uniformes nem automáticos sobre o trabalho. Mudam o ritmo documental, valorizam competências relacionais e flexibilizam o teletrabalho, mas geram tensões claras na pressão comercial, na obsolescência técnica, nas funções rotineiras, no controlo da infraestrutura e nos limites da desconexão. Ficam em aberto pistas decisivas para investigação futura: ouvir trabalhadores sem cargos de chefia e aprofundar vínculos, representação dos trabalhadores, desconexão efetiva, imputação jurídica em falhas de IA e responsabilidade social. Agradecemos à Dr.ª Cláudia Pereira, ao Dr. Nuno Bonifácio, ao convidado da Axians e ao Professor Manuel Abrantes. Deixamos as referências bibliográficas no ecrã e ficamos agora disponíveis para as vossas questões.",
+   "bridge": "Avançar para o Slide 11 (Referências Bibliográficas) e abrir para os 20 minutos de Q&A."
+  }
+ ],
+ "pdf_blindspots": [
+  {
+   "tag": "Só no PDF · Empresa",
+   "title": "Estrutura VINCI, origem na Novabase e dimensão em Portugal",
+   "points": [
+    "Axians é a marca de TIC da VINCI Energies, integrada no grupo multinacional francês VINCI (construção, concessões como a Lusoponte/Ponte Vasco da Gama, VINCI Airports/ANA Aeroportos e polo energia/TIC).",
+    "A \"holding\" VINCI Energies Portugal reúne as marcas Axians, Omexom, Actemium e Sotécnica.",
+    "Em Portugal opera através de duas entidades: Axians Digital Solutions (> 1 000 pessoas; cresceu de 300-350 desde 2017) e Axians Digital Consulting - nascidas da aquisição de unidades da Novabase a partir de 2017.",
+    "Total declarado nas duas Axians em Portugal: cerca de 2 500 trabalhadores. Área de Nuno Bonifácio pertence à unidade \"Intelligent Digital Workspaces\". Foco principal: \"cloud\", cibersegurança, redes e IA."
+   ]
+  },
+  {
+   "tag": "Só no PDF · Evolução 10-15 anos",
+   "title": "As 3 frentes de transformação tecnológica (Secção 3.1)",
+   "points": [
+    "1. Migração para a \"cloud\": substituição de \"data centers\" físicos internos (\"ferro\" próprio) por plataformas \"cloud\" (Microsoft, Amazon, Google), com exigência de soberania de dados na UE (servidores na Irlanda ou Alemanha).",
+    "2. Mobilidade acelerada pela COVID-19: transição de \"desktops\" fixos na secretária para portáteis com acesso remoto seguro, Microsoft 365, Teams e Zoom.",
+    "3. Comunicações integradas: telefones fixos com extensão - descritos ironicamente pelos entrevistados como \"pisa-papéis\" - substituídos por telemóveis e Teams em modo \"softphone\"."
+   ]
+  },
+  {
+   "tag": "Só no PDF · Metodologia e Anexos",
+   "title": "Desenho qualitativo, 3 duplas do grupo e Anexos A, B e C",
+   "points": [
+    "Estudo de caso qualitativo intensivo (vs. extensividade estatística), recolhido em 19 de novembro de 2026 (15h00-16h45, Edifício Atlantis, Av. Dom João II, 44 C, Piso 5, Sala Agustina Bessa-Luís, Lisboa) e tratado por análise temática nos 2 eixos.",
+    "Divisão do grupo em 3 duplas: José Franco e Lucas Delloye (moderação, consentimento, questões centrais e controlo temporal); Tomás Graça e Lautaro Sebastian (triagem temática e cobertura do guião); Gabriel Azevedo e Stefano Riccobelli (registo de dados/citações, \"follow-up\", gravação áudio e coordenação da redação).",
+    "Anexo A: Guião semiestruturado em 4 blocos. Anexo B: Consentimento assinado para gravação áudio exclusivamente académica segundo normas éticas do Iscte, com destruição posterior do registo.",
+    "Anexo C (Declaração de IA): Google Gemini e Anthropic Claude usados exclusivamente para revisão linguística em PT-PT, coerência estrutural e validação da Norma APA 7; análises, interpretações e verificações são responsabilidade exclusiva dos autores."
+   ]
+  },
+  {
+   "tag": "Só no PDF · Detalhes Empíricos",
+   "title": "Factos da entrevista que ficaram de fora dos slides",
+   "points": [
+    "Parcerias: a Google foi referida apenas como eventual contingência futura (não trabalham atualmente com a Google).",
+    "Outros usos de IA além dos cadernos de encargos: atas no Teams (com transcrição ativa), sínteses no SharePoint (histórico de 30 dias com um cliente), traduções simultâneas (ex.: chinês), ajuste de tom em e-mails (inglês/francês) e rascunhos de apresentações.",
+    "Teletrabalho e espaço: observação pontual de baixa ocupação do escritório no dia da visita; encontros de Natal além de reunião mensal, \"team building\" e \"kickoff\".",
+    "Cibersegurança e bem-estar: designação \"auditoria comportamental\"; exemplos de sites bloqueados (jogos, conteúdo adulto, algumas redes sociais); não conseguir apagar ícones do ambiente de trabalho sem admin; 2 áreas internas de bem-estar e lista completa de \"webinars\" (ginástica laboral, \"mindfulness\", finanças, sono e stresse).",
+    "Qualificações e omissões: equipa de C. Pereira vai do 12.º ano a licenciados, mestres e 1 doutorado em Biologia; lista completa de \"soft skills\" (adaptação, empatia, curiosidade, tolerância ao erro, gestão de stresse); omissões assumidas de \"clientes específicos\" e \"responsabilidade social\"."
+   ]
+  },
+  {
+   "tag": "Só no PDF · Teoria Aprofundada",
+   "title": "Conceitos do Enquadramento (Secção 1.3) abreviados nos slides",
+   "points": [
+    "Nomes explícitos das 3 correntes não deterministas: escolha estratégica (decisões de gestão), teoria do processo de trabalho (relações de poder) e construtivismo social (interpretações dos atores), mais regulação.",
+    "Crawford (2021): além da concentração nas grandes plataformas, o PDF destaca explicitamente os \"custos materiais elevados\" e o \"trabalho humano\" na IA.",
+    "Mittelstadt et al. (2016): além de evidência enviesada e resultados injustos, o PDF enquadra a \"opacidade\" e a \"difícil rastreabilidade\".",
+    "Felstead & Henseke (2017): o PDF liga-os à \"intensificação laboral\" e ao esbatimento de fronteiras entre tempo profissional e pessoal."
+   ]
+  }
+ ],
+ "pdf_sections": [
+  {
+   "sec": "Secção 1 (pp. 3-4)",
+   "title": "Introdução, Empresa, Áreas e Enquadramento Teórico",
+   "summary": "Enquadra a Axians (VINCI Energies / origem Novabase 2017; ~2 500 pessoas em PT; Digital Solutions passou de 300-350 para >1 000) e a dupla condição das 2 áreas analisadas (Serviços Microsoft e Colaboração/Videoconferência em \"Intelligent Digital Workspaces\"). Define a lente não determinista (escolha estratégica, processo de trabalho, construtivismo social e regulação), os 13 autores/diplomas e os 2 eixos: (1) Impacto Tecnológico e Organização do Trabalho; (2) Competências, IA e Ética."
+  },
+  {
+   "sec": "Secção 2 (p. 5)",
+   "title": "Metodologia e Limitações Empíricas",
+   "summary": "Estudo de caso qualitativo intensivo via entrevista presencial semiestruturada (19 nov. 2026, 15h00-16h45, Sala Agustina Bessa-Luís), com consentimento áudio assinado e análise temática por 3 duplas. Assume 2 limitações: (1) dados quantitativos e de conformidade (efetivos, ISO/IEC 42001, ausência de vigilância, custos da IA) assentam só em relato oral sem auditoria; (2) não se aprofundaram vínculos contratuais, sindicatos/comissões, regras formais de desconexão, imputação jurídica em falhas de IA, clientes específicos nem responsabilidade social."
+  },
+  {
+   "sec": "Secção 3.1 (p. 6)",
+   "title": "Evolução Tecnológica, Parcerias e Reorganização do Trabalho",
+   "summary": "Descreve 3 frentes de 10-15 anos (\"cloud\" com soberania UE, portáteis pós-COVID, telefones \"pisa-papéis\" -> \"softphone\"), seleção Gartner centrada na Microsoft (OpenAI/Anthropic) e parceiros chineses (Google como contingência) ligada a Crawford (2021) e Collingridge (1980 - controlo). Destaca o agente interno dos cadernos de encargos (horas -> ~5 min), a citação de N. Bonifácio e 2 tensões não intencionais: pressão de preços em \"Managed Services\" e deslocação em \"contact centers\" (Acemoglu & Restrepo, 2019)."
+  },
+  {
+   "sec": "Secção 3.2 (p. 7)",
+   "title": "Teletrabalho, Controlo Digital e Bem-Estar Ocupacional",
+   "summary": "Contrasta contrato (<2h; 3+2 dias) com prática flexível sem obrigatoriedade semanal (escolha estratégica; Giddens, 1990). Combate ao isolamento (Eurofound, 2020) via reunião mensal presencial (Atlantis/Bobadela, com Almeirim e Porto) e paradoxo dos \"phone booths\". Contrasta ausência de \"bossware\" com controlo preventivo de cibersegurança (\"phishing\"/\"cyber score\", bloqueios/alertas, sem admin - distinto de Zuboff, 2019; tensão na qualidade do emprego, Eurofound, 2022). Bem-estar voluntário sem regras formais de desconexão apuradas face à Lei n.º 83/2021 (risco de autorregulação individual)."
+  },
+  {
+   "sec": "Secção 3.3 (p. 8)",
+   "title": "Qualificações, Competências, IA e Ética",
+   "summary": "Equipa diversa (12.º ano a doutorado em Biologia), certificações a encolher de ~5 anos para mudanças entre manhã e tarde, \"webinars\" semanais de IA e progressão por \"soft skills\" (citação de N. Bonifácio). \"Upskilling\" na consultoria vs. \"reskilling\" em rotinas (WEF, 2025; condicional de Braverman vs. Acemoglu & Restrepo). 4 pilares éticos: revisão humana/\"guardrails\" (precaução), só Microsoft Copilot, ISO/IEC 42001 e Regulamento (UE) 2024/1689 (orais, sem auditoria), e enviesamento em currículos de risco alto (90% homens - Mittelstadt et al., 2016; Eurofound, 2022)."
+  },
+  {
+   "sec": "Secção 3.4 & 4 (pp. 9-10)",
+   "title": "Futuro 5-10 Anos, Posição Hierárquica e Conclusão",
+   "summary": "Cenários a 5-10 anos (consolidação, \"colegas artificiais\"/\"super agentes\", maior ritmo/\"prompting\") e reserva em agentes autónomos com cartão de crédito (Collingridge - problema da informação -> precaução). Contextualiza o otimismo pela posição de gestores intermédios com ~20 anos de estabilidade, apontando como pistas futuras ouvir trabalhadores sem chefia (juniores, alocados em clientes, \"Managed Services\") e aprofundar documentalmente vínculos, representação laboral, desconexão efetiva, imputação jurídica e responsabilidade social."
+  }
+ ],
+ "pres_cards": [
+  {
+   "id": "wk-01",
+   "cat": "colegas",
+   "who": "José Franco (Slides 1-2)",
+   "title": "José Franco (Slides 1-2)",
+   "q": "Porque dizemos no Slide 2 que a Axians Digital Solutions tem uma \"dupla condição\" e qual foi o seu crescimento declarado desde 2017?",
+   "a": "Opera internamente sob modelos digitais e híbridos ao mesmo tempo que desenha e implementa soluções digitais para clientes externos. Segundo os entrevistados (relato oral, sem auditoria), cresceu de 300-350 trabalhadores em 2017 para mais de 1 000 hoje (~2 500 nas duas Axians em Portugal).",
+   "tip": "Se o docente perguntar quais são os 2 eixos do estudo: (1) Organização do trabalho; (2) Competências, IA e ética."
+  },
+  {
+   "id": "wk-02",
+   "cat": "pdf",
+   "who": "Só no PDF (Secção 1.1)",
+   "title": "Só no PDF (Secção 1.1)",
+   "q": "Qual é a estrutura societária da Axians em Portugal e de que empresa portuguesa tiveram origem as duas entidades atuais?",
+   "a": "A Axians é a marca de TIC da VINCI Energies (grupo multinacional francês VINCI). Em Portugal, a \"holding\" VINCI Energies Portugal reúne Axians, Omexom, Actemium e Sotécnica. As duas entidades - Axians Digital Solutions e Axians Digital Consulting - nasceram da venda de unidades da Novabase à VINCI a partir de 2017.",
+   "tip": "Dado que só está no PDF! A unidade de Nuno Bonifácio chama-se \"Intelligent Digital Workspaces\"."
+  },
+  {
+   "id": "wk-03",
+   "cat": "pdf",
+   "who": "Só no PDF (Secção 2)",
+   "title": "Só no PDF (Secção 2)",
+   "q": "Como se organizou o Grupo 3 durante a entrevista na Axians e que declarações constam nos Anexos B e C do relatório?",
+   "a": "Em 3 duplas: José e Lucas (moderação, consentimento, questões centrais e controlo temporal); Tomás e Lautaro (triagem temática e cobertura do guião); Gabriel e Stefano (registo de dados/citações, \"follow-up\", gravação áudio e coordenação da redação). Anexo B: consentimento assinado para gravação exclusivamente académica com destruição posterior. Anexo C: uso de Gemini e Claude exclusivamente para revisão PT-PT, coerência estrutural e validação APA 7.",
+   "tip": "Se o professor perguntar pelo Anexo A: é o guião semiestruturado organizado em 4 blocos."
+  },
+  {
+   "id": "wk-04",
+   "cat": "pdf",
+   "who": "Só no PDF (Secção 2)",
+   "title": "Só no PDF (Secção 2)",
+   "q": "Quais são exatamente as DUAS limitações empíricas assumidas na metodologia do relatório?",
+   "a": "(1) Dados quantitativos e declarações de conformidade (evolução de efetivos, certificação ISO/IEC 42001, ausência de vigilância laboral e custos da IA) assentam exclusivamente no testemunho oral dos 2 gestores, sem auditoria documental. (2) A entrevista não permitiu aprofundar vínculos contratuais, relação com sindicatos ou comissões de trabalhadores, regras formais de desconexão, imputação jurídica em falhas de IA, clientes específicos nem responsabilidade social.",
+   "tip": "Repara que \"clientes específicos\" e \"responsabilidade social\" estão no PDF mas abreviados/omitidos no Slide 10."
+  },
+  {
+   "id": "wk-05",
+   "cat": "pdf",
+   "who": "Só no PDF (Secção 3.1)",
+   "title": "Só no PDF (Secção 3.1)",
+   "q": "Segundo o relatório, quais foram as 3 grandes frentes de evolução tecnológica na Axians e clientes nos últimos 10 a 15 anos?",
+   "a": "(1) Migração de \"data centers\" físicos para \"cloud\" (Microsoft, Amazon, Google) com exigência de soberania de dados na UE (Irlanda/Alemanha); (2) Mobilidade acelerada pela COVID-19 (de \"desktops\" para portáteis, M365, Teams e Zoom); (3) Substituição dos telefones fixos (\"pisa-papéis\") por telemóveis e Teams em modo \"softphone\".",
+   "tip": "Esta evolução não está nos slides - é um dos pontos cegos mais prováveis de sair no Q&A."
+  },
+  {
+   "id": "wk-06",
+   "cat": "colegas",
+   "who": "Gabriel Azevedo (Slides 3-4)",
+   "title": "Gabriel Azevedo (Slides 3-4)",
+   "q": "Que usos da IA referem os entrevistados além da análise de cadernos de encargos, e porque é que os clientes geram pressão em \"Managed Services\"?",
+   "a": "Além do agente interno (horas -> ~5 min), usam IA para atas no Teams, sínteses no SharePoint (histórico de 30 dias), traduções simultâneas, ajuste de tom em e-mails e rascunhos de apresentações. Em \"Managed Services\", clientes pedem preços mais baixos assumindo menos mão de obra, ignorando que os custos da IA podem superar o custo de um trabalhador.",
+   "tip": "Contrastar sempre com o 2.º efeito não intencional: redução de operadores de 1.ª linha em \"contact centers\" (deslocação - Acemoglu & Restrepo, 2019)."
+  },
+  {
+   "id": "wk-07",
+   "cat": "colegas",
+   "who": "Gabriel Azevedo (Slides 3-4)",
+   "title": "Gabriel Azevedo (Slides 3-4)",
+   "q": "Qual é o papel da Google, da OpenAI/Anthropic e dos parceiros chineses na estratégia de parcerias da Axians?",
+   "a": "A ligação central é a Microsoft (escolhida pelo critério de líderes da Gartner), que dentro da sua plataforma segura dá acesso a modelos da OpenAI e da Anthropic. Na videoconferência trabalham também com parceiros chineses. A Google não é parceiro atual - foi referida apenas como eventual contingência futura caso houvesse problemas com a Microsoft.",
+   "tip": "Mudar de parceiro exige alto investimento, avaliação de risco e certificação -> problema do controlo (Collingridge) e concentração (Crawford)."
+  },
+  {
+   "id": "wk-08",
+   "cat": "colegas",
+   "who": "Lautaro Sebastian (Slide 5)",
+   "title": "Lautaro Sebastian (Slide 5)",
+   "q": "Qual é o desfasamento entre o contrato de teletrabalho e a prática real nas equipas analisadas, e que conceito teórico explica essa diferença?",
+   "a": "O contrato prevê residência a menos de 2 horas do escritório e regime 3 + 2 dias (3 remotos e 2 presenciais). Na prática das equipas analisadas não há obrigatoriedade semanal: coexistem 100% presencial no cliente, híbrido e \"full remote\". Explica-se pela escolha estratégica das chefias num contexto de distanciamento espaço-tempo (Giddens, 1990).",
+   "tip": "A baixa ocupação observada no escritório no dia da visita é apenas observação pontual, nunca prova."
+  },
+  {
+   "id": "wk-09",
+   "cat": "colegas",
+   "who": "Lautaro Sebastian (Slide 5)",
+   "title": "Lautaro Sebastian (Slide 5)",
+   "q": "Como combate a chefia o risco de isolamento no teletrabalho e qual é o paradoxo físico do escritório em espaço aberto?",
+   "a": "Perante o risco de isolamento (Eurofound, 2020) - \"se ficamos sempre em remoto, perdem-se relações\" (C. Pereira) -, a equipa faz uma reunião presencial mensal (Edifício Atlantis ou Parque Oriente, Bobadela) reunindo colegas de Almeirim e do Porto para trabalhar e almoçar, além de \"team building\", Natal e \"kickoff\". Paradoxo: no escritório em \"open space\", o ruído das videochamadas obriga a usar \"phone booths\" e salas fechadas.",
+   "tip": "Referir sempre que a reunião mensal foi descrita para a equipa de Cláudia Pereira."
+  },
+  {
+   "id": "wk-10",
+   "cat": "colegas",
+   "who": "Stefano Riccobelli (Slide 6)",
+   "title": "Stefano Riccobelli (Slide 6)",
+   "q": "Como coexistem autonomia formal e controlo preventivo na Axians, e porque distinguimos isto de Zuboff (2019)?",
+   "a": "Autonomia formal: afirmam não existir \"bossware\" (\"tickets\" e \"dashboards\" pertencem a \"Managed Services\") e avaliam por confiança, prazos e objetivos anuais. Controlo preventivo de cibersegurança: simulações regulares de \"phishing\" com \"cyber score\" (\"auditoria comportamental\"), bloqueio de certos sites, alertas (sem bloqueio) em IAs externas e retirada de direitos de administrador (nem apagar ícones). É distinto da extração comercial de Zuboff (2019), mas gera tensão na qualidade do emprego (Eurofound, 2022).",
+   "tip": "Nunca acusar a empresa de vigilância intrusiva - é controlo técnico preventivo de cibersegurança."
+  },
+  {
+   "id": "wk-11",
+   "cat": "colegas",
+   "who": "Stefano Riccobelli (Slide 6)",
+   "title": "Stefano Riccobelli (Slide 6)",
+   "q": "Que medidas de bem-estar ocupacional existem na Axians e qual é a tensão face à Lei n.º 83/2021?",
+   "a": "Duas áreas internas promovem \"webinars\" mensais (ginástica laboral, \"mindfulness\", finanças, sono e stresse); a área de C. Pereira faz inquéritos mensais de carga laboral e a empresa faz inquéritos anuais. Porém, tudo é voluntário e não foram apuradas na entrevista regras formais ou bloqueios técnicos que operacionalizem o dever de abstenção de contacto da Lei n.º 83/2021 -> risco de os limites de horário recaírem na autorregulação individual (Eurofound, 2020; Felstead & Henseke, 2017).",
+   "tip": "Frisar: \"não apurados na entrevista\" é limite da recolha, não acusação de ilegalidade."
+  },
+  {
+   "id": "wk-12",
+   "cat": "colegas",
+   "who": "Tomás Graça (Slide 7)",
+   "title": "Tomás Graça (Slide 7)",
+   "q": "Que diversidade académica existe na equipa de Cláudia Pereira e como mudou a validade das competências técnicas nos últimos 20 anos?",
+   "a": "Na equipa de C. Pereira coexistem pessoas com o 12.º ano, licenciados, mestres e um doutorado em Biologia a trabalhar em tecnologia; embora prefiram formação superior em tecnologia ou gestão, privilegiam iniciativa e vontade de aprender. Há 20 anos uma certificação durava ~5 anos; hoje numa demonstração a clientes uma funcionalidade pode mudar entre a manhã e a tarde.",
+   "tip": "Lembrar a frase de Nuno Bonifácio: \"Aqui não é quem seja mais inteligente, é quem se adapta melhor.\""
+  },
+  {
+   "id": "wk-13",
+   "cat": "colegas",
+   "who": "Tomás Graça (Slide 7)",
+   "title": "Tomás Graça (Slide 7)",
+   "q": "Como articulamos \"upskilling\", \"reskilling\", Braverman (1974), Acemoglu & Restrepo (2019) e WEF (2025) no Slide 7?",
+   "a": "Na consultoria há \"upskilling\" (\"webinars\" semanais de IA e progressão por \"soft skills\": adaptação, empatia, curiosidade, tolerância ao erro, gestão de stresse). Nas funções rotineiras (\"contact centers\" e atendimento), defendem \"reskilling\" para tarefas de maior valor. Esta procura desigual converge com o World Economic Forum (2025): a automatização poderá implicar perda de autonomia em rotinas (Braverman, 1974), enquanto criar agentes e validar resultados poderão indiciar reintegração de tarefas (Acemoglu & Restrepo, 2019).",
+   "tip": "Manter SEMPRE o modo condicional (\"poderá implicar\" / \"poderão indiciar\")."
+  },
+  {
+   "id": "wk-14",
+   "cat": "colegas",
+   "who": "Tomás Graça (Slide 8)",
+   "title": "Tomás Graça (Slide 8)",
+   "q": "Quais são os 4 pilares operacionais e éticos da IA na Axians e qual é o cuidado factual a ter com o exemplo dos \"90% de homens\"?",
+   "a": "(1) Validação humana e \"guardrails\" rígidos contra erros/invenções (precaução); (2) Dados internos e de clientes apenas no Microsoft Copilot, proibido em IAs públicas; (3) Conformidade declarada com ISO/IEC 42001 e Regulamento (UE) 2024/1689 (relato oral sem auditoria); (4) Enviesamento algorítmico em triagem de currículos (risco alto no Regulamento - Mittelstadt et al., 2016), exigindo ética por desenho, no uso e social (Eurofound, 2022). Cuidado: \"90% de homens\" foi um exemplo ilustrativo de C. Pereira, não estatística oficial da Axians.",
+   "tip": "Também lembrar que no áudio ela disse que a IA \"às vezes gosta de inventar\" (não usou a palavra \"alucinações\")."
+  },
+  {
+   "id": "wk-15",
+   "cat": "colegas",
+   "who": "Lucas Delloye (Slide 9)",
+   "title": "Lucas Delloye (Slide 9)",
+   "q": "O que projetam os entrevistados para os próximos 5 a 10 anos, que reserva expressam e onde está o marcador de Collingridge no Slide 9?",
+   "a": "Projetam consolidação empresarial (empresas maiores e em menor número), \"colegas artificiais\" e equipas de agentes coordenadas por \"super agentes\" sob supervisão humana, e maior sobrecarga informacional/prazos curtos (reforçando \"prompting\" e gestão de stresse). Cláudia expressa reserva face a dar o cartão de crédito a agentes transacionais autónomos (após Nuno citar o \"Muse\" da Meta). No gráfico de Collingridge, o marcador está à esquerda (fase inicial - problema da informação -> precaução).",
+   "tip": "Sublinhar que, numa visão não determinista, são cenários e não um destino inevitável."
+  },
+  {
+   "id": "wk-16",
+   "cat": "colegas",
+   "who": "Lucas Delloye (Slides 9-10)",
+   "title": "Lucas Delloye (Slides 9-10)",
+   "q": "Porque precisamos de contextualizar os resultados pela posição hierárquica e que 6 pistas futuras fecham a conclusão do trabalho?",
+   "a": "Porque ouvimos dois gestores intermédios (\"Line of Business Managers\") com ~20 anos de casa e forte foco no negócio, posição que favorece uma leitura otimista da IA. Falta cruzar com trabalhadores sem chefia (juniores, consultores alocados em clientes e técnicos de \"Managed Services\") e aprofundar 5 dimensões: vínculos contratuais, representação dos trabalhadores (sindicatos/comissões), desconexão efetiva, imputação jurídica em falhas de IA e responsabilidade social.",
+   "tip": "Atenção: o Slide 10 resume \"sindicatos\" e omite \"responsabilidade social\", mas ambos estão na conclusão do PDF."
+  },
+  {
+   "id": "wk-17",
+   "cat": "colegas",
+   "who": "Estrutura Geral (Slides 1-11)",
+   "title": "Divisão das 6 Pessoas, Tempos e 5 Cliques",
+   "q": "Qual é a ordem exata das 6 pessoas na apresentação, os slides de cada uma, os 5 cliques intermédios e o tempo alvo total?",
+   "a": "1. José (Slides 1-2 · 0:00-1:25 · 0 cliques); 2. Gabriel (Slides 3-4 · 1:25-2:55 · 1 clique no S3); 3. Lautaro (Slide 5 · 2:55-4:15 · 1 clique no S5); 4. Stefano (Slide 6 · 4:15-5:40 · 1 clique no S6); 5. Tomás (Slides 7-8 · 5:40-7:10 · 1 clique no S7); 6. Lucas (Slides 9-10 · 7:10-8:35 · 1 clique no S9) + Slide 11 (Referências) no ecrã durante os 20 minutos de Q&A. Tempo alvo: 8m35s (limite estrito: 10m00s).",
+   "tip": "Se algum colega precisar de apoio numa pergunta sobre outro slide, todos têm de saber exatamente o que foi dito em cada bloco."
+  },
+  {
+   "id": "wk-18",
+   "cat": "pdf",
+   "who": "Só no PDF (Secção 1.3)",
+   "title": "As 3 Correntes Não Deterministas e o Enquadramento do PDF",
+   "q": "Que 3 correntes teóricas não deterministas nomeamos explicitamente na Secção 1.3 do PDF (além da regulação) e como se distinguem?",
+   "a": "(1) Escolha estratégica (decisões de gestão, ex.: flexibilidade do teletrabalho e parcerias Gartner); (2) Teoria do processo de trabalho (relações de poder e controlo, ex.: controlo preventivo de cibersegurança e assimetria negocial); (3) Construtivismo social (interpretações dos atores, ex.: leitura otimista dos gestores vs. pressão de clientes).",
+   "tip": "No Slide 2 aparecem resumidas como \"Escolhas, poder e regulação\", mas os nomes das correntes só estão por extenso no PDF."
+  },
+  {
+   "id": "wk-19",
+   "cat": "axians",
+   "who": "Convidado Axians (Visita & Impressão)",
+   "title": "Impressão Geral da Visita e Pontos Mais Positivos",
+   "q": "Se o convidado da Axians perguntar qual foi a vossa impressão geral da empresa e o que acharam mais positivo na visita, o que respondem?",
+   "a": "Destacar a abertura, transparência e pragmatismo da Dr.ª Cláudia Pereira e do Dr. Nuno Bonifácio (falaram dos ganhos reais da IA sem discurso de marketing artificial, assumindo custos e limites). Pontos mais positivos: cultura de confiança/objetivos sem \"bossware\" aliada a reuniões presenciais mensais; diversidade académica na equipa analisada (12.º ano a doutoramento) e tolerância ao erro; uso prudente da IA em perímetro seguro (Microsoft Copilot) com \"guardrails\".",
+   "tip": "Manter postura científica equilibrada: nem bajulação acrítica (\"embaixadores\"), nem hostilidade (\"inimigos\")."
+  },
+  {
+   "id": "wk-20",
+   "cat": "axians",
+   "who": "Convidado Axians (Melhorias & Sugestões)",
+   "title": "Sugestões Construtivas de Atenção / Melhoria para a Axians",
+   "q": "Se o convidado da Axians perguntar o que poderiam melhorar ou a que devem estar mais atentos com base no vosso estudo, como respondem?",
+   "a": "Em tom construtivo, apontar dois focos: (1) acompanhar de perto como trabalhadores sem chefia (juniores, consultores alocados em clientes e técnicos de \"Managed Services\") vivenciam a pressão de prazos, o ritmo de mudança e o controlo técnico; (2) no direito à desconexão (Lei n.º 83/2021), complementar as boas ações voluntárias de bem-estar com normas ou protocolos claros de desconexão fora do horário, evitando que o limite recaia apenas na autorregulação individual.",
+   "tip": "Nunca acusar a empresa de violar a lei - enquadrar sempre como pistas construtivas para o futuro."
+  },
+  {
+   "id": "wk-21",
+   "cat": "axians",
+   "who": "Convidado Axians (Rigor Metodológico)",
+   "title": "Porque escrevemos \"sem auditoria\" e \"regras não apuradas\"?",
+   "q": "Como responder se o convidado da Axians perguntar porque escrevemos \"dados orais sem auditoria\" sobre a ISO/IEC 42001 e os efetivos, ou se achamos que vigiam os trabalhadores?",
+   "a": "Sobre \"sem auditoria\": esclarecer serenamente que não é desconfiança face aos entrevistados, mas uma regra obrigatória de rigor científico na UC sempre que dados quantitativos ou de conformidade vêm apenas de relato oral sem consulta documental. Sobre vigilância: frisar que distinguimos claramente a cibersegurança preventiva (\"cyber score\", alertas, sem admin) do \"bossware\" e da vigilância comercial de Zuboff (2019), assinalando apenas a tensão teórica da Eurofound (2022).",
+   "tip": "Não pedir desculpa falsamente pela ressalva metodológica - é exatamente o que dá credibilidade académica ao relatório."
+  },
+  {
+   "id": "wk-22",
+   "cat": "axians",
+   "who": "Convidado Axians (Estudantes TDIA)",
+   "title": "O que levamos desta visita enquanto alunos do 1.º ano de TDIA?",
+   "q": "Se o convidado da Axians perguntar o que levam desta visita para o vosso futuro académico e profissional em TDIA, o que respondem?",
+   "a": "Três lições concretas: (1) a velocidade com que o saber técnico caduca (funcionalidades que mudam entre a manhã e a tarde em demonstrações), exigindo curiosidade e aprendizagem contínua; (2) o peso decisivo das \"soft skills\" (adaptação, empatia, trabalho em equipa, gestão de stresse e tolerância ao erro); (3) perceber que implementar IA nas empresas não é só código, mas também desenho do trabalho, ética, regulação e relações humanas.",
+   "tip": "Apoiar sempre a resposta em exemplos concretos ouvidos na entrevista em vez de frases genéricas."
+  }
+ ],
+ "pres_quiz": [
+  {
+   "tag": "Divisão do Grupo",
+   "q": "Quem apresenta o Diapositivo 6 (Autonomia formal, controlo preventivo e direito à desconexão) e quantos cliques intermédios tem esse slide?",
+   "correct": "Stefano Riccobelli (Pessoa 4) - 1 clique intermédio",
+   "options": [
+    "Stefano Riccobelli (Pessoa 4) - 1 clique intermédio",
+    "Lautaro Sebastian (Pessoa 3) - 1 clique intermédio",
+    "Lucas Delloye (Pessoa 6) - 2 cliques intermédios",
+    "Tomás Graça (Pessoa 5) - 0 cliques intermédios"
+   ],
+   "explain": "Stefano (Pessoa 4 · 4:15-5:40) apresenta o Slide 6 com 1 clique intermédio que revela o bloco de Bem-estar e direito à desconexão."
+  },
+  {
+   "tag": "Só no PDF · Empresa",
+   "q": "Quais são as duas entidades da Axians em Portugal e de que empresa portuguesa tiveram origem a partir de 2017?",
+   "correct": "Axians Digital Solutions e Axians Digital Consulting, originadas na Novabase",
+   "options": [
+    "Axians Digital Solutions e Axians Digital Consulting, originadas na Novabase",
+    "Axians Portugal Cloud e Axians Cybersecurity, originadas na Critical Software",
+    "Axians Enterprise e Axians Managed Services, originadas na Altitude Software",
+    "Axians Digital Solutions e VINCI Tech, originadas na OutSystems"
+   ],
+   "explain": "Segundo a Secção 1.1 do PDF, a Axians integra a holding VINCI Energies Portugal e opera como Digital Solutions (>1 000 pessoas) e Digital Consulting (~2 500 no total), nascidas da venda de unidades da Novabase desde 2017."
+  },
+  {
+   "tag": "Só no PDF · Evolução 10-15 anos",
+   "q": "Quais são as três grandes frentes de transformação tecnológica (10 a 15 anos) descritas na Secção 3.1 do relatório?",
+   "correct": "Cloud (soberania na UE), portáteis/Teams acelerados pela COVID-19 e telefones fixos (\"pisa-papéis\") para \"softphone\"",
+   "options": [
+    "Cloud (soberania na UE), portáteis/Teams acelerados pela COVID-19 e telefones fixos (\"pisa-papéis\") para \"softphone\"",
+    "Blockchain interno, passagem de Linux para Windows e criação de data centers próprios em Sintra",
+    "Substituição da Microsoft pela Google, uso exclusivo de smartphones e eliminação total de escritórios",
+    "Automação industrial com robôs, transição para intranet fechada e proibição de videoconferências"
+   ],
+   "explain": "Na Secção 3.1 do PDF (fora dos slides), os entrevistados destacam: migração para Cloud com dados na UE (Irlanda/Alemanha), desktops -> portáteis/M365/Teams/Zoom com a COVID-19 e telefones fixos (\"pisa-papéis\") -> telemóveis/Teams softphone."
+  },
+  {
+   "tag": "Slides 3-4 · Gabriel",
+   "q": "Qual é a relação real entre a Axians, a Microsoft, a OpenAI/Anthropic e a Google segundo a entrevista?",
+   "correct": "Ligação central à Microsoft (que dá acesso seguro a modelos OpenAI e Anthropic); não trabalham com a Google (apenas contingência futura)",
+   "options": [
+    "Ligação central à Microsoft (que dá acesso seguro a modelos OpenAI e Anthropic); não trabalham com a Google (apenas contingência futura)",
+    "Parceria igualitária entre Microsoft e Google, estando proibidos de usar qualquer modelo da Anthropic",
+    "Parceria exclusiva com a OpenAI e a Google Cloud, sem usar soluções da Microsoft",
+    "Parceria exclusiva com fabricantes chineses para IA e Google para videoconferência"
+   ],
+   "explain": "Nuno Bonifácio explicou que a Microsoft dá acesso seguro aos modelos da OpenAI e da Anthropic dentro da sua solução; o que é proibido é colar dados da empresa no site público do ChatGPT ou Claude. A Google fica apenas como eventual contingência."
+  },
+  {
+   "tag": "Slide 5 · Lautaro",
+   "q": "O que prevê exatamente o contrato de trabalho na Axians quanto ao teletrabalho e como funciona na prática das equipas analisadas?",
+   "correct": "Contrato: < 2h do escritório e 3 dias remotos + 2 presenciais; Prática: sem obrigatoriedade semanal (no cliente, híbrido ou full remote)",
+   "options": [
+    "Contrato: < 2h do escritório e 3 dias remotos + 2 presenciais; Prática: sem obrigatoriedade semanal (no cliente, híbrido ou full remote)",
+    "Contrato: 100% presencial; Prática: obrigatório ir 3 dias por semana ao escritório",
+    "Contrato: < 1h do escritório e 4 dias presenciais + 1 remoto; Prática: 100% full remote para toda a empresa",
+    "Contrato: 3 dias presenciais + 2 remotos; Prática: controlo biométrico de presenças no Edifício Atlantis"
+   ],
+   "explain": "Este desfasamento ilustra a escolha estratégica das chefias num contexto de distanciamento espaço-tempo (Giddens, 1990), sendo o isolamento (Eurofound, 2020) combatido na equipa de C. Pereira com uma reunião presencial mensal."
+  },
+  {
+   "tag": "Slide 6 · Stefano",
+   "q": "O que acontece nos portáteis da Axians quando um trabalhador tenta abrir IAs externas como o ChatGPT, o Claude ou o Gemini?",
+   "correct": "Aparece um alerta de segurança avisando que vai sair do espaço seguro, sem bloquear tecnicamente o acesso",
+   "options": [
+    "Aparece um alerta de segurança avisando que vai sair do espaço seguro, sem bloquear tecnicamente o acesso",
+    "O computador bloqueia o site e reduz automaticamente o cyber score do trabalhador",
+    "Não existe qualquer aviso nem regra, podendo carregar apresentações de clientes livremente",
+    "O software de bossware grava o ecrã e envia notificação imediata à chefia"
+   ],
+   "explain": "Cláudia Pereira distinguiu claramente sites banidos (ex.: jogos, conteúdo adulto) de IAs externas, que mostram um alerta sem proibir o acesso - embora seja proibido carregar lá dados internos ou de clientes."
+  },
+  {
+   "tag": "Slide 7 · Tomás",
+   "q": "Que diversidade de habilitações académicas descreveu Cláudia Pereira na sua equipa (dado presente no PDF e nas notas do Slide 7)?",
+   "correct": "Do 12.º ano a licenciados, mestres e um doutorado em Biologia a trabalhar em tecnologia",
+   "options": [
+    "Do 12.º ano a licenciados, mestres e um doutorado em Biologia a trabalhar em tecnologia",
+    "Exclusivamente mestres em Engenharia Informática e Ciência de Dados",
+    "Apenas licenciados em Gestão de Empresas com mais de 10 anos de experiência",
+    "Apenas técnicos com certificações Microsoft válidas por 5 anos"
+   ],
+   "explain": "Embora privilegiem formação superior em tecnologia ou gestão, valorizam sobretudo vontade de aprender e iniciativa, uma vez que a validade das certificações técnicas encolheu drasticamente."
+  },
+  {
+   "tag": "Slide 8 · Tomás",
+   "q": "No Slide 8, o exemplo da triagem de currículos com \"90% de homens\" representa o quê exatamente?",
+   "correct": "Um cenário ilustrativo dado por Cláudia Pereira sobre enviesamento algorítmico em sistemas de risco alto no AI Act (não estatística oficial da Axians)",
+   "options": [
+    "Um cenário ilustrativo dado por Cláudia Pereira sobre enviesamento algorítmico em sistemas de risco alto no AI Act (não estatística oficial da Axians)",
+    "Um dado oficial auditado do relatório de recursos humanos da Axians Portugal em 2026",
+    "Uma exigência legal do Regulamento (UE) 2024/1689 para empresas tecnológicas",
+    "Uma estatística do World Economic Forum (2025) sobre operadores de contact centers"
+   ],
+   "explain": "Nunca afirmar na sala que \"a Axians tem 90% de homens\"! Foi um exemplo pedagógico de C. Pereira sobre evidência enviesada e resultados injustos (Mittelstadt et al., 2016)."
+  },
+  {
+   "tag": "Slide 9 · Lucas",
+   "q": "Porque é que o gráfico do Dilema de Collingridge aparece com o marcador à ESQUERDA no Slide 9 (ao contrário do Slide 4)?",
+   "correct": "Porque os agentes transacionais autónomos (ex.: cartão de crédito) estão numa fase inicial de efeitos ainda incertos (problema da informação -> precaução)",
+   "options": [
+    "Porque os agentes transacionais autónomos (ex.: cartão de crédito) estão numa fase inicial de efeitos ainda incertos (problema da informação -> precaução)",
+    "Porque a Axians já substituiu totalmente os trabalhadores por super agentes autónomos",
+    "Porque mudar de parceiro Microsoft já não tem custos elevados no horizonte de 5-10 anos",
+    "Porque a capacidade de controlo é menor na fase inicial do que quando a tecnologia está enraizada"
+   ],
+   "explain": "Slide 4 = direita (tecnologia enraizada, problema do controlo na Microsoft). Slide 9 = esquerda (fase inicial, problema da informação face a agentes autónomos com cartão de crédito -> precaução)."
+  },
+  {
+   "tag": "Só no PDF · Metodologia",
+   "q": "Como se dividiu o Grupo 3 em 3 duplas para conduzir a entrevista presencial na sede da Axians (Secção 2 do PDF)?",
+   "correct": "José/Lucas (moderação, consentimento e tempo); Tomás/Lautaro (triagem temática/guião); Gabriel/Stefano (registo, follow-up, áudio e coordenação da redação)",
+   "options": [
+    "José/Lucas (moderação, consentimento e tempo); Tomás/Lautaro (triagem temática/guião); Gabriel/Stefano (registo, follow-up, áudio e coordenação da redação)",
+    "Gabriel/José (moderação); Stefano/Tomás (gravação); Lautaro/Lucas (transcrição)",
+    "Todos os 6 fizeram exatamente as mesmas perguntas por ordem alfabética sem divisão",
+    "Apenas José e Gabriel estiveram presentes na sede do Edifício Atlantis"
+   ],
+   "explain": "Secção 2 do PDF (p. 5): todos os 6 participaram presencialmente (obrigatório no guião da UC), organizados em 3 duplas com papéis complementares."
+  },
+  {
+   "tag": "Slide 10 · Conclusão",
+   "q": "Que dois elementos das pistas futuras do relatório (PDF) são resumidos ou omitidos por espaço no Slide 10 e devem ser ditos explicitamente na fala oral?",
+   "correct": "\"Representação dos trabalhadores (sindicatos ou comissões)\" e \"responsabilidade social\"",
+   "options": [
+    "\"Representação dos trabalhadores (sindicatos ou comissões)\" e \"responsabilidade social\"",
+    "\"Custos da Microsoft\" e \"número de phone booths no escritório\"",
+    "\"Declaração de uso de IA\" e \"morada do Edifício Atlantis\"",
+    "\"Webinars de literacia financeira\" e \"almoços de Natal\""
+   ],
+   "explain": "No Slide 10 aparece apenas \"sindicatos\" e omite-se \"responsabilidade social\" por espaço; na fala oral o Lucas deve dizer por extenso \"representação dos trabalhadores\" e \"responsabilidade social\"."
+  },
+  {
+   "tag": "Só no PDF · Anexos",
+   "q": "O que declara o Anexo C (Declaração de Uso de Ferramentas de IA) no final do nosso relatório escrito?",
+   "correct": "Uso de Google Gemini e Anthropic Claude exclusivamente para revisão linguística em PT-PT, coerência estrutural e validação da Norma APA 7",
+   "options": [
+    "Uso de Google Gemini e Anthropic Claude exclusivamente para revisão linguística em PT-PT, coerência estrutural e validação da Norma APA 7",
+    "Que nenhuma ferramenta de IA foi utilizada em qualquer etapa do trabalho",
+    "Que o Microsoft Copilot da Axians redigiu automaticamente a análise empírica",
+    "Que as entrevistas foram simuladas com agentes de IA sem visita presencial"
+   ],
+   "explain": "Anexo C (p. 12 do PDF): todas as análises, interpretações, verificações bibliográficas e decisões finais de redação são da exclusiva responsabilidade dos autores."
+  }
+ ],
+ "quick_facts": [
+  {
+   "k": "Entidade & Crescimento",
+   "v": "Axians Digital Solutions: 300-350 (2017) -> > 1 000 hoje (~2 500 nas duas Axians PT)"
+  },
+  {
+   "k": "Origem & Grupo",
+   "v": "Marca TIC da VINCI Energies (Grupo VINCI, francês) · unidades da Novabase (2017)"
+  },
+  {
+   "k": "Entrevistados (19 nov. 2026)",
+   "v": "Dr.ª Cláudia Pereira (~21 anos, Serviços Microsoft) e Dr. Nuno Bonifácio (~18 anos, Colaboração/Vídeo)"
+  },
+  {
+   "k": "Ganho IA mais claro",
+   "v": "Agente interno (C. Pereira): cadernos de encargos de horas para ≈ 5 min (resumos e riscos)"
+  },
+  {
+   "k": "Teletrabalho (Contrato vs. Real)",
+   "v": "Contrato: < 2h e 3 + 2 dias · Prática: sem obrigatoriedade semanal (cliente, híbrido, full remote)"
+  },
+  {
+   "k": "Controlo & Desconexão",
+   "v": "Sem bossware · phishing/cyber score (8/8), alertas IAs externas, sem admin · Lei n.º 83/2021 não apurada"
+  },
+  {
+   "k": "Competências & Equipa",
+   "v": "12.º ano a doutorado em Biologia · certificação ~5 anos -> muda entre manhã e tarde · soft skills"
+  },
+  {
+   "k": "Ética IA & Futuro",
+   "v": "Só Copilot, guardrails, ISO 42001 + AI Act (orais, sem auditoria) · 5-10 anos: reserva cartão de crédito"
+  }
+ ],
+ "quotes": [
+  {
+   "kind": "Citação literal (Slide 3)",
+   "who": "Nuno Bonifácio",
+   "text": "\"Não nos tira trabalho. Vem orientar o nosso trabalho para tarefas que exijam mais acompanhamento ou de maior valor acrescentado.\""
+  },
+  {
+   "kind": "Citação literal (Slide 5)",
+   "who": "Cláudia Pereira",
+   "text": "\"Se ficamos sempre em remoto, perdem-se relações.\""
+  },
+  {
+   "kind": "Citação literal (Slide 7)",
+   "who": "Nuno Bonifácio",
+   "text": "\"Aqui não é quem seja mais inteligente, é quem se adapta melhor.\""
+  }
+ ],
+ "audio_nuances": [
+  "\"Alucinações\" vs. \"inventar\": Cláudia disse literalmente que a IA \"às vezes gosta de inventar\". Na oral dizer: \"o que descreveram como inventar, ou seja, alucinações\".",
+  "\"90% de homens\": cenário hipotético ilustrativo de enviesamento em triagem de currículos, NÃO estatística oficial de RH da Axians.",
+  "Equipa vs. Empresa: reunião mensal, inquérito mensal de carga, webinars semanais de IA e 12.º ano a doutoramento em Biologia referem-se à área/equipa de C. Pereira.",
+  "Tickets/dashboards e custos da IA: Nuno disse que tickets/dashboards são de Managed Services (sem usar literalmente \"sistemas de clientes\"); Cláudia falou nos \"custos da IA\" em geral.",
+  "Sites vs. IAs externas: abrir ChatGPT/Claude/Gemini mostra aviso sem bloquear o acesso; o proibido é carregar lá dados internos ou de clientes."
  ]
 };
 
-  const TARGET = new Date("2026-12-11T09:00:00Z"); // Lisboa em dezembro = UTC
-  const STORE_KEY = "tot_axians_treino_v1";        // mesma chave: o progresso anterior mantém-se
+  const TARGET = new Date("2026-12-11T09:00:00Z");
+  const STORE_KEY = "tot_axians_treino_v1";
   const THEME_KEY = "tot_axians_treino_theme";
 
   const STATUS = {
-    0: { label: "Por classificar", short: "Por ver", cls: "" },
-    1: { label: "Rever já", short: "Rever já", cls: "s1" },
-    2: { label: "Hesitei", short: "Hesitei", cls: "s2" },
-    3: { label: "Domino", short: "Domino", cls: "s3" }
+    0: { label: "Por ver", cls: "" },
+    1: { label: "Rever", cls: "s1" },
+    2: { label: "Hesitei", cls: "s2" },
+    3: { label: "Domino", cls: "s3" }
   };
 
-  /* =========================================================
-     Utilitários
-     ========================================================= */
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const shuffle = arr => {
@@ -1353,8 +2476,8 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
     return a;
   };
   const partOf = t => t.part === "obrigatorio"
-    ? { label: "Parte 1 · Relatório/Slides", cls: "obr" }
-    : { label: "Parte 2 · Matéria Teórica", cls: "teo" };
+    ? { label: "Relatório", cls: "obr" }
+    : { label: "Teórica", cls: "teo" };
   const matchesFilter = (t, filter) =>
     !(filter === "obrigatorio" && t.part !== "obrigatorio") &&
     !(filter === "teorica" && t.part !== "teorica") &&
@@ -1367,98 +2490,406 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
   const state = (() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-      return { ratings: saved.ratings || {} };
-    } catch (e) { return { ratings: {} }; }
+      return {
+        ratings: saved.ratings || {},
+        presRatings: saved.presRatings || saved.workRatings || {}
+      };
+    } catch (e) { return { ratings: {}, presRatings: {} }; }
   })();
   const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} };
   const rating = id => state.ratings[id] || 0;
+  const presRating = id => state.presRatings[id] || 0;
 
   /* =========================================================
-     Tema
+     Tema claro / escuro
      ========================================================= */
   const applyTheme = theme => {
     document.documentElement.dataset.theme = theme;
     $("themeBtn").textContent = theme === "dark" ? "Tema claro" : "Tema escuro";
+    $("mobThemeBtn").textContent = theme === "dark" ? "Claro" : "Escuro";
   };
-  applyTheme(localStorage.getItem(THEME_KEY) ||
-    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  $("themeBtn").addEventListener("click", () => {
+  const toggleTheme = () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
     applyTheme(next);
-  });
+  };
+  applyTheme(localStorage.getItem(THEME_KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  $("themeBtn").addEventListener("click", toggleTheme);
+  $("mobThemeBtn").addEventListener("click", toggleTheme);
 
   /* =========================================================
-     Contagem decrescente
+     Contagem decrescente compacta
      ========================================================= */
   function updateCountdown() {
     const diff = TARGET - Date.now();
-    const box = $("countdown");
     if (diff <= 0) {
-      box.classList.add("done");
-      box.querySelector(".label").textContent = "Chegou o dia";
-      $("cdDigits").textContent = "Boa sorte!";
+      $("countdown").innerHTML = "<strong>Dia da defesa!</strong>";
       return false;
     }
     const s = Math.floor(diff / 1000);
-    const parts = [[Math.floor(s / 86400), "d"], [Math.floor(s % 86400 / 3600), "h"], [Math.floor(s % 3600 / 60), "min"], [s % 60, "s"]];
-    $("cdDigits").innerHTML = parts
-      .map(([v, u], i) => `<span>${i ? String(v).padStart(2, "0") : v}<small>${u}</small></span>`).join("");
+    const d = Math.floor(s / 86400);
+    const h = Math.floor(s % 86400 / 3600);
+    const m = Math.floor(s % 3600 / 60);
+    $("cdDigits").textContent = `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m`;
     return true;
   }
   if (updateCountdown()) {
-    const timer = setInterval(() => { if (!updateCountdown()) clearInterval(timer); }, 1000);
+    const timer = setInterval(() => { if (!updateCountdown()) clearInterval(timer); }, 30000);
   }
 
   /* =========================================================
-     Progresso global
+     Progresso das 2 áreas
      ========================================================= */
-  function updateProgress() {
-    const total = DATA.terms.length;
-    const n = { 1: 0, 2: 0, 3: 0 };
-    DATA.terms.forEach(t => { const r = rating(t.id); if (r) n[r]++; });
-    const none = total - n[1] - n[2] - n[3];
-    const pct = v => (v / total * 100).toFixed(2) + "%";
-    $("pgScore").textContent = `${n[3]} / ${total}`;
-    $("barG").style.width = pct(n[3]);
-    $("barA").style.width = pct(n[2]);
-    $("barR").style.width = pct(n[1]);
-    $("legend").innerHTML =
-      `<span><i class="dot g"></i>Domino <b>${n[3]}</b></span>` +
-      `<span><i class="dot a"></i>Hesitei <b>${n[2]}</b></span>` +
-      `<span><i class="dot r"></i>Rever já <b>${n[1]}</b></span>` +
-      `<span><i class="dot"></i>Por ver <b>${none}</b></span>`;
+  function updateAllProgress() {
+    const tTotal = DATA.terms.length;
+    const tn = { 1: 0, 2: 0, 3: 0 };
+    DATA.terms.forEach(t => { const r = rating(t.id); if (r) tn[r]++; });
+    const tPct = v => (v / tTotal * 100).toFixed(2) + "%";
+    $("pgScore").textContent = `${tn[3]} / ${tTotal}`;
+    $("sbTeoScore").textContent = `${tn[3]}/${tTotal}`;
+    $("barG").style.width = tPct(tn[3]);
+    $("barA").style.width = tPct(tn[2]);
+    $("barR").style.width = tPct(tn[1]);
+
+    const pTotal = DATA.pres_cards.length;
+    const pn = { 1: 0, 2: 0, 3: 0 };
+    DATA.pres_cards.forEach(c => { const r = presRating(c.id); if (r) pn[r]++; });
+    const pPct = v => (v / pTotal * 100).toFixed(2) + "%";
+    $("presScore").textContent = `${pn[3]} / ${pTotal}`;
+    $("sbPresScore").textContent = `${pn[3]}/${pTotal}`;
+    $("presBarG").style.width = pPct(pn[3]);
+    $("presBarA").style.width = pPct(pn[2]);
+    $("presBarR").style.width = pPct(pn[1]);
   }
 
   $("resetBtn").addEventListener("click", () => {
-    if (!confirm("Reiniciar todas as classificações dos flashcards?")) return;
+    if (!confirm("Reiniciar o progresso das duas áreas (Apresentação e Matéria Teórica)?")) return;
     state.ratings = {};
+    state.presRatings = {};
     save();
-    refreshRatingsViews();
+    updateAllProgress();
     Flash.rebuild(false);
+    PresFlash.rebuild(false);
+    Glossary.render();
   });
 
-  function refreshRatingsViews() {
-    updateProgress();
-    Glossary.render();
-  }
-
   /* =========================================================
-     Separadores (com memória no endereço: #quiz, #glossary…)
+     Navegação principal (2 áreas na barra lateral + tabs limpas)
      ========================================================= */
-  const tabs = [...document.querySelectorAll(".tab")];
-  let activeTab = "flashcards";
-  function showTab(id) {
-    if (!tabs.some(t => t.dataset.tab === id)) id = "flashcards";
-    activeTab = id;
-    tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === id)));
-    document.querySelectorAll(".panel").forEach(p => { p.hidden = p.id !== "panel-" + id; });
-    if (history.replaceState) history.replaceState(null, "", "#" + id);
+  let activeArea = "apresentacao";
+  let activePresTab = "p-flashcards";
+  let activeTeoTab = "t-flashcards";
+
+  function showArea(area, tabId) {
+    if (area !== "apresentacao" && area !== "teorica") area = "apresentacao";
+    activeArea = area;
+    $("ws-apresentacao").hidden = area !== "apresentacao";
+    $("ws-teorica").hidden = area !== "teorica";
+
+    $("navAreaPres").setAttribute("aria-current", area === "apresentacao" ? "page" : "false");
+    $("navAreaTeo").setAttribute("aria-current", area === "teorica" ? "page" : "false");
+    $("mobBtnPres").className = area === "apresentacao" ? "active-pres" : "";
+    $("mobBtnTeo").className = area === "teorica" ? "active-teo" : "";
+
+    if (area === "apresentacao") showPresTab(tabId || activePresTab);
+    else showTeoTab(tabId || activeTeoTab);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
-  tabs.forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+
+  function showPresTab(id) {
+    const valid = ["p-flashcards", "p-slides", "p-pdf", "p-quiz"];
+    if (!valid.includes(id)) id = "p-flashcards";
+    activePresTab = id;
+    document.querySelectorAll("[data-ptab]").forEach(b =>
+      b.setAttribute("aria-selected", String(b.dataset.ptab === id))
+    );
+    valid.forEach(p => { $("panel-" + p).hidden = p !== id; });
+    if (history.replaceState) history.replaceState(null, "", "#apresentacao/" + id);
+  }
+
+  function showTeoTab(id) {
+    const valid = ["t-flashcards", "t-quiz", "t-traps", "t-glossary"];
+    if (!valid.includes(id)) id = "t-flashcards";
+    activeTeoTab = id;
+    document.querySelectorAll("[data-ttab]").forEach(b =>
+      b.setAttribute("aria-selected", String(b.dataset.ttab === id))
+    );
+    valid.forEach(p => { $("panel-" + p).hidden = p !== id; });
+    if (history.replaceState) history.replaceState(null, "", "#teorica/" + id);
+  }
+
+  document.querySelectorAll("[data-area]").forEach(btn =>
+    btn.addEventListener("click", () => showArea(btn.dataset.area))
+  );
+  document.querySelectorAll("[data-ptab]").forEach(btn =>
+    btn.addEventListener("click", () => showPresTab(btn.dataset.ptab))
+  );
+  document.querySelectorAll("[data-ttab]").forEach(btn =>
+    btn.addEventListener("click", () => showTeoTab(btn.dataset.ttab))
+  );
 
   /* =========================================================
-     1 · Flashcards (recordação ativa + fila espaçada)
+     APRESENTAÇÃO · 1 · Flashcards (22)
+     ========================================================= */
+  const PresFlash = (() => {
+    let queue = [], idx = 0, revealed = false;
+
+    const CAT = {
+      colegas: { label: "Slides", cls: "obr" },
+      pdf:     { label: "Só no PDF", cls: "teo" },
+      axians:  { label: "Axians Q&A", cls: "s2" }
+    };
+
+    function rebuild(doShuffle) {
+      const sc = $("pfcScope").value;
+      let list = DATA.pres_cards.filter(c => {
+        if (sc === "colegas" && c.cat !== "colegas") return false;
+        if (sc === "pdf" && c.cat !== "pdf") return false;
+        if (sc === "axians" && c.cat !== "axians") return false;
+        if (sc === "weak" && presRating(c.id) === 3) return false;
+        return true;
+      });
+      if (doShuffle) list = shuffle(list);
+      else if (sc === "weak") list.sort((a, b) => presRating(a.id) - presRating(b.id));
+      queue = list;
+      idx = 0;
+      $("pfcCount").textContent = list.length;
+      render();
+    }
+
+    function render() {
+      revealed = false;
+      $("pfcAnswer").hidden = true;
+      $("pfcRates").hidden = true;
+
+      if (!queue.length) {
+        $("pfcPos").textContent = "0 / 0";
+        $("pfcTags").innerHTML = "";
+        $("pfcTitle").textContent = "Tudo dominado neste filtro!";
+        $("pfcQuestion").textContent = 'Muda o filtro para "Todos os 22 cartões" ou passa ao Quiz.';
+        $("pfcReveal").hidden = true;
+        return;
+      }
+
+      const c = queue[idx], cm = CAT[c.cat], st = STATUS[presRating(c.id)];
+      $("pfcReveal").hidden = false;
+      $("pfcPos").textContent = `${idx + 1} / ${queue.length}`;
+      $("pfcTags").innerHTML = tag(cm.label, cm.cls) + (st.cls ? tag(st.label, st.cls) : "");
+      $("pfcTitle").textContent = c.title;
+      $("pfcQuestion").textContent = c.q;
+      $("pfcAnsText").textContent = c.a;
+      $("pfcTip").textContent = c.tip;
+    }
+
+    function reveal() {
+      if (!queue.length || revealed) return;
+      revealed = true;
+      $("pfcAnswer").hidden = false;
+      $("pfcRates").hidden = false;
+      $("pfcReveal").hidden = true;
+    }
+
+    function rate(level) {
+      if (!queue.length || !revealed) return;
+      const c = queue[idx];
+      state.presRatings[c.id] = level;
+      save();
+      updateAllProgress();
+      if (level === 1 && queue.length > 2) queue.splice(Math.min(idx + 3, queue.length), 0, c);
+      idx = idx < queue.length - 1 ? idx + 1 : 0;
+      render();
+    }
+
+    function step(d) {
+      if (!queue.length) return;
+      idx = (idx + d + queue.length) % queue.length;
+      render();
+    }
+
+    $("pfcScope").addEventListener("change", () => rebuild(false));
+    $("pfcShuffle").addEventListener("click", () => rebuild(true));
+    $("pfcReveal").addEventListener("click", reveal);
+    $("pfcPrev").addEventListener("click", () => step(-1));
+    $("pfcNext").addEventListener("click", () => step(1));
+    $("pfcRates").addEventListener("click", e => {
+      const b = e.target.closest("[data-prate]");
+      if (b) rate(Number(b.dataset.prate));
+    });
+
+    return { rebuild, reveal, rate, step, isRevealed: () => revealed };
+  })();
+
+  /* =========================================================
+     APRESENTAÇÃO · 2 & 3 · Guião/Slides + Resumos PDF em 3 vistas
+     ========================================================= */
+  const PresContent = (() => {
+    let selectedPerson = "all";
+    let speechesOpen = false;
+
+    const PEOPLE = [
+      { id: "all",     label: "Todos (1-10)" },
+      { id: "jose",    label: "1. José (1-2)" },
+      { id: "gabriel", label: "2. Gabriel (3-4)" },
+      { id: "lautaro", label: "3. Lautaro (5)" },
+      { id: "stefano", label: "4. Stefano (6)" },
+      { id: "tomas",   label: "5. Tomás (7-8)" },
+      { id: "lucas",   label: "6. Lucas (9-10)" }
+    ];
+
+    function renderPeopleBar() {
+      $("workPeopleBar").innerHTML = PEOPLE.map(p =>
+        `<button class="p-chip ${selectedPerson === p.id ? "active" : ""}" data-person="${p.id}">${esc(p.label)}</button>`
+      ).join("");
+    }
+
+    function renderSlides() {
+      renderPeopleBar();
+      const list = DATA.slides.filter(s => selectedPerson === "all" || s.person_id === selectedPerson);
+      $("workSlideList").innerHTML = list.map(s => {
+        const clickTag = s.clicks ? tag(s.clicks + " clique", "teo") : "";
+        const bridgeHtml = s.bridge ? `<p class="s-bridge">Passagem: "${esc(s.bridge)}"</p>` : "";
+        return `<article class="s-card">
+          <div class="s-head">
+            <h3 class="s-title">Slide ${s.num} · ${esc(s.title)}</h3>
+            <div class="tags">${tag(s.person, "obr")}${tag(s.window)}${clickTag}</div>
+          </div>
+          <div class="s-cols">
+            <div class="s-col"><h4>No ecrã</h4><ul>${s.on_screen.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+            <div class="s-col ax"><h4>O que explicar</h4><ul>${s.anchors.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+          </div>
+          <p class="s-rigor"><b>Rigor oral:</b> ${esc(s.rigor_note)}</p>
+          <details class="s-details" ${speechesOpen ? "open" : ""}>
+            <summary>Ver exemplo de fala (apenas ritmo)</summary>
+            <div class="s-speech">${esc(s.speech)}</div>
+            ${bridgeHtml}
+          </details>
+        </article>`;
+      }).join("");
+    }
+
+    $("workPeopleBar").addEventListener("click", e => {
+      const btn = e.target.closest("[data-person]");
+      if (!btn) return;
+      selectedPerson = btn.dataset.person;
+      renderSlides();
+    });
+    $("workToggleSpeeches").addEventListener("click", () => {
+      speechesOpen = !speechesOpen;
+      $("workToggleSpeeches").textContent = speechesOpen ? "Recolher todas as falas" : "Expandir todas as falas";
+      document.querySelectorAll("#workSlideList details").forEach(d => { d.open = speechesOpen; });
+    });
+
+    // Sub-vistas limpas do PDF
+    document.querySelectorAll("[data-pdfview]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const v = btn.dataset.pdfview;
+        document.querySelectorAll("[data-pdfview]").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+        ["blindspots", "sections", "facts"].forEach(k => { $("pdf-" + k).hidden = k !== v; });
+      });
+    });
+
+    $("pdf-blindspots").innerHTML = DATA.pdf_blindspots.map(b =>
+      `<article class="item-box">${tag(b.tag, "teo")}<h3>${esc(b.title)}</h3><ul>${b.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></article>`
+    ).join("");
+
+    $("pdf-sections").innerHTML = DATA.pdf_sections.map(s =>
+      `<article class="item-box">${tag(s.sec, "obr")}<h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p></article>`
+    ).join("");
+
+    $("workFactsList").innerHTML = DATA.quick_facts.map(f =>
+      `<div class="fact-row"><div class="fk">${esc(f.k)}</div><div class="fv">${esc(f.v)}</div></div>`
+    ).join("");
+
+    $("workQuotesList").innerHTML = DATA.quotes.map(q =>
+      `<div class="q-line"><div class="q-who">${esc(q.kind)} · ${esc(q.who)}</div><blockquote>${esc(q.text)}</blockquote></div>`
+    ).join("");
+
+    $("workNuancesList").innerHTML = DATA.audio_nuances.map(n => `<li>${esc(n)}</li>`).join("");
+
+    renderSlides();
+  })();
+
+  /* =========================================================
+     APRESENTAÇÃO · 4 · Quiz (12)
+     ========================================================= */
+  const PresQuiz = (() => {
+    let items = [], idx = 0, correct = 0, streak = 0, answered = false;
+
+    function restart() {
+      items = shuffle(DATA.pres_quiz).map(q => ({
+        tag: q.tag, q: q.q, correct: q.correct, options: shuffle(q.options), explain: q.explain
+      }));
+      idx = correct = streak = 0;
+      render();
+    }
+    function stats() { $("pQuizStats").innerHTML = `Certas: <b>${correct}</b> · Série: <b>${streak}</b>`; }
+
+    function render() {
+      answered = false;
+      stats();
+      const done = idx >= items.length;
+      $("pQuizBody").hidden = done;
+      $("pQuizResult").hidden = !done;
+
+      if (done) {
+        const pct = Math.round(correct / items.length * 100);
+        $("pQuizPos").textContent = "Concluído";
+        $("pQuizTag").innerHTML = "";
+        $("pQuizResult").innerHTML =
+          `<div class="big">${correct} / ${items.length}</div>` +
+          `<p>${pct}%. ${pct >= 85 ? "Dominas a apresentação e o PDF!" : "Revê o Guião e os Pontos Cegos e repete."}</p>` +
+          `<button class="btn mag" data-action="pquiz-restart">Nova ronda</button>`;
+        return;
+      }
+
+      const it = items[idx];
+      $("pQuizPos").textContent = `${idx + 1} / ${items.length}`;
+      $("pQuizTag").innerHTML = tag(it.tag, "teo");
+      $("pQuizQ").textContent = it.q;
+      $("pQuizFb").hidden = true;
+      $("pQuizNext").hidden = true;
+      $("pQuizOpts").innerHTML = it.options
+        .map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join("");
+    }
+
+    function choose(i) {
+      if (answered || idx >= items.length) return;
+      const it = items[idx], opt = it.options[i];
+      if (opt === undefined) return;
+      answered = true;
+      const buttons = [...$("pQuizOpts").children];
+      buttons.forEach((b, j) => {
+        b.disabled = true;
+        if (it.options[j] === it.correct) b.classList.add("correct");
+      });
+      const fb = $("pQuizFb");
+      if (opt === it.correct) {
+        correct++; streak++;
+        fb.className = "feedback ok";
+        fb.innerHTML = `<b>Certo!</b> ${esc(it.explain)}`;
+      } else {
+        buttons[i].classList.add("wrong");
+        streak = 0;
+        fb.className = "feedback ko";
+        fb.innerHTML = `<b>Correta:</b> "${esc(it.correct)}". ${esc(it.explain)}`;
+      }
+      fb.hidden = false;
+      $("pQuizNext").hidden = false;
+      stats();
+    }
+
+    function next() { if (answered) { idx++; render(); } }
+
+    $("pQuizOpts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) choose(Number(b.dataset.i)); });
+    $("pQuizResult").addEventListener("click", e => { if (e.target.closest("[data-action]")) restart(); });
+    $("pQuizRestart").addEventListener("click", restart);
+    $("pQuizNext").addEventListener("click", next);
+
+    return { restart, choose, next };
+  })();
+
+  /* =========================================================
+     TEÓRICA · 1 · Flashcards (44)
      ========================================================= */
   const Flash = (() => {
     let queue = [], idx = 0, revealed = false;
@@ -1469,7 +2900,7 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
       const scope = $("fcScope").value, block = $("fcBlock").value;
       let list = DATA.terms.filter(t => matchesFilter(t, scope) && (block === "all" || t.block === block));
       if (doShuffle) list = shuffle(list);
-      else if (scope === "weak") list.sort((a, b) => rating(a.id) - rating(b.id)); // primeiro o que falhou/não foi visto
+      else if (scope === "weak") list.sort((a, b) => rating(a.id) - rating(b.id));
       queue = list;
       idx = 0;
       $("fcCount").textContent = list.length;
@@ -1484,20 +2915,16 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
       if (!queue.length) {
         $("fcPos").textContent = "0 / 0";
         $("fcTags").innerHTML = "";
-        $("fcStatus").innerHTML = "";
         $("fcTitle").textContent = "Tudo dominado neste filtro!";
-        $("fcQuestion").textContent = 'Muda o filtro acima para "Todos os 44 termos" ou passa ao Quiz Rápido.';
-        $("fcSteps").hidden = true;
+        $("fcQuestion").textContent = 'Muda o filtro para "Todos os 44 termos" ou passa ao Quiz Rápido.';
         $("fcReveal").hidden = true;
         return;
       }
 
       const t = queue[idx], p = partOf(t), st = STATUS[rating(t.id)];
-      $("fcSteps").hidden = false;
       $("fcReveal").hidden = false;
-      $("fcPos").textContent = `Cartão ${idx + 1} / ${queue.length}`;
-      $("fcTags").innerHTML = tag(p.label, p.cls) + tag(t.block) + tag(t.aula);
-      $("fcStatus").innerHTML = tag(st.label, st.cls);
+      $("fcPos").textContent = `${idx + 1} / ${queue.length}`;
+      $("fcTags").innerHTML = tag(p.label, p.cls) + tag(t.aula) + (st.cls ? tag(st.label, st.cls) : "");
       $("fcTitle").textContent = t.term;
       $("fcQuestion").textContent = t.question;
       $("fcDef").textContent = t.definition;
@@ -1519,8 +2946,8 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
       const t = queue[idx];
       state.ratings[t.id] = level;
       save();
-      refreshRatingsViews();
-      // "Não sabia": volta a aparecer 3 cartões à frente
+      updateAllProgress();
+      Glossary.render();
       if (level === 1 && queue.length > 2) queue.splice(Math.min(idx + 3, queue.length), 0, t);
       idx = idx < queue.length - 1 ? idx + 1 : 0;
       render();
@@ -1538,16 +2965,13 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
     $("fcReveal").addEventListener("click", reveal);
     $("fcPrev").addEventListener("click", () => step(-1));
     $("fcNext").addEventListener("click", () => step(1));
-    $("fcRates").addEventListener("click", e => {
-      const b = e.target.closest("[data-rate]");
-      if (b) rate(Number(b.dataset.rate));
-    });
+    $("fcRates").addEventListener("click", e => { const b = e.target.closest("[data-rate]"); if (b) rate(Number(b.dataset.rate)); });
 
     return { rebuild, reveal, rate, step, isRevealed: () => revealed };
   })();
 
   /* =========================================================
-     2 · Quiz rápido
+     TEÓRICA · 2 · Quiz Rápido (12)
      ========================================================= */
   const Quiz = (() => {
     let items = [], idx = 0, correct = 0, streak = 0, answered = false;
@@ -1571,9 +2995,9 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
           const distractors = shuffle(DATA.terms.filter(x => x.id !== t.id)).slice(0, 3).map(x => x.term);
           const useAxians = Math.random() > 0.45;
           pool.push({
-            tag: t.part === "obrigatorio" ? "Relatório / Slides" : `Matéria Teórica (${t.aula})`,
+            tag: t.part === "obrigatorio" ? "Relatório" : t.aula,
             q: useAxians
-              ? "Qual destes conceitos explica melhor esta situação do caso Axians: " + t.axians
+              ? "Qual destes conceitos explica melhor esta situação na Axians: " + t.axians
               : "A que termo corresponde esta definição: " + t.definition,
             correct: t.term,
             options: shuffle([t.term, ...distractors]),
@@ -1589,10 +3013,7 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
       idx = correct = streak = 0;
       render();
     }
-
-    function stats() {
-      $("quizStats").innerHTML = `Certas: <b>${correct}</b> · Sequência: <b>${streak}</b>`;
-    }
+    function stats() { $("quizStats").innerHTML = `Certas: <b>${correct}</b> · Série: <b>${streak}</b>`; }
 
     function render() {
       answered = false;
@@ -1603,17 +3024,17 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
 
       if (done) {
         const pct = Math.round(correct / items.length * 100);
-        $("quizPos").textContent = "Ronda concluída!";
+        $("quizPos").textContent = "Concluído";
         $("quizTag").innerHTML = "";
         $("quizResult").innerHTML =
           `<div class="big">${correct} / ${items.length}</div>` +
-          `<p>Resultado final: ${pct}%. ${pct >= 85 ? "Excelente nível para a defesa oral!" : "Repete uma ronda focando os termos onde hesitaste."}</p>` +
-          `<button class="btn primary" data-action="quiz-restart">Nova ronda de 12 perguntas</button>`;
+          `<p>${pct}%. ${pct >= 85 ? "Excelente nível para a defesa oral!" : "Repete uma ronda focando os termos onde hesitaste."}</p>` +
+          `<button class="btn primary" data-action="quiz-restart">Nova ronda</button>`;
         return;
       }
 
       const it = items[idx];
-      $("quizPos").textContent = `Pergunta ${idx + 1} / ${items.length}`;
+      $("quizPos").textContent = `${idx + 1} / ${items.length}`;
       $("quizTag").innerHTML = tag(it.tag, "obr");
       $("quizQ").textContent = it.q;
       $("quizFb").hidden = true;
@@ -1641,7 +3062,7 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
         buttons[i].classList.add("wrong");
         streak = 0;
         fb.className = "feedback ko";
-        fb.innerHTML = `<b>Atenção:</b> a resposta correta é "${esc(it.correct)}". ${esc(it.explain)}`;
+        fb.innerHTML = `<b>Correta:</b> "${esc(it.correct)}". ${esc(it.explain)}`;
       }
       fb.hidden = false;
       $("quizNext").hidden = false;
@@ -1650,10 +3071,7 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
 
     function next() { if (answered) { idx++; render(); } }
 
-    $("quizOpts").addEventListener("click", e => {
-      const b = e.target.closest(".opt");
-      if (b) choose(Number(b.dataset.i));
-    });
+    $("quizOpts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) choose(Number(b.dataset.i)); });
     $("quizResult").addEventListener("click", e => { if (e.target.closest("[data-action]")) restart(); });
     $("quizRestart").addEventListener("click", restart);
     $("quizType").addEventListener("change", restart);
@@ -1663,7 +3081,7 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
   })();
 
   /* =========================================================
-     3 · Armadilhas (verdadeiro / falso)
+     TEÓRICA · 3 · Armadilhas V/F (14)
      ========================================================= */
   const Traps = (() => {
     let queue = [], idx = 0, score = 0, answered = false;
@@ -1682,15 +3100,15 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
       $("trapResult").hidden = !done;
 
       if (done) {
-        $("trapPos").textContent = "Fact-check concluído!";
+        $("trapPos").textContent = "Concluído";
         $("trapResult").innerHTML =
           `<div class="big">${score} / ${queue.length}</div>` +
-          `<p>Acertaste ${score} de ${queue.length} armadilhas factuais. ${score >= 12 ? "Estás blindado contra escorregadelas na sala!" : "Volta a rever os pontos onde falhaste."}</p>` +
+          `<p>${score >= 12 ? "Estás blindado contra escorregadelas na sala!" : "Volta a rever os pontos onde falhaste."}</p>` +
           `<button class="btn primary" data-action="trap-reset">Reiniciar 14 questões</button>`;
         return;
       }
 
-      $("trapPos").textContent = `Afirmação ${idx + 1} / ${queue.length}`;
+      $("trapPos").textContent = `${idx + 1} / ${queue.length}`;
       $("trapQ").textContent = `"${queue[idx].statement}"`;
       ["trapTrue", "trapFalse"].forEach(id => { $(id).disabled = false; $(id).className = ""; });
       $("trapFb").hidden = true;
@@ -1726,9 +3144,18 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
   })();
 
   /* =========================================================
-     4 · Glossário + tabela de autores
+     TEÓRICA · 4 · Glossário & 13 Autores (sub-vistas limpas)
      ========================================================= */
   const Glossary = (() => {
+    document.querySelectorAll("[data-gview]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const v = btn.dataset.gview;
+        document.querySelectorAll("[data-gview]").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+        $("g-terms").hidden = v !== "terms";
+        $("g-authors").hidden = v !== "authors";
+      });
+    });
+
     $("authorsBody").innerHTML = DATA.authors
       .map(a => `<tr><td>${esc(a.author)}</td><td>${esc(a.concept)}</td><td>${esc(a.case)}</td></tr>`).join("");
 
@@ -1746,9 +3173,8 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
       const list = DATA.terms.filter(t => matchesFilter(t, filter) &&
         (!ql || [t.term, t.author, t.definition, t.axians, t.block, t.aula].join(" ").toLowerCase().includes(ql)));
 
-      $("glossCount").textContent = list.length === DATA.terms.length ? "" : `${list.length} resultado${list.length === 1 ? "" : "s"}`;
       if (!list.length) {
-        $("gloss").innerHTML = '<div class="empty">Nenhum termo encontrado para essa pesquisa.</div>';
+        $("gloss").innerHTML = '<div class="empty">Nenhum termo encontrado.</div>';
         return;
       }
       $("gloss").innerHTML = list.map(t => {
@@ -1756,7 +3182,7 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
         return `<article class="g-item">
           <div class="g-top">
             <h3 class="g-title">${highlight(t.term, q)}</h3>
-            <div class="tags">${tag(t.aula, p.cls)}${tag(t.author)}${tag(st.short, st.cls)}</div>
+            <div class="tags">${tag(t.aula, p.cls)}${tag(t.author)}${st.cls ? tag(st.label, st.cls) : ""}</div>
           </div>
           <div class="g-body">
             <div><h4>Definição</h4>${highlight(t.definition, q)}</div>
@@ -1772,37 +3198,60 @@ mark { background: var(--amber-soft); color: inherit; border-radius: 3px; paddin
   })();
 
   /* =========================================================
-     Atalhos de teclado (dependem do separador ativo)
+     Atalhos de teclado
      ========================================================= */
   document.addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     const k = e.key;
 
-    if (activeTab === "flashcards") {
-      if (e.code === "Space") { e.preventDefault(); Flash.reveal(); }
-      else if (/^[123]$/.test(k) && Flash.isRevealed()) Flash.rate(Number(k));
-      else if (k === "ArrowRight") Flash.step(1);
-      else if (k === "ArrowLeft") Flash.step(-1);
-    } else if (activeTab === "quiz") {
-      if (/^[1-4]$/.test(k)) Quiz.choose(Number(k) - 1);
-      else if (k === "Enter" && !$("quizNext").hidden) { e.preventDefault(); Quiz.next(); }
-    } else if (activeTab === "traps") {
-      if (k === "v" || k === "V") Traps.answer(true);
-      else if (k === "f" || k === "F") Traps.answer(false);
-      else if (k === "Enter" && !$("trapNext").hidden) { e.preventDefault(); Traps.next(); }
+    if (activeArea === "apresentacao") {
+      if (activePresTab === "p-flashcards") {
+        if (e.code === "Space") { e.preventDefault(); PresFlash.reveal(); }
+        else if (/^[123]$/.test(k) && PresFlash.isRevealed()) PresFlash.rate(Number(k));
+        else if (k === "ArrowRight") PresFlash.step(1);
+        else if (k === "ArrowLeft") PresFlash.step(-1);
+      } else if (activePresTab === "p-quiz") {
+        if (/^[1-4]$/.test(k)) PresQuiz.choose(Number(k) - 1);
+        else if (k === "Enter" && !$("pQuizNext").hidden) { e.preventDefault(); PresQuiz.next(); }
+      }
+    } else {
+      if (activeTeoTab === "t-flashcards") {
+        if (e.code === "Space") { e.preventDefault(); Flash.reveal(); }
+        else if (/^[123]$/.test(k) && Flash.isRevealed()) Flash.rate(Number(k));
+        else if (k === "ArrowRight") Flash.step(1);
+        else if (k === "ArrowLeft") Flash.step(-1);
+      } else if (activeTeoTab === "t-quiz") {
+        if (/^[1-4]$/.test(k)) Quiz.choose(Number(k) - 1);
+        else if (k === "Enter" && !$("quizNext").hidden) { e.preventDefault(); Quiz.next(); }
+      } else if (activeTeoTab === "t-traps") {
+        if (k === "v" || k === "V") Traps.answer(true);
+        else if (k === "f" || k === "F") Traps.answer(false);
+        else if (k === "Enter" && !$("trapNext").hidden) { e.preventDefault(); Traps.next(); }
+      }
     }
   });
 
   /* =========================================================
      Arranque
      ========================================================= */
-  updateProgress();
+  updateAllProgress();
+  PresFlash.rebuild(false);
+  PresQuiz.restart();
   Flash.rebuild(false);
   Quiz.restart();
   Traps.reset();
   Glossary.render();
-  showTab(location.hash.slice(1));
+
+  const rawHash = location.hash.slice(1);
+  if (rawHash.includes("/")) {
+    const [a, t] = rawHash.split("/");
+    showArea(a, t);
+  } else if (rawHash === "teorica") {
+    showArea("teorica", "t-flashcards");
+  } else {
+    showArea("apresentacao", "p-flashcards");
+  }
 })();
 </script>
 </body>
